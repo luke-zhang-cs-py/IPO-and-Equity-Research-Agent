@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261201T081055Z-edgar-34b14f` at 2026-12-01T08:10:55Z, data through the 2026-11-30 session. **Status: failing.**
+Run `20261201T102951Z-daily-511f42` at 2026-12-01T10:29:51Z, data through the 2026-11-30 session. **Status: failing.**
 
 ## Coverage
 
@@ -15,7 +15,7 @@ Run `20261201T081055Z-edgar-34b14f` at 2026-12-01T08:10:55Z, data through the 20
 
 - missing_days: 1
 - moves: 12
-- staleness: 3
+- staleness: 2
 
 Errors (first 20):
 
@@ -23,7 +23,36 @@ Errors (first 20):
 
 ## Sources this run
 
-- edgar_skipped: reason=SEC_USER_AGENT is not set; EDGAR asks every caller for "Name email"
+- prices_failed: symbol=A, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=AAPL, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ABBV, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ABNB, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ABT, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ACGL, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ACN, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ADBE, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ADI, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ADM, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ADP, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=ADSK, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=AEE, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- prices_failed: symbol=AEP, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
+- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
+- reconcile_unavailable: symbol=JNJ, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=JPM, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KDP, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KEY, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KEYS, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KHC, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KIM, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KKR, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KLAC, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KMB, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KMI, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KO, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KR, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=KVUE, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=L, error=blocked: 403 from cdn.cboe.com
 
 ## IPO pipeline
 
@@ -33,6 +62,6 @@ Errors (first 20):
 
 ## Live tracking
 
-- stock, 2026-W48: base_rate Brier 0.2421 (n=2008); model Brier 0.2329 (n=2008); random_walk Brier 0.2500 (n=2008)
+- stock, 2026-W49: base_rate Brier 0.2552 (n=488); model Brier 0.2502 (n=488); random_walk Brier 0.2500 (n=488)
 - ipo: no resolved predictions yet
 - stock model stock-2026-10-09-bc9b4b29c3, shrinkage 1
