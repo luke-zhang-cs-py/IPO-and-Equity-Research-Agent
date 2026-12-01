@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261130T175103Z-edgar-e916fa` at 2026-11-30T17:51:03Z, data through the 2026-11-27 session. **Status: failing.**
+Run `20261201T081055Z-edgar-34b14f` at 2026-12-01T08:10:55Z, data through the 2026-11-30 session. **Status: failing.**
 
 ## Coverage
 
@@ -15,11 +15,11 @@ Run `20261130T175103Z-edgar-e916fa` at 2026-11-30T17:51:03Z, data through the 20
 
 - missing_days: 1
 - moves: 12
-- staleness: 2
+- staleness: 3
 
 Errors (first 20):
 
-- staleness SNDK: newest bar 2026-11-19, 5 trading days behind 2026-11-27
+- staleness SNDK: newest bar 2026-11-19, 6 trading days behind 2026-11-30
 
 ## Sources this run
 
