@@ -1,12 +1,12 @@
 # Bot health
 
-Run `20261201T102951Z-daily-511f42` at 2026-12-01T10:29:51Z, data through the 2026-11-30 session. **Status: failing.**
+Run `20261202T051818Z-monthly-511fd0` at 2026-12-02T05:18:18Z, data through the 2026-12-01 session. **Status: failing.**
 
 ## Coverage
 
-- Universe: 503 symbols; 503 with prices; 502 current.
+- Universe: 503 symbols; 503 with prices; 488 current.
 - Missing tickers (no prices at all): none
-- Stale: SNDK
+- Stale: A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE, ADI, ADM, ADP, ADSK, AEE, AEP, SNDK
 - Missing trading days inside histories: 1 days over 1 symbols
 - Missing fields in the last year of bars: none
 - Delisted symbols kept: 1; membership history recorded from 2026-10-09T01:51:19Z (earlier backtests use the membership seen then).
@@ -15,44 +15,29 @@ Run `20261201T102951Z-daily-511f42` at 2026-12-01T10:29:51Z, data through the 20
 
 - missing_days: 1
 - moves: 12
-- staleness: 2
+- staleness: 17
 
 Errors (first 20):
 
-- staleness SNDK: newest bar 2026-11-19, 6 trading days behind 2026-11-30
+- staleness A: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness AAPL: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ABBV: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ABNB: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ABT: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ACGL: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ACN: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ADBE: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ADI: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ADM: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ADP: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness ADSK: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness AEE: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness AEP: newest bar 2026-11-27, 2 trading days behind 2026-12-01
+- staleness SNDK: newest bar 2026-11-19, 7 trading days behind 2026-12-01
 
 ## Sources this run
 
-- prices_failed: symbol=A, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=AAPL, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ABBV, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ABNB, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ABT, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ACGL, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ACN, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ADBE, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ADI, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ADM, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ADP, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ADSK, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=AEE, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=AEP, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
-- reconcile_unavailable: symbol=JNJ, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=JPM, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KDP, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KEY, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KEYS, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KHC, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KIM, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KKR, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KLAC, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KMB, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KMI, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KO, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KR, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=KVUE, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=L, error=blocked: 403 from cdn.cboe.com
+- every source answered
 
 ## IPO pipeline
 
@@ -64,4 +49,4 @@ Errors (first 20):
 
 - stock, 2026-W49: base_rate Brier 0.2552 (n=488); model Brier 0.2502 (n=488); random_walk Brier 0.2500 (n=488)
 - ipo: no resolved predictions yet
-- stock model stock-2026-10-09-bc9b4b29c3, shrinkage 1
+- stock model stock-2026-12-02-6d4db04939, shrinkage 0.8
