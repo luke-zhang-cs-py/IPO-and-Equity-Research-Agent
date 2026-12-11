@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261210T101503Z-daily-040166` at 2026-12-10T10:15:03Z, data through the 2026-12-09 session. **Status: degraded.**
+Run `20261211T050011Z-edgar-39ccc5` at 2026-12-11T05:00:11Z, data through the 2026-12-10 session. **Status: degraded.**
 
 ## Coverage
 
@@ -15,23 +15,11 @@ Run `20261210T101503Z-daily-040166` at 2026-12-10T10:15:03Z, data through the 20
 
 - missing_days: 1
 - moves: 13
-- staleness: 1
+- staleness: 2
 
 ## Sources this run
 
-- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
-- reconcile_unavailable: symbol=SPX, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=WTW, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=WY, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=WYNN, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=XEL, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=XOM, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=XYL, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=XYZ, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=YUM, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ZBH, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ZBRA, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ZTS, error=blocked: 403 from cdn.cboe.com
+- edgar_skipped: reason=SEC_USER_AGENT is not set; EDGAR asks every caller for "Name email"
 
 ## IPO pipeline
 
