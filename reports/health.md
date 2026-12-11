@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261211T112739Z-daily-6472d0` at 2026-12-11T11:27:39Z, data through the 2026-12-10 session. **Status: degraded.**
+Run `20261211T224124Z-edgar-d1a117` at 2026-12-11T22:41:24Z, data through the 2026-12-11 session. **Status: degraded.**
 
 ## Coverage
 
@@ -15,38 +15,11 @@ Run `20261211T112739Z-daily-6472d0` at 2026-12-11T11:27:39Z, data through the 20
 
 - missing_days: 1
 - moves: 13
-- staleness: 2
+- staleness: 1
 
 ## Sources this run
 
-- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
-- reconcile_unavailable: symbol=A, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AAPL, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ABBV, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ABNB, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ABT, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ACGL, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ACN, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ADBE, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ADI, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ADM, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ADP, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ADSK, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AEE, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AEP, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AES, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AFL, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AIG, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AIZ, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AJG, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AKAM, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ALB, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ALGN, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ALL, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ALLE, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AMAT, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AMCR, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=SPX, error=blocked: 403 from cdn.cboe.com
+- edgar_skipped: reason=SEC_USER_AGENT is not set; EDGAR asks every caller for "Name email"
 
 ## IPO pipeline
 
