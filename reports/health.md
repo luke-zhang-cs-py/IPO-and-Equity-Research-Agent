@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261212T114551Z-daily-554c1c` at 2026-12-12T11:45:51Z, data through the 2026-12-11 session. **Status: degraded.**
+Run `20261212T213857Z-weekly-897b17` at 2026-12-12T21:38:57Z, data through the 2026-12-11 session. **Status: degraded.**
 
 ## Coverage
 
@@ -19,34 +19,7 @@ Run `20261212T114551Z-daily-554c1c` at 2026-12-12T11:45:51Z, data through the 20
 
 ## Sources this run
 
-- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
-- reconcile_unavailable: symbol=AMD, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AME, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AMGN, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AMP, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AMT, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AMZN, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ANET, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AON, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AOS, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=APA, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=APD, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=APH, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=APO, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=APP, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=APTV, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ARE, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ARES, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=ATO, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AVGO, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AVY, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AWK, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AXON, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AXP, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=AZO, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=BA, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=BAC, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=SPX, error=blocked: 403 from cdn.cboe.com
+- every source answered
 
 ## IPO pipeline
 
