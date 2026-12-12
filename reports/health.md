@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261211T224124Z-edgar-d1a117` at 2026-12-11T22:41:24Z, data through the 2026-12-11 session. **Status: degraded.**
+Run `20261212T114551Z-daily-554c1c` at 2026-12-12T11:45:51Z, data through the 2026-12-11 session. **Status: degraded.**
 
 ## Coverage
 
@@ -19,7 +19,34 @@ Run `20261211T224124Z-edgar-d1a117` at 2026-12-11T22:41:24Z, data through the 20
 
 ## Sources this run
 
-- edgar_skipped: reason=SEC_USER_AGENT is not set; EDGAR asks every caller for "Name email"
+- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
+- reconcile_unavailable: symbol=AMD, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AME, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AMGN, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AMP, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AMT, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AMZN, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ANET, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AON, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AOS, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=APA, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=APD, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=APH, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=APO, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=APP, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=APTV, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ARE, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ARES, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ATO, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AVGO, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AVY, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AWK, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AXON, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AXP, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=AZO, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=BA, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=BAC, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=SPX, error=blocked: 403 from cdn.cboe.com
 
 ## IPO pipeline
 
@@ -29,6 +56,6 @@ Run `20261211T224124Z-edgar-d1a117` at 2026-12-11T22:41:24Z, data through the 20
 
 ## Live tracking
 
-- stock, 2026-W50: base_rate Brier 0.2579 (n=2008); model Brier 0.2569 (n=2008); random_walk Brier 0.2500 (n=2008)
+- stock, 2026-W50: base_rate Brier 0.2568 (n=2511); model Brier 0.2559 (n=2511); random_walk Brier 0.2500 (n=2511)
 - ipo: no resolved predictions yet
 - stock model stock-2026-12-02-6d4db04939, shrinkage 0.8
