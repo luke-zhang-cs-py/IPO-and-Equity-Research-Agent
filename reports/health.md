@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261218T011802Z-daily-b91cfd` at 2026-12-18T01:18:02Z, data through the 2026-12-17 session. **Status: failing.**
+Run `20261218T085949Z-edgar-c6ab7f` at 2026-12-18T08:59:49Z, data through the 2026-12-17 session. **Status: failing.**
 
 ## Coverage
 
@@ -39,36 +39,7 @@ Errors (first 20):
 
 ## Sources this run
 
-- prices_failed: symbol=ELV, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EME, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EMR, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EOG, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EQIX, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EQT, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ERIE, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ES, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ESS, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ETN, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=ETR, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EVRG, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EW, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EXC, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EXE, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EXPD, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- prices_failed: symbol=EXPE, errors=[('yahoo', 'rate_limited: 429 from query1.finance.yahoo.com'), ('cboe', 'blocked: 403 from cdn.cboe.com')]
-- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
-- reconcile_unavailable: symbol=FE, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FERG, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FFIV, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FICO, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FIS, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FISV, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FITB, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FIX, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FLEX, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FOX, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FOXA, error=blocked: 403 from cdn.cboe.com
-- reconcile_unavailable: symbol=FRT, error=blocked: 403 from cdn.cboe.com
+- edgar_skipped: reason=SEC_USER_AGENT is not set; EDGAR asks every caller for "Name email"
 
 ## IPO pipeline
 
