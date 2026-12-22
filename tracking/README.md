@@ -1,17 +1,17 @@
-# Tracking: the paper bot against the market, 2026-01-02 to 2026-12-17
+# Tracking: the paper bot against the market, 2026-01-02 to 2026-12-21
 
-Updated 2026-12-19 01:27 UTC by `python evaluation/tracker.py`; every run is a line in `track.json`. The bot is the paper replay (a breakout signal on 30 large caps, every guardrail on, fills from daily bars); this measures how its account moves with the market, not whether it has an edge.
+Updated 2026-12-22 03:24 UTC by `python evaluation/tracker.py`; every run is a line in `track.json`. The bot is the paper replay (a breakout signal on 30 large caps, every guardrail on, fills from daily bars); this measures how its account moves with the market, not whether it has an edge.
 
 | | Account | SPY |
 |---|---|---|
-| Return | +4.81% | +5.27% |
+| Return | +6.52% | +7.07% |
 | Worst drawdown | -8.22% | -11.62% |
 
-Over 242 trading days: daily correlation with SPY 0.587 (95% CI 0.477 to 0.682), beta 0.345 (95% CI 0.273 to 0.416), tracking error +12.96% a year, average daily return against SPY's -1.30% a year (95% CI -27.19% to +24.64%). Intervals resample the days 1,000 times; an interval that spans zero is no evidence either way.
+Over 244 trading days: daily correlation with SPY 0.591 (95% CI 0.484 to 0.684), beta 0.349 (95% CI 0.276 to 0.421), tracking error +12.91% a year, average daily return against SPY's -1.37% a year (95% CI -27.21% to +25.98%). Intervals resample the days 1,000 times; an interval that spans zero is no evidence either way.
 
 ## Trend accordance
 
-Invested on days SPY was above its 200-day average: 76.1% on average (212 days); below it: 70.3% (30 days). By regime: bull: 76.3% (168 d) | drawdown: 67.1% (4 d) | ordinary: 73.6% (70 d).
+Invested on days SPY was above its 200-day average: 76.1% on average (212 days); below it: 70.2% (32 days). By regime: bull: 76.3% (168 d) | drawdown: 67.1% (4 d) | ordinary: 73.5% (72 d).
 
 ## Execution
 
