@@ -1,12 +1,12 @@
 # Bot health
 
-Run `20261224T010053Z-edgar-98dd74` at 2026-12-24T01:00:53Z, data through the 2026-12-23 session. **Status: failing.**
+Run `20261224T021856Z-daily-097c44` at 2026-12-24T02:18:56Z, data through the 2026-12-23 session. **Status: degraded.**
 
 ## Coverage
 
-- Universe: 503 symbols; 503 with prices; 0 current.
+- Universe: 503 symbols; 503 with prices; 503 current.
 - Missing tickers (no prices at all): none
-- Stale: A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE, ADI, ADM, ADP, ADSK, AEE, AEP, AFL, AIG, AIZ, AJG, AKAM, ALB, ALGN, ALL, ALLE, AMAT, AMCR
+- Stale: none
 - Missing trading days inside histories: 1 days over 1 symbols
 - Missing fields in the last year of bars: none
 - Delisted symbols kept: 3; membership history recorded from 2026-10-09T01:51:19Z (earlier backtests use the membership seen then).
@@ -15,34 +15,38 @@ Run `20261224T010053Z-edgar-98dd74` at 2026-12-24T01:00:53Z, data through the 20
 
 - missing_days: 1
 - moves: 13
-- staleness: 505
-
-Errors (first 20):
-
-- staleness A: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness AAPL: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ABBV: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ABNB: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ABT: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ACGL: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ACN: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ADBE: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ADI: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ADM: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ADP: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ADSK: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness AEE: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness AEP: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness AFL: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness AIG: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness AIZ: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness AJG: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness AKAM: newest bar 2026-12-21, 2 trading days behind 2026-12-23
-- staleness ALB: newest bar 2026-12-21, 2 trading days behind 2026-12-23
+- staleness: 1
 
 ## Sources this run
 
-- edgar_skipped: reason=SEC_USER_AGENT is not set; EDGAR asks every caller for "Name email"
+- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
+- reconcile_unavailable: symbol=NUE, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=NVDA, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=NVR, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=NWS, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=NWSA, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=NXPI, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=O, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ODFL, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=OKE, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=OKTA, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=OMC, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ON, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ORCL, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ORLY, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=OTIS, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=OXY, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=P, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PANW, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PAYX, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PCAR, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PCG, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PEG, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PEP, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PFE, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PFG, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=PG, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=SPX, error=blocked: 403 from cdn.cboe.com
 
 ## IPO pipeline
 
@@ -52,6 +56,6 @@ Errors (first 20):
 
 ## Live tracking
 
-- stock, 2026-W52: base_rate Brier 0.2462 (n=503); model Brier 0.2454 (n=503); random_walk Brier 0.2500 (n=503)
+- stock, 2026-W52: base_rate Brier 0.2456 (n=1006); model Brier 0.2461 (n=1006); random_walk Brier 0.2500 (n=1006)
 - ipo: no resolved predictions yet
 - stock model stock-2026-12-02-6d4db04939, shrinkage 0.8
