@@ -1,6 +1,6 @@
 # Tracking: the paper bot against the market, 2026-01-02 to 2026-12-24
 
-Updated 2026-12-25 02:40 UTC by `python evaluation/tracker.py`; every run is a line in `track.json`. The bot is the paper replay (a breakout signal on 30 large caps, every guardrail on, fills from daily bars); this measures how its account moves with the market, not whether it has an edge.
+Updated 2026-12-26 02:27 UTC by `python evaluation/tracker.py`; every run is a line in `track.json`. The bot is the paper replay (a breakout signal on 30 large caps, every guardrail on, fills from daily bars); this measures how its account moves with the market, not whether it has an edge.
 
 | | Account | SPY |
 |---|---|---|
