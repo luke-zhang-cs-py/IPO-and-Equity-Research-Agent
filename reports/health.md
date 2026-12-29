@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261228T150945Z-edgar-a32434` at 2026-12-28T15:09:45Z, data through the 2026-12-24 session. **Status: degraded.**
+Run `20261229T012407Z-edgar-ceede3` at 2026-12-29T01:24:07Z, data through the 2026-12-28 session. **Status: degraded.**
 
 ## Coverage
 
@@ -15,7 +15,7 @@ Run `20261228T150945Z-edgar-a32434` at 2026-12-28T15:09:45Z, data through the 20
 
 - missing_days: 1
 - moves: 13
-- staleness: 1
+- staleness: 2
 
 ## Sources this run
 
