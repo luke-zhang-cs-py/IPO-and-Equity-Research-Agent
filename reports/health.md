@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20261230T014428Z-edgar-ba2616` at 2026-12-30T01:44:28Z, data through the 2026-12-29 session. **Status: degraded.**
+Run `20261230T023134Z-daily-f3d5f5` at 2026-12-30T02:31:34Z, data through the 2026-12-29 session. **Status: degraded.**
 
 ## Coverage
 
@@ -15,11 +15,25 @@ Run `20261230T014428Z-edgar-ba2616` at 2026-12-30T01:44:28Z, data through the 20
 
 - missing_days: 1
 - moves: 13
-- staleness: 2
+- staleness: 1
 
 ## Sources this run
 
-- edgar_skipped: reason=SEC_USER_AGENT is not set; EDGAR asks every caller for "Name email"
+- leavers_missing_prices: n=3, symbols=['ABC', 'ANTM', 'BLL']
+- reconcile_unavailable: symbol=SPX, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=WSM, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=WST, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=WTW, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=WY, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=WYNN, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=XEL, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=XOM, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=XYL, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=XYZ, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=YUM, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ZBH, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ZBRA, error=blocked: 403 from cdn.cboe.com
+- reconcile_unavailable: symbol=ZTS, error=blocked: 403 from cdn.cboe.com
 
 ## IPO pipeline
 
@@ -29,7 +43,7 @@ Run `20261230T014428Z-edgar-ba2616` at 2026-12-30T01:44:28Z, data through the 20
 
 ## Live tracking
 
-- stock, 2026-W53: base_rate Brier 0.2504 (n=503); model Brier 0.2501 (n=503); random_walk Brier 0.2500 (n=503)
+- stock, 2026-W53: base_rate Brier 0.2507 (n=737); model Brier 0.2489 (n=737); random_walk Brier 0.2500 (n=737)
 - ipo: no resolved predictions yet
 - stock model stock-2026-12-02-6d4db04939, shrinkage 0.8
-- **stock: calibration drift: expected calibration error 0.139 over the last 3 periods (limit 0.10)**
+- **stock: calibration drift: expected calibration error 0.127 over the last 3 periods (limit 0.10)**
