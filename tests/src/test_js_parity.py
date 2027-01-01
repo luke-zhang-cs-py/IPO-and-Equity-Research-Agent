@@ -411,6 +411,12 @@ PORTFOLIOS = [
     {"cash": 100, "as_of": 20261006, "holdings": [{**ONE, "symbol": True, "sector": {"a": 1}, "price_date": 0}]},
     {"cash": 100, "holdings": [{"symbol": "AAA", "shares": 1}, {**ONE, "symbol": "BBB", "cost_basis": 8}]},   # one unpriced
     {"cash": 10, "holdings": [{**ONE, "sector": "Energy"}, {**ONE, "symbol": "BBB", "sector": "Energy"}]},     # every rule breached
+    # the wrong shapes: refused in the same words (the Python raised a TypeError here; the demo read "AAA" as indices)
+    {**EXAMPLE, "rules": [1]}, {**EXAMPLE, "rules": "strict"}, {**EXAMPLE, "rules": []}, {**EXAMPLE, "rules": {"conviction_scale": [0.5, 1]}},
+    {**EXAMPLE, "rules": {"conviction_scale": "High"}}, {"holdings": {"symbol": "AAA"}}, {"holdings": "AAA"}, {"holdings": 5},
+    {"holdings": {}},
+    # two problems at once: the first one the Python checks is the one named
+    {**EXAMPLE, "day_pnl": "x", "halted": "yes"}, {**EXAMPLE, "day_pnl": "x", "equity_high": -1}, {**EXAMPLE, "equity_high": -1, "halted": "yes"},
 ]
 
 

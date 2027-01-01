@@ -34,6 +34,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from decimal import ROUND_DOWN, Decimal
 
 import execution
 import monitor as monitor_mod
@@ -45,6 +46,19 @@ PAPER_HOST = "paper-api.alpaca.markets"
 ALPACA_PAPER = "https://paper-api.alpaca.markets"
 STOP_TYPES = ("stop", "stop_limit", "trailing_stop")   # Alpaca order types that are a stop being hit
 SELL_ORDERS_LIMIT = 100       # closed sells fetched per symbol since its buy (Alpaca allows up to 500 a page)
+PENNY, SUB_PENNY = Decimal("0.01"), Decimal("0.0001")   # Alpaca's limit-price steps: $1 and over, and under $1
+# The simulated book of a run without --alpaca: a quote 0.1% either side of each signal's entry, with a fiftieth of
+# its average daily volume (100,000 shares when the signal gives none) on show at the ask
+SIM_HALF_SPREAD = 0.001
+SIM_AVG_VOLUME = 100_000
+SIM_DEPTH_DIVISOR = 50
+
+
+def alpaca_limit(limit):
+    """A buy limit as Alpaca takes it: on its price grid (whole cents from $1, hundredths of a cent below), rounded
+    down, never to the nearest step, so a fill never costs more a share than the limit the risk budget was sized at."""
+    price = Decimal(repr(float(limit)))
+    return str(price.quantize(PENNY if price >= 1 else SUB_PENNY, rounding=ROUND_DOWN))
 
 
 class AlpacaPaper:
@@ -79,7 +93,7 @@ class AlpacaPaper:
 
     def submit(self, symbol, shares, limit):
         order = self.http("POST", f"{self.base}/v2/orders", {"symbol": symbol, "qty": str(int(shares)), "side": "buy",
-                                                              "type": "limit", "limit_price": f"{limit:.2f}", "time_in_force": "day"})
+                                                              "type": "limit", "limit_price": alpaca_limit(limit), "time_in_force": "day"})
         oid, deadline = order.get("id"), time.monotonic() + self.wait_s
         while order.get("status") not in ("filled", "canceled", "expired", "rejected") and time.monotonic() < deadline:
             time.sleep(1.0)
@@ -205,8 +219,9 @@ def run(signals, view, broker, log=LOG, clock=time.time, monitor=None, now=None)
                     result = {"symbol": str(s.get("symbol", "")).upper(), "planned": 0, "filled": 0, "status": "rejected by the rules",
                               "blocked_by": str(e), "orders": [], "fees": 0.0}
                 monitor.record(result)
-            if result.get("filled"):
-                view = execution.after_fill(view, result["symbol"], result["filled"], result["avg_price"], s.get("sector"))
+            if result.get("filled"):                 # the fees too: the next signal is sized on the cash really left
+                view = execution.after_fill(view, result["symbol"], result["filled"], result["avg_price"], s.get("sector"),
+                                            fee=result.get("fees", 0.0))
             line = {"logged": _stamp(), "broker": name, "signal": s, "result": result, "latency_s": round(clock() - t0, 3)}
             f.write(json.dumps(line) + "\n")
             lines.append(line)
@@ -252,8 +267,9 @@ def main(argv):
     if "--alpaca" in argv:
         broker = AlpacaPaper()
     else:
-        broker = execution.SimBroker({s["symbol"]: {"bid": s["entry"] * 0.999, "ask": s["entry"] * 1.001,
-                                                    "depth": int(s.get("avg_volume") or 100_000) // 50} for s in signals})
+        broker = execution.SimBroker({s["symbol"]: {"bid": s["entry"] * (1 - SIM_HALF_SPREAD), "ask": s["entry"] * (1 + SIM_HALF_SPREAD),
+                                                    "depth": int(s.get("avg_volume") or SIM_AVG_VOLUME) // SIM_DEPTH_DIVISOR}
+                                      for s in signals})
     before = len(read_log(LOG))
     run(signals, view, broker, log=LOG)
     print(json.dumps(divergence(read_log(LOG)[before:]), indent=1))   # this run's lines: its exits and its signals

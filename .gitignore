@@ -15,3 +15,7 @@ htmlcov/
 .mutmut-cache
 mutants/
 data/
+.venv/
+.coverage.*
+.ruff_cache/
+.mypy_cache/

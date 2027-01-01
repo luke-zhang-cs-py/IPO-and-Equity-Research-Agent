@@ -105,6 +105,16 @@ def test_the_alpaca_adapter_sends_a_paper_limit_order_and_reads_the_fill():
         paper.AlpacaPaper(key_id="", secret="")
 
 
+@pytest.mark.parametrize("limit, sent", [(50.25, "50.25"), (50.29, "50.29"), (50.2551, "50.25"), (50.259, "50.25"),
+                                         (1.0, "1.00"), (0.45678, "0.4567"), (0.05, "0.0500")])
+def test_alpaca_gets_the_limit_on_its_price_grid_and_never_above_it(limit, sent):
+    # Rounded to the nearest cent, a 50.259 limit went out as 50.26: a fill there risks more at the stop than the trade
+    # was sized for. Under $1 Alpaca prices in hundredths of a cent, so 0.45678 is 0.4567, not 0.46.
+    fake = FakeAlpaca()
+    paper.AlpacaPaper("k", "s", http=fake, wait_s=0.0).submit("DDD", 10, limit)
+    assert fake.calls[0][2]["limit_price"] == sent
+
+
 def test_the_divergence_report_explains_every_signal(tmp_path):
     signals = [dict(SIGNAL), dict(SIGNAL, symbol="EEE"), dict(SIGNAL, symbol="FFF", entry=20.0, stop=25.0), dict(SIGNAL, symbol="GGG")]
     broker = execution.SimBroker({**deep(), **deep("EEE", ask=60.0), **deep("GGG", depth=3)}, impact=0.0)

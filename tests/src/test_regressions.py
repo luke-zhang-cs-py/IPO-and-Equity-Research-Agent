@@ -150,3 +150,69 @@ def test_a_number_the_maths_cannot_take_fails_the_block_not_the_checker(bad):
     memo = '```json\n{"key_numbers": {"rating": "NOT RATED", "scenarios": {"bull": {"prob": %s}}}}\n```' % bad
     (name, ok, detail), = verify.check_memo(memo)
     assert not ok and "not valid JSON" in detail
+
+
+# ----------------------------------------------------------------------------- the 2026-12 maintenance pass
+
+@pytest.mark.parametrize("expr", ["1e308 * 10", "1e400 - 1e400", "-1e400"])
+def test_the_calculator_never_answers_infinity_or_nan(expr):
+    # json.dumps wrote these as Infinity and NaN: not JSON, and no figure a memo can use
+    text, is_error = tools.run_tool("calculate", {"expression": expr})
+    assert is_error and "not a finite number" in text, text
+
+
+@pytest.mark.parametrize("expr", ["abs((-4) ** 0.5)", "(-8) ** (1 / 3)"])
+def test_the_calculator_gives_no_real_answer_to_a_negative_number_to_a_fractional_power(expr):
+    # Python's ** answers these with a complex number: abs() turned (-4) ** 0.5 into 2.0, and the other was a JSON
+    # serialization error instead of the reason
+    text, is_error = tools.run_tool("calculate", {"expression": expr})
+    assert is_error and "no real result" in text, text
+
+
+def test_the_calculator_still_raises_negative_numbers_to_whole_powers():
+    for expr, want in (("(-8) ** 2", 64), ("(-2.0) ** -1", -0.5), ("(-8) ** 3.0", -512.0), ("2 ** 0.5", 2 ** 0.5)):
+        text, is_error = tools.run_tool("calculate", {"expression": expr})
+        assert not is_error and json.loads(text)["result"] == want, text
+
+
+def test_later_signals_in_a_run_see_the_cash_the_fees_took(tmp_path):
+    # The broker charges 1%: the first buy (100 AAA at 50, the order-value cap) costs 5,000 and 50 in fees, leaving
+    # 4,950, so the second signal's cash limit is 495 BBB at 10. Sized on 5,000, it bought 500 and overdrew the account.
+    pf = {"cash": 10_000, "rules": {"max_position_pct": 100, "max_sector_pct": 100, "risk_per_trade_pct": 100,
+                                    "min_cash_pct": 0, "max_order_value": 5_000}}
+    broker = execution.SimBroker({"AAA": {"bid": 49.99, "ask": 50.0, "depth": 10**6},
+                                  "BBB": {"bid": 9.99, "ask": 10.0, "depth": 10**6}}, impact=0.0, fee_rate=0.01)
+    signals = [{"symbol": "AAA", "entry": 50.0, "stop": 40.0}, {"symbol": "BBB", "entry": 10.0, "stop": 8.0}]
+    start = portfolio.valued(portfolio.validate(pf))
+    first, second = (ln["result"] for ln in paper.run(signals, start, broker, log=tmp_path / "log.jsonl"))
+    assert first["filled"] == 100 and first["fees"] == pytest.approx(50.0)
+    assert second["sized_at_entry"] == 495 and second["filled"] == 495
+
+
+@pytest.mark.parametrize("months", [0, -3, 10**6, True, "twelve"])
+def test_a_forecast_needs_a_horizon_it_can_mature_in(months, tmp_path, monkeypatch):
+    # 0 or a negative horizon was due before the forecast was made; 10**6 months lands past the year 9999, and that
+    # one row crashed track.py's report for the whole ledger
+    monkeypatch.setattr(tools, "LEDGER", tmp_path / "ledger.jsonl")
+    with pytest.raises(tools.ToolError, match="horizon_months"):
+        tools.record_forecast("ABC", "Overweight", 20.0, 10.0, "2026-01-02", months)
+    assert not (tmp_path / "ledger.jsonl").exists()
+
+
+def test_a_forecast_horizon_of_a_month_to_ten_years_is_logged(tmp_path, monkeypatch):
+    monkeypatch.setattr(tools, "LEDGER", tmp_path / "ledger.jsonl")
+    for months in (1, 120, "12"):
+        tools.record_forecast("ABC", "Overweight", 20.0, 10.0, "2026-01-02", months)
+    rows = (tmp_path / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
+    assert [json.loads(r)["horizon_months"] for r in rows] == [1, 120, 12]
+
+
+@pytest.mark.parametrize("raw, refusal", [
+    ({"rules": [1]}, "rules must be an object"), ({"rules": "strict"}, "rules must be an object"),
+    ({"rules": {"conviction_scale": [0.5, 1]}}, "rules.conviction_scale must be an object"),
+    ({"holdings": {"symbol": "AAA"}}, "holdings must be a list"), ({"holdings": "AAA"}, "holdings must be a list"),
+    ({"holdings": 5}, "holdings must be a list")])
+def test_a_portfolio_file_of_the_wrong_shape_is_refused_not_a_traceback(raw, refusal):
+    # these raised TypeError or AttributeError (a traceback from ipo_bot.py --portfolio), or read "AAA" as three holdings
+    with pytest.raises(portfolio.PortfolioError, match=refusal):
+        portfolio.validate({**EXAMPLE, **raw})
