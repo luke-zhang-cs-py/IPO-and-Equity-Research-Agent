@@ -8,7 +8,7 @@ IPO and stock research on Claude that answers in one page, then lets code **chec
 
 ### ▶ [Project a stock, size a trade, check a memo →](https://luke-zhang-cs-py.github.io/IPO-and-Equity-Research-Agent/app/)
 Runs in your browser: every NYSE ticker the SEC lists, searchable by ticker, company or sector, each with its close on
-2026-12-31 as a baseline to project from; a memo's bull, base
+2026-12-31 as a baseline to project from (it opens on JPM's, charted from a template's cases); a memo's bull, base
 and bear cases drawn as a price projection (2,000 simulated paths that average out at the probability-weighted value);
 a table of trade ideas you can sort by expected return, reward to risk, chance of hitting the stop or shares allowed;
 and the bot's own sizing rules and memo checks, ported from the Python and tested against it. No API key, nothing uploaded.
