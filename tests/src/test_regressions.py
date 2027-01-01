@@ -173,3 +173,17 @@ def test_the_calculator_still_raises_negative_numbers_to_whole_powers():
     for expr, want in (("(-8) ** 2", 64), ("(-2.0) ** -1", -0.5), ("(-8) ** 3.0", -512.0), ("2 ** 0.5", 2 ** 0.5)):
         text, is_error = tools.run_tool("calculate", {"expression": expr})
         assert not is_error and json.loads(text)["result"] == want, text
+
+
+def test_later_signals_in_a_run_see_the_cash_the_fees_took(tmp_path):
+    # The broker charges 1%: the first buy (100 AAA at 50, the order-value cap) costs 5,000 and 50 in fees, leaving
+    # 4,950, so the second signal's cash limit is 495 BBB at 10. Sized on 5,000, it bought 500 and overdrew the account.
+    pf = {"cash": 10_000, "rules": {"max_position_pct": 100, "max_sector_pct": 100, "risk_per_trade_pct": 100,
+                                    "min_cash_pct": 0, "max_order_value": 5_000}}
+    broker = execution.SimBroker({"AAA": {"bid": 49.99, "ask": 50.0, "depth": 10**6},
+                                  "BBB": {"bid": 9.99, "ask": 10.0, "depth": 10**6}}, impact=0.0, fee_rate=0.01)
+    signals = [{"symbol": "AAA", "entry": 50.0, "stop": 40.0}, {"symbol": "BBB", "entry": 10.0, "stop": 8.0}]
+    start = portfolio.valued(portfolio.validate(pf))
+    first, second = (ln["result"] for ln in paper.run(signals, start, broker, log=tmp_path / "log.jsonl"))
+    assert first["filled"] == 100 and first["fees"] == pytest.approx(50.0)
+    assert second["sized_at_entry"] == 495 and second["filled"] == 495

@@ -205,8 +205,9 @@ def run(signals, view, broker, log=LOG, clock=time.time, monitor=None, now=None)
                     result = {"symbol": str(s.get("symbol", "")).upper(), "planned": 0, "filled": 0, "status": "rejected by the rules",
                               "blocked_by": str(e), "orders": [], "fees": 0.0}
                 monitor.record(result)
-            if result.get("filled"):
-                view = execution.after_fill(view, result["symbol"], result["filled"], result["avg_price"], s.get("sector"))
+            if result.get("filled"):                 # the fees too: the next signal is sized on the cash really left
+                view = execution.after_fill(view, result["symbol"], result["filled"], result["avg_price"], s.get("sector"),
+                                            fee=result.get("fees", 0.0))
             line = {"logged": _stamp(), "broker": name, "signal": s, "result": result, "latency_s": round(clock() - t0, 3)}
             f.write(json.dumps(line) + "\n")
             lines.append(line)
