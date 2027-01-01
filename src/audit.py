@@ -79,10 +79,10 @@ def parse(text, mech):
         return {"verdict": "fail", "checks": [], "summary": "the auditor's reply was not readable JSON",
                 "mechanical": [{"check": n, "pass": ok, "detail": d} for n, ok, d in mech]}
     seen = {c["id"]: c for c in data.get("checks", []) if c.get("id") in RULES}
-    checks = [seen.get(r, {"id": r, "result": "fail", "reason": "the auditor gave no result for this rule"})
-              for r in RULES]
-    failed = [c for c in checks if c["result"] == "fail"] or [m for m in mech if not m[1]]
-    return {"verdict": "fail" if failed else "pass", "checks": checks, "summary": data.get("summary", ""),
+    rule_results = [seen.get(r, {"id": r, "result": "fail", "reason": "the auditor gave no result for this rule"})
+                    for r in RULES]
+    failed = [c for c in rule_results if c["result"] == "fail"] or [m for m in mech if not m[1]]
+    return {"verdict": "fail" if failed else "pass", "checks": rule_results, "summary": data.get("summary", ""),
             "mechanical": [{"check": n, "pass": ok, "detail": d} for n, ok, d in mech]}
 
 

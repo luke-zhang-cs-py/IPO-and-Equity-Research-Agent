@@ -47,6 +47,11 @@ ALPACA_PAPER = "https://paper-api.alpaca.markets"
 STOP_TYPES = ("stop", "stop_limit", "trailing_stop")   # Alpaca order types that are a stop being hit
 SELL_ORDERS_LIMIT = 100       # closed sells fetched per symbol since its buy (Alpaca allows up to 500 a page)
 PENNY, SUB_PENNY = Decimal("0.01"), Decimal("0.0001")   # Alpaca's limit-price steps: $1 and over, and under $1
+# The simulated book of a run without --alpaca: a quote 0.1% either side of each signal's entry, with a fiftieth of
+# its average daily volume (100,000 shares when the signal gives none) on show at the ask
+SIM_HALF_SPREAD = 0.001
+SIM_AVG_VOLUME = 100_000
+SIM_DEPTH_DIVISOR = 50
 
 
 def alpaca_limit(limit):
@@ -262,8 +267,9 @@ def main(argv):
     if "--alpaca" in argv:
         broker = AlpacaPaper()
     else:
-        broker = execution.SimBroker({s["symbol"]: {"bid": s["entry"] * 0.999, "ask": s["entry"] * 1.001,
-                                                    "depth": int(s.get("avg_volume") or 100_000) // 50} for s in signals})
+        broker = execution.SimBroker({s["symbol"]: {"bid": s["entry"] * (1 - SIM_HALF_SPREAD), "ask": s["entry"] * (1 + SIM_HALF_SPREAD),
+                                                    "depth": int(s.get("avg_volume") or SIM_AVG_VOLUME) // SIM_DEPTH_DIVISOR}
+                                      for s in signals})
     before = len(read_log(LOG))
     run(signals, view, broker, log=LOG)
     print(json.dumps(divergence(read_log(LOG)[before:]), indent=1))   # this run's lines: its exits and its signals
