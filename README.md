@@ -123,7 +123,7 @@ python evaluation/tracker.py                             # the paper bot against
 ## Tests
 
 ```bash
-python -m pytest -q tests evaluation/harness   # 833 offline tests, free: 637 for the research code and scripts (22
+python -m pytest -q tests evaluation/harness   # 861 offline tests, free: 665 for the research code and scripts (22
                                               # need Node: the browser demo against the Python: every check's name and
                                               # verdict and the few details the demo shows, sizing, earnings dates;
                                               # 13 need Playwright's Chromium: the pages' light and dark themes, and
