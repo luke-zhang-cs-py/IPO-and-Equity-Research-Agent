@@ -150,3 +150,26 @@ def test_a_number_the_maths_cannot_take_fails_the_block_not_the_checker(bad):
     memo = '```json\n{"key_numbers": {"rating": "NOT RATED", "scenarios": {"bull": {"prob": %s}}}}\n```' % bad
     (name, ok, detail), = verify.check_memo(memo)
     assert not ok and "not valid JSON" in detail
+
+
+# ----------------------------------------------------------------------------- the 2026-12 maintenance pass
+
+@pytest.mark.parametrize("expr", ["1e308 * 10", "1e400 - 1e400", "-1e400"])
+def test_the_calculator_never_answers_infinity_or_nan(expr):
+    # json.dumps wrote these as Infinity and NaN: not JSON, and no figure a memo can use
+    text, is_error = tools.run_tool("calculate", {"expression": expr})
+    assert is_error and "not a finite number" in text, text
+
+
+@pytest.mark.parametrize("expr", ["abs((-4) ** 0.5)", "(-8) ** (1 / 3)"])
+def test_the_calculator_gives_no_real_answer_to_a_negative_number_to_a_fractional_power(expr):
+    # Python's ** answers these with a complex number: abs() turned (-4) ** 0.5 into 2.0, and the other was a JSON
+    # serialization error instead of the reason
+    text, is_error = tools.run_tool("calculate", {"expression": expr})
+    assert is_error and "no real result" in text, text
+
+
+def test_the_calculator_still_raises_negative_numbers_to_whole_powers():
+    for expr, want in (("(-8) ** 2", 64), ("(-2.0) ** -1", -0.5), ("(-8) ** 3.0", -512.0), ("2 ** 0.5", 2 ** 0.5)):
+        text, is_error = tools.run_tool("calculate", {"expression": expr})
+        assert not is_error and json.loads(text)["result"] == want, text

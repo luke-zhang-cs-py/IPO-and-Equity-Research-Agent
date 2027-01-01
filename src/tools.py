@@ -515,7 +515,10 @@ def _eval(node, names):
             raise ToolError("exponent too large")
         if isinstance(node.op, ast.Pow) and isinstance(left, int) and left.bit_length() * abs(right) > MAX_RESULT_BITS:
             raise ToolError("result too large")       # ((10**100)**100)**100 would build a number with millions of digits
-        return _BIN[type(node.op)](left, right)
+        value = _BIN[type(node.op)](left, right)
+        if isinstance(value, complex):                # (-4) ** 0.5: Python answers in complex numbers, which abs() hides
+            raise ToolError("no real result: a negative number to a fractional power")
+        return value
     if isinstance(node, ast.UnaryOp) and type(node.op) in _UN:
         return _UN[type(node.op)](_eval(node.operand, names))
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FN and not node.keywords:
@@ -545,6 +548,8 @@ def calculate(expression, variables=None):
         raise ToolError("division by zero") from e
     except OverflowError as e:
         raise ToolError("result too large for a number") from e
+    if isinstance(value, float) and not math.isfinite(value):   # 1e308 * 10, 1e400 - 1e400: JSON has no Infinity or NaN
+        raise ToolError("the result is not a finite number (too large, or infinity minus infinity)")
     return json.dumps({"expression": expr, "variables": names, "result": value})
 
 
