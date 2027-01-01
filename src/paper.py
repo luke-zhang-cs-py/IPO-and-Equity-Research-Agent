@@ -34,6 +34,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from decimal import ROUND_DOWN, Decimal
 
 import execution
 import monitor as monitor_mod
@@ -45,6 +46,14 @@ PAPER_HOST = "paper-api.alpaca.markets"
 ALPACA_PAPER = "https://paper-api.alpaca.markets"
 STOP_TYPES = ("stop", "stop_limit", "trailing_stop")   # Alpaca order types that are a stop being hit
 SELL_ORDERS_LIMIT = 100       # closed sells fetched per symbol since its buy (Alpaca allows up to 500 a page)
+PENNY, SUB_PENNY = Decimal("0.01"), Decimal("0.0001")   # Alpaca's limit-price steps: $1 and over, and under $1
+
+
+def alpaca_limit(limit):
+    """A buy limit as Alpaca takes it: on its price grid (whole cents from $1, hundredths of a cent below), rounded
+    down, never to the nearest step, so a fill never costs more a share than the limit the risk budget was sized at."""
+    price = Decimal(repr(float(limit)))
+    return str(price.quantize(PENNY if price >= 1 else SUB_PENNY, rounding=ROUND_DOWN))
 
 
 class AlpacaPaper:
@@ -79,7 +88,7 @@ class AlpacaPaper:
 
     def submit(self, symbol, shares, limit):
         order = self.http("POST", f"{self.base}/v2/orders", {"symbol": symbol, "qty": str(int(shares)), "side": "buy",
-                                                              "type": "limit", "limit_price": f"{limit:.2f}", "time_in_force": "day"})
+                                                              "type": "limit", "limit_price": alpaca_limit(limit), "time_in_force": "day"})
         oid, deadline = order.get("id"), time.monotonic() + self.wait_s
         while order.get("status") not in ("filled", "canceled", "expired", "rejected") and time.monotonic() < deadline:
             time.sleep(1.0)
