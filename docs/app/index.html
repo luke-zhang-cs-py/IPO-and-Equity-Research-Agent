@@ -510,7 +510,7 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
     ipo: { tick: "NEWCO", sector: "Technology", price: 28, stop: 21, months: 12, conv: "Medium", vol: 75, bull: [52, 25], base: [31, 45], bear: [16, 30] },
     def: { tick: "UTIL", sector: "Utilities", price: 64, stop: 56, months: 12, conv: "High", vol: 18, bull: [74, 25], base: [68, 55], bear: [58, 20] },
   };
-  let sector = PRESETS.memo.sector;      // the page opens on the example memo's figures
+  let sector = PRESETS.memo.sector;      // the example memo's figures until the NYSE list loads, then JPM's baseline (01.0)
   function preset(p) {
     $("tick").textContent = p.tick; sector = p.sector ?? null;
     $("tpl").hidden = !p.template; if (!p.company) $("picked").hidden = true; $("pj-price").value = p.price; $("pj-stop").value = p.stop; $("pj-months").value = p.months; $("pj-conv").value = p.conv; $("pj-vol").value = p.vol;
@@ -661,8 +661,9 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
   $("p-proj").addEventListener("input", draw);
   $("p-proj").addEventListener("change", draw);
   // ---------- 01.0 the NYSE list: every ticker the SEC lists on the NYSE (scripts/build_nyse.py), searched in the page
-  let NYSE = [], shown = [], active = -1, BASE = null;
+  let NYSE = [], shown = [], active = -1, BASE = null, touched = false;
   const LIMIT = 200;
+  $("p-proj").addEventListener("input", () => { touched = true; }, { once: true });   // someone has started typing
   fetch("nyse.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     const f = Object.fromEntries(d.fields.map((k, i) => [k, i]));
     const at = (r, k) => (k in f ? r[f[k]] : null);    // the baseline snapshot's fields, when the list has one
@@ -675,6 +676,11 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
       sectors.map((x) => '<option value="' + esc(x) + '">' + esc(x) + " (" + NYSE.filter((y) => y.sector === x).length + ")</option>").join("");
     $("nyse-count").textContent = NYSE.length.toLocaleString("en-CA") + " TICKERS · SEC " + d.as_of + (BASE ? " · CLOSES " + BASE.date : "");
     search();
+    // With a baseline, the page opens on a real profile: JPM (the search box's own example) at its baseline close,
+    // with a template's cases, instead of the made-up example memo. Without one, the example memo stays.
+    // Only if nothing has been typed or loaded while the list was on its way: it never overwrites anyone's figures.
+    const opening = BASE && (NYSE.find((x) => x.ticker === "JPM" && x.close != null) || NYSE.find((x) => x.close != null));
+    if (opening && !touched && $("tick").textContent === PRESETS.memo.tick) choose(opening, true);
   }).catch(() => {
     $("nyse-count").textContent = "unavailable";
     $("nyse-note").textContent = "The NYSE list loads from nyse.json next to this page; open the page from a web server (it is on GitHub Pages) to use it.";
@@ -707,16 +713,19 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
     return "<b>Baseline " + esc(BASE.date) + ":</b> close $" + fmt(x.close) + late +
       (x.change != null ? ", " + pct(100 * x.change, 2) + " on the day" : "") +
       (x.volume != null ? ", volume " + Number(x.volume).toLocaleString("en-CA") : "") +
-      ". Price now starts from it: change it to today's, then enter your cases.";
+      ". Price now and the template's cases start from it: change them to today's price and your own cases.";
   }
-  function choose(x) {
+  // A profile, as the projection's subject. With a baseline close, the price and a TEMPLATE's cases and stop come
+  // from it, so the chart is drawn at once. `quiet` (the page's first choice) leaves the focus where it is.
+  function choose(x, quiet) {
     preset({ tick: x.ticker, sector: x.sector, company: true, price: x.close ?? "", stop: "", months: Number($("pj-months").value), conv: "Medium", vol: Number($("pj-vol").value),
       bull: ["", 25], base: ["", 50], bear: ["", 25] });
+    if (x.close != null) fillTemplate();
     $("picked").hidden = false;
     $("picked").innerHTML = "<b>" + esc(x.name) + "</b> · NYSE: " + esc(x.ticker) + "<br>" + esc(x.sector) + (x.industry ? " · " + esc(x.industry) : "") +
       ' · <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=' + x.cik + '" target="_blank" rel="noopener">SEC filings ↗</a>' +
       "<br>" + baseline(x);
-    $("pj-price").focus();
+    if (!quiet) $("pj-price").focus();
   }
   $("nyse-q").addEventListener("input", search);
   $("nyse-sector").addEventListener("change", search);
@@ -728,15 +737,18 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
   });
   $("nyse-list").addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) choose(shown[+li.dataset.i]); });
 
-  // TEMPLATE (above) fills the cases from the price; the mark comes off as soon as a case is edited.
-  $("tpl-fill").addEventListener("click", () => {
+  // TEMPLATE (above) fills the cases from the price; the mark comes off as soon as a case is edited. Choosing a
+  // ticker with a baseline close fills it too, so its chart is drawn at once from that close (see choose()).
+  function fillTemplate() {
     const price = n($("pj-price").value);
-    if (!(price > 0)) { $("pj-price").focus(); return; }
+    if (!(price > 0)) return false;
     const r2 = IpoCore.round2;
     for (const c of ["bull", "base", "bear"]) { $("pj-" + c + "-v").value = r2(price * TEMPLATE[c][0]); $("pj-" + c + "-p").value = TEMPLATE[c][1]; }
     if (!(n($("pj-stop").value) > 0)) $("pj-stop").value = r2(price * TEMPLATE.stop);
     $("tpl").hidden = false; draw();
-  });
+    return true;
+  }
+  $("tpl-fill").addEventListener("click", () => { if (!fillTemplate()) $("pj-price").focus(); });
   for (const id of ["pj-bull-v", "pj-bull-p", "pj-base-v", "pj-base-p", "pj-bear-v", "pj-bear-p"]) $(id).addEventListener("input", () => { $("tpl").hidden = true; });
 
   // ---------- 01.5 trade options: every idea projected and sized, sorted by one measure
