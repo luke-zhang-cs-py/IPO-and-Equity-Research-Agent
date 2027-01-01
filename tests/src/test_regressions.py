@@ -187,3 +187,21 @@ def test_later_signals_in_a_run_see_the_cash_the_fees_took(tmp_path):
     first, second = (ln["result"] for ln in paper.run(signals, start, broker, log=tmp_path / "log.jsonl"))
     assert first["filled"] == 100 and first["fees"] == pytest.approx(50.0)
     assert second["sized_at_entry"] == 495 and second["filled"] == 495
+
+
+@pytest.mark.parametrize("months", [0, -3, 10**6, True, "twelve"])
+def test_a_forecast_needs_a_horizon_it_can_mature_in(months, tmp_path, monkeypatch):
+    # 0 or a negative horizon was due before the forecast was made; 10**6 months lands past the year 9999, and that
+    # one row crashed track.py's report for the whole ledger
+    monkeypatch.setattr(tools, "LEDGER", tmp_path / "ledger.jsonl")
+    with pytest.raises(tools.ToolError, match="horizon_months"):
+        tools.record_forecast("ABC", "Overweight", 20.0, 10.0, "2026-01-02", months)
+    assert not (tmp_path / "ledger.jsonl").exists()
+
+
+def test_a_forecast_horizon_of_a_month_to_ten_years_is_logged(tmp_path, monkeypatch):
+    monkeypatch.setattr(tools, "LEDGER", tmp_path / "ledger.jsonl")
+    for months in (1, 120, "12"):
+        tools.record_forecast("ABC", "Overweight", 20.0, 10.0, "2026-01-02", months)
+    rows = (tmp_path / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
+    assert [json.loads(r)["horizon_months"] for r in rows] == [1, 120, 12]

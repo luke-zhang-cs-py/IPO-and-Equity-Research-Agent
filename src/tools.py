@@ -30,6 +30,7 @@ MAX_RESULT_CHARS = 30_000
 DOC_CHUNK_CHARS = 25_000
 RATINGS = ["Overweight", "Equal-weight", "Underweight"]     # what record_forecast accepts
 CONVICTIONS = ["Low", "Medium", "High"]
+MAX_HORIZON_MONTHS = 120    # record_forecast's longest horizon: ten years (a memo's is twelve months)
 
 # Set by a backtest (kit.py backtest): nothing filed, dated or observed after this day reaches the model.
 AS_OF = {"date": None}
@@ -601,7 +602,7 @@ TOOL_DEFS = [
                            "expected_return_pct": {"type": "number", "description": "e.g. 18.5 for +18.5%"},
                            "price": {"type": "number", "description": "The price the expected return is measured from"},
                            "price_date": {"type": "string", "description": "YYYY-MM-DD of that price"},
-                           "horizon_months": {"type": "integer", "description": "Default 12"},
+                           "horizon_months": {"type": "integer", "description": f"1 to {MAX_HORIZON_MONTHS}; default 12"},
                            "bull_value": {"type": "number", "description": "BULL-case value per share"},
                            "bull_prob": {"type": "number", "description": "BULL-case probability, percent"},
                            "bear_value": {"type": "number", "description": "BEAR-case value per share"},
@@ -683,6 +684,14 @@ def record_forecast(symbol, rating, expected_return_pct, price, price_date, hori
         raise ToolError("price must be above 0")
     if conviction is not None and conviction not in CONVICTIONS:
         raise ToolError(f"conviction must be one of {CONVICTIONS}")
+    # a horizon track.py can mature: 0 or less is due before the forecast is made, and a huge one lands past the year
+    # 9999, which no date can hold
+    try:
+        months = int(horizon_months)
+    except (TypeError, ValueError):
+        months = None
+    if isinstance(horizon_months, bool) or months is None or not 1 <= months <= MAX_HORIZON_MONTHS:
+        raise ToolError(f"horizon_months must be a whole number of months, 1 to {MAX_HORIZON_MONTHS}")
     scen = {"bull_value": bull_value, "bull_prob": bull_prob, "base_value": base_value, "base_prob": base_prob,
             "bear_value": bear_value, "bear_prob": bear_prob}
     for k, v in scen.items():
@@ -699,7 +708,7 @@ def record_forecast(symbol, rating, expected_return_pct, price, price_date, hori
         raise ToolError("price_date must be YYYY-MM-DD") from e
     entry = {"date": _cutoff() or dt.date.today().isoformat(), "symbol": sym, "rating": rating,
              "expected_return_pct": float(expected_return_pct), "price": float(price),
-             "price_date": str(price_date), "horizon_months": int(horizon_months),
+             "price_date": str(price_date), "horizon_months": months,
              **{k: float(v) for k, v in scen.items() if v is not None},
              **({"conviction": conviction} if conviction else {})}
     if _cutoff():
