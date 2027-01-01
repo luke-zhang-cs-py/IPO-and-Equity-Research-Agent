@@ -1,13 +1,20 @@
 """Rebuild docs/app/nyse.json: every NYSE ticker the SEC lists, with its company, CIK and a sector from its SIC code.
 
-    python scripts/build_nyse.py
+    python scripts/build_nyse.py                          # the list, from the SEC
+    python scripts/build_nyse.py --baseline 2026-12-31    # add each ticker's close on that date: the baseline snapshot
 
 Sources are the SEC's own (public domain): company_tickers_exchange.json for the tickers and exchange, and each
 company's EDGAR header for its SIC code. Needs SEC_USER_AGENT in .env. About 2,600 small requests, six at a time but
 under the SEC's fair-access limit of 10 a second; finished companies are cached in bench_data/, so a rerun picks up
 where it stopped.
-The SEC lists no prices: the demo asks for one.
+
+The SEC lists no prices. --baseline adds them from Yahoo's daily bars, through the keyless bot's own adapter and
+polite client (bot/adapters/yahoo.py, bot/http.py: no key, 2 requests a second, about half an hour for the list): for
+each ticker the last close on or before the date, the date of that close (an illiquid issue may last have traded days
+earlier), its change from the close before, and that day's volume. A ticker Yahoo doesn't know gets no price. Finished
+tickers are cached in bench_data/ too, and a rebuild of the list keeps the baseline of every ticker still on it.
 """
+import argparse
 import concurrent.futures
 import datetime as dt
 import html
@@ -20,10 +27,17 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))          # the keyless bot (bot/), whose Yahoo adapter reads the baseline
 
 OUT = ROOT / "docs" / "app" / "nyse.json"
 CACHE = ROOT / "bench_data" / "nyse_sic.json"
+SOURCE = "SEC company_tickers_exchange.json and EDGAR company headers (SIC); sector mapped from SIC"
+FIELDS = ["ticker", "name", "cik", "sector", "industry"]
+BASELINE_FIELDS = ["close", "close_date", "change", "volume"]
+BASELINE_SOURCE = "Yahoo Finance daily bars (bot/adapters/yahoo.py): the last close on or before the date"
+BASELINE_WINDOW = 31       # calendar days read back from the date: an illiquid issue can go weeks without a trade
 SEC_INTERVAL = 0.125       # seconds between request starts: 8 a second, under the SEC's fair-access limit of 10
+YAHOO_INTERVAL = 0.5       # Yahoo publishes no limit: 2 a second, the rate the bot reads it at
 SECTORS = ["Technology", "Health Care", "Financials", "Real Estate", "Energy", "Materials", "Industrials",
            "Consumer Discretionary", "Consumer Staples", "Communication", "Utilities", "Other"]
 
@@ -73,8 +87,10 @@ def sic_of(cik, get, headers):
     return [code.group(1) if code else None, desc.group(1).strip() if desc else None]
 
 
-def look_up_all(ciks, lookup, cache, save=lambda: None, interval=SEC_INTERVAL, workers=6, retries=3, backoff=2.0):
-    """Fill cache[str(cik)] with lookup(cik) for each CIK, a few at a time, starting requests `interval` apart.
+def look_up_all(ciks, lookup, cache, save=lambda: None, interval=SEC_INTERVAL, workers=6, retries=3, backoff=2.0,
+                label="CIK"):
+    """Fill cache[str(cik)] with lookup(cik) for each CIK (or other key, named by `label` in the log), a few at a
+    time, starting requests `interval` apart.
 
     A CIK whose every try fails is returned in the failed list and left out of the cache, so the next run retries it.
     save() is called every 100 lookups and at the end, so an interrupted run keeps its progress.
@@ -91,7 +107,7 @@ def look_up_all(ciks, lookup, cache, save=lambda: None, interval=SEC_INTERVAL, w
             try:
                 return cik, lookup(cik)
             except Exception as e:       # a throttled or failed request: wait and try again
-                print(f"  CIK {cik}: {e}; retrying", flush=True)
+                print(f"  {label} {cik}: {e}; retrying", flush=True)
                 time.sleep(backoff * (1 + attempt))
         return cik, None
 
@@ -117,7 +133,89 @@ def rows_for(nyse, fields, cache):
     return sorted(rows, key=lambda x: x[0])
 
 
-def main():
+def baseline_of(bars, day):
+    """[close, close_date, change, volume] from a ticker's daily bars: the last close on or before `day` (an ISO date),
+    the date of that close, its change from the close before it (a fraction; None without an earlier bar) and that
+    day's volume. All four are None when no bar falls on or before the day."""
+    upto = sorted((b for b in bars if b["date"] <= day and b.get("close") is not None), key=lambda b: b["date"])
+    if not upto:
+        return [None] * len(BASELINE_FIELDS)
+    last = upto[-1]
+    before = upto[-2]["close"] if len(upto) > 1 else None
+    change = round(last["close"] / before - 1, 6) if before else None
+    volume = int(last["volume"]) if last.get("volume") is not None else None
+    return [round(last["close"], 4), last["date"], change, volume]
+
+
+def yahoo_lookup(http, day):
+    """lookup(ticker) for look_up_all: the ticker's baseline from Yahoo's daily bars, read through the bot's adapter.
+
+    A ticker Yahoo doesn't know gets the all-None baseline, which is cached (asking again won't help); any other
+    failure raises, so the ticker is retried and, if it keeps failing, left uncached for the next run."""
+    from bot.adapters import yahoo
+    from bot.http import SourceError
+    end = dt.date.fromisoformat(day)
+    start = end - dt.timedelta(days=BASELINE_WINDOW)
+
+    def lookup(ticker):
+        try:
+            bars, _ = yahoo.parse(http.get(yahoo.url(ticker, start, end)), ticker)
+        except SourceError as e:
+            if e.kind == "not_found":
+                return [None] * len(BASELINE_FIELDS)
+            raise
+        return baseline_of(bars, day)
+    return lookup
+
+
+def with_baseline(rows, baseline):
+    """The rows' five list fields, then the four baseline values: baseline[ticker], or all None for one it lacks."""
+    return [list(r[:len(FIELDS)]) + list(baseline.get(r[0]) or [None] * len(BASELINE_FIELDS)) for r in rows]
+
+
+def write(rows, as_of, baseline=None):
+    """nyse.json: the list, and when a baseline is given (its date and source) the four baseline fields per row, with
+    how many tickers have a price and how many closed on the date itself, counted from the rows being written."""
+    doc = {"source": SOURCE, "as_of": as_of, "fields": FIELDS + (BASELINE_FIELDS if baseline else []), "rows": rows}
+    if baseline:
+        day, close, close_date = baseline["date"], len(FIELDS), len(FIELDS) + 1
+        doc["baseline"] = {"date": day, "source": baseline["source"],
+                           "priced": sum(r[close] is not None for r in rows),
+                           "closed_on_date": sum(r[close_date] == day for r in rows)}
+    OUT.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    return doc
+
+
+def add_baseline(day, http=None):
+    """Add `day`'s baseline snapshot to every ticker in nyse.json, looking up only those not cached yet."""
+    dt.date.fromisoformat(day)                     # a malformed date stops here, before any request
+    doc = json.loads(OUT.read_text(encoding="utf-8"))
+    rows = [r[:len(FIELDS)] for r in doc["rows"]]
+    cache_file = CACHE.parent / f"nyse_baseline_{day}.json"      # beside the SIC cache, in bench_data/
+    cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
+    todo = [r[0] for r in rows if r[0] not in cache]
+    print(f"{len(rows)} NYSE tickers; {len(todo)} to look up for the {day} baseline")
+    if http is None:                               # the real network, through the bot's polite client
+        from bot.config import settings
+        from bot.http import Http
+        http = Http(settings())
+    cache_file.parent.mkdir(exist_ok=True)
+    failed = look_up_all(todo, yahoo_lookup(http, day), cache, interval=YAHOO_INTERVAL, workers=4, label="ticker",
+                         save=lambda: cache_file.write_text(json.dumps(cache), encoding="utf-8"))
+    if failed:
+        print(f"  {len(failed)} tickers could not be read and have no price this time; run again to retry them")
+    rows = with_baseline(rows, cache)
+    meta = write(rows, doc["as_of"], {"date": day, "source": BASELINE_SOURCE})["baseline"]
+    print(f"{OUT} ({OUT.stat().st_size // 1024} KB): {meta['priced']} of {len(rows)} tickers priced, "
+          f"{meta['closed_on_date']} of them closing on {day} itself")
+
+
+def main(argv=()):
+    parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
+    parser.add_argument("--baseline", metavar="YYYY-MM-DD", help="add each ticker's close on or before this date")
+    args = parser.parse_args(list(argv))
+    if args.baseline:
+        return add_baseline(args.baseline)
     import ipo_bot
     import tools
     ipo_bot.load_env()
@@ -134,12 +232,13 @@ def main():
     if failed:
         print(f"  {len(failed)} companies could not be looked up and have no sector this time; run again to retry them")
     rows = rows_for(nyse, fields, cache)
-    OUT.write_text(json.dumps({
-        "source": "SEC company_tickers_exchange.json and EDGAR company headers (SIC); sector mapped from SIC",
-        "as_of": dt.date.today().isoformat(), "fields": ["ticker", "name", "cik", "sector", "industry"], "rows": rows,
-    }, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    # A rebuild keeps the baseline snapshot of every ticker still listed; a new ticker has none until --baseline.
+    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    if old.get("baseline"):
+        rows = with_baseline(rows, {r[0]: r[len(FIELDS):] for r in old["rows"]})
+    write(rows, dt.date.today().isoformat(), old.get("baseline"))
     print(f"{OUT} ({OUT.stat().st_size // 1024} KB, {len(rows)} tickers)")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
