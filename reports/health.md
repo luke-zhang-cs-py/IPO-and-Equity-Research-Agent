@@ -1,6 +1,6 @@
 # Bot health
 
-Run `20270101T102946Z-edgar-08fa33` at 2027-01-01T10:29:46Z, data through the 2026-12-31 session. **Status: degraded.**
+Run `20270101T161712Z-monthly-fdb0b7` at 2027-01-01T16:17:12Z, data through the 2026-12-31 session. **Status: degraded.**
 
 ## Coverage
 
@@ -19,7 +19,7 @@ Run `20270101T102946Z-edgar-08fa33` at 2027-01-01T10:29:46Z, data through the 20
 
 ## Sources this run
 
-- edgar_skipped: reason=SEC_USER_AGENT is not set; EDGAR asks every caller for "Name email"
+- every source answered
 
 ## IPO pipeline
 
