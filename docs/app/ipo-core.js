@@ -25,7 +25,9 @@
 
   function validate(raw) {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new PortfolioError("the portfolio file must be a JSON object");
-    const rules = Object.assign(Object.create(null), DEFAULT_RULES, raw.rules || {});   // a "__proto__" key is data, not the prototype
+    const given = truthy(raw.rules) ? raw.rules : {};
+    if (!isDict(given)) throw new PortfolioError("rules must be an object");
+    const rules = Object.assign(Object.create(null), DEFAULT_RULES, given);   // a "__proto__" key is data, not the prototype
     for (const k of ["max_position_pct", "max_sector_pct", "risk_per_trade_pct", "min_cash_pct"]) {
       rules[k] = num(rules[k], "rules." + k);
       if (rules[k] > 100) throw new PortfolioError("rules." + k + " is a percentage: at most 100");
@@ -36,16 +38,20 @@
         if (rules[k] > ceiling) throw new PortfolioError("rules." + k + " is at most " + (ceiling >= 1e6 ? ceiling.toExponential() : ceiling));   // {ceiling:g}
       }
     }
+    const dayPnl = raw.day_pnl === undefined ? 0 : raw.day_pnl;      // checked in the Python's order: day_pnl, equity_high, halted
+    if (typeof dayPnl !== "number" || !isFinite(dayPnl)) throw new PortfolioError("day_pnl must be a number (negative for a loss)");
     const equityHigh = raw.equity_high == null ? null : num(raw.equity_high, "equity_high");
     const halted = raw.halted === undefined ? false : raw.halted;
     if (typeof halted !== "boolean") throw new PortfolioError("halted must be true or false");
-    const dayPnl = raw.day_pnl === undefined ? 0 : raw.day_pnl;
-    if (typeof dayPnl !== "number" || !isFinite(dayPnl)) throw new PortfolioError("day_pnl must be a number (negative for a loss)");
+    const givenScale = truthy(rules.conviction_scale) ? rules.conviction_scale : {};
+    if (!isDict(givenScale)) throw new PortfolioError("rules.conviction_scale must be an object");
     const scale = Object.create(null);         // likewise a conviction named "__proto__"
-    for (const [k, v] of Object.entries(rules.conviction_scale || {})) scale[String(k)] = num(v, "conviction_scale." + k);
+    for (const [k, v] of Object.entries(givenScale)) scale[String(k)] = num(v, "conviction_scale." + k);
     rules.conviction_scale = scale;
+    const listed = truthy(raw.holdings) ? raw.holdings : [];
+    if (!Array.isArray(listed)) throw new PortfolioError("holdings must be a list");
     const holdings = [], seen = new Set(), text = (x, fallback) => truthy(x) ? pyStr(x) : fallback;   // str(x or fallback)
-    (raw.holdings || []).forEach((h, i) => {
+    listed.forEach((h, i) => {
       if (!h || typeof h !== "object" || !text(h.symbol, "").trim()) throw new PortfolioError("holding " + (i + 1) + " needs a symbol");
       const sym = text(h.symbol, "").trim().toUpperCase();
       if (seen.has(sym)) throw new PortfolioError(sym + " is listed twice");

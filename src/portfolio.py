@@ -66,7 +66,10 @@ def load(path):
 def validate(raw):
     if not isinstance(raw, dict):
         raise PortfolioError("the portfolio file must be a JSON object")
-    rules = {**DEFAULT_RULES, **(raw.get("rules") or {})}
+    given = raw.get("rules") or {}
+    if not isinstance(given, dict):
+        raise PortfolioError("rules must be an object")
+    rules = {**DEFAULT_RULES, **given}
     for k in ("max_position_pct", "max_sector_pct", "risk_per_trade_pct", "min_cash_pct"):
         rules[k] = _num(rules[k], f"rules.{k}")
         if rules[k] > 100:
@@ -86,9 +89,14 @@ def validate(raw):
     if not isinstance(halted, bool):
         raise PortfolioError("halted must be true or false")
     scale = rules.get("conviction_scale") or {}
+    if not isinstance(scale, dict):
+        raise PortfolioError("rules.conviction_scale must be an object")
     rules["conviction_scale"] = {str(k): _num(v, f"conviction_scale.{k}") for k, v in scale.items()}
+    listed = raw.get("holdings") or []
+    if not isinstance(listed, list):
+        raise PortfolioError("holdings must be a list")
     holdings, seen = [], set()
-    for i, h in enumerate(raw.get("holdings") or []):
+    for i, h in enumerate(listed):
         if not isinstance(h, dict) or not str(h.get("symbol") or "").strip():   # null is no symbol, not "None"
             raise PortfolioError(f"holding {i + 1} needs a symbol")
         sym = str(h["symbol"]).strip().upper()

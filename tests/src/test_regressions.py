@@ -205,3 +205,14 @@ def test_a_forecast_horizon_of_a_month_to_ten_years_is_logged(tmp_path, monkeypa
         tools.record_forecast("ABC", "Overweight", 20.0, 10.0, "2026-01-02", months)
     rows = (tmp_path / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
     assert [json.loads(r)["horizon_months"] for r in rows] == [1, 120, 12]
+
+
+@pytest.mark.parametrize("raw, refusal", [
+    ({"rules": [1]}, "rules must be an object"), ({"rules": "strict"}, "rules must be an object"),
+    ({"rules": {"conviction_scale": [0.5, 1]}}, "rules.conviction_scale must be an object"),
+    ({"holdings": {"symbol": "AAA"}}, "holdings must be a list"), ({"holdings": "AAA"}, "holdings must be a list"),
+    ({"holdings": 5}, "holdings must be a list")])
+def test_a_portfolio_file_of_the_wrong_shape_is_refused_not_a_traceback(raw, refusal):
+    # these raised TypeError or AttributeError (a traceback from ipo_bot.py --portfolio), or read "AAA" as three holdings
+    with pytest.raises(portfolio.PortfolioError, match=refusal):
+        portfolio.validate({**EXAMPLE, **raw})
