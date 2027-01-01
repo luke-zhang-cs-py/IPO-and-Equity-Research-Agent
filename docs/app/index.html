@@ -661,16 +661,19 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
   $("p-proj").addEventListener("input", draw);
   $("p-proj").addEventListener("change", draw);
   // ---------- 01.0 the NYSE list: every ticker the SEC lists on the NYSE (scripts/build_nyse.py), searched in the page
-  let NYSE = [], shown = [], active = -1;
+  let NYSE = [], shown = [], active = -1, BASE = null;
   const LIMIT = 200;
   fetch("nyse.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     const f = Object.fromEntries(d.fields.map((k, i) => [k, i]));
+    const at = (r, k) => (k in f ? r[f[k]] : null);    // the baseline snapshot's fields, when the list has one
+    BASE = d.baseline || null;
     NYSE = d.rows.map((r) => ({ ticker: r[f.ticker], name: r[f.name], cik: r[f.cik], sector: r[f.sector], industry: r[f.industry],
+      close: at(r, "close"), closeDate: at(r, "close_date"), change: at(r, "change"), volume: at(r, "volume"),
       hay: (r[f.ticker] + " " + r[f.name] + " " + r[f.industry] + " " + r[f.sector]).toLowerCase() }));
     const sectors = [...new Set(NYSE.map((x) => x.sector))].sort();
     $("nyse-sector").innerHTML = '<option value="">All sectors (' + NYSE.length.toLocaleString("en-CA") + ")</option>" +
       sectors.map((x) => '<option value="' + esc(x) + '">' + esc(x) + " (" + NYSE.filter((y) => y.sector === x).length + ")</option>").join("");
-    $("nyse-count").textContent = NYSE.length.toLocaleString("en-CA") + " TICKERS · SEC " + d.as_of;
+    $("nyse-count").textContent = NYSE.length.toLocaleString("en-CA") + " TICKERS · SEC " + d.as_of + (BASE ? " · CLOSES " + BASE.date : "");
     search();
   }).catch(() => {
     $("nyse-count").textContent = "unavailable";
@@ -684,7 +687,7 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
     hits.sort((a, b) => (q ? exact(a) - exact(b) : 0) || (by === "name" ? a.name.localeCompare(b.name) : by === "sector" ? a.sector.localeCompare(b.sector) || a.ticker.localeCompare(b.ticker) : a.ticker.localeCompare(b.ticker)));
     shown = hits.slice(0, LIMIT); active = shown.length ? 0 : -1;
     $("nyse-list").innerHTML = shown.map((x, i) => '<li role="option" id="ny-' + i + '" data-i="' + i + '" aria-selected="' + (i === active) + '"><b>' + esc(x.ticker) + "</b><span>" + esc(x.name) +
-      "</span><small>" + esc(x.sector) + (x.industry ? " · " + esc(x.industry) : "") + "</small></li>").join("");
+      "</span><small>" + (x.close != null ? "$" + fmt(x.close) + " · " : "") + esc(x.sector) + (x.industry ? " · " + esc(x.industry) : "") + "</small></li>").join("");
     $("nyse-q").setAttribute("aria-activedescendant", active >= 0 ? "ny-" + active : "");
     $("nyse-note").textContent = hits.length > LIMIT ? "Showing " + LIMIT + " of " + hits.length.toLocaleString("en-CA") + " matches: type more or pick a sector to narrow it."
       : hits.length ? hits.length.toLocaleString("en-CA") + " match" + (hits.length === 1 ? "" : "es") + ". Choose one to chart it." : NYSE.length ? "No NYSE ticker matches." : "";
@@ -695,13 +698,24 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
     const li = $("ny-" + i); if (li) li.scrollIntoView({ block: "nearest" });
     $("nyse-q").setAttribute("aria-activedescendant", "ny-" + i);
   }
+  // The profile's baseline line: the close on the snapshot date (or the last one before it, dated, for an issue that
+  // didn't trade that day), the day's change and volume. Price now starts from it.
+  function baseline(x) {
+    if (!BASE) return "The SEC lists no prices: enter today's price, then your cases.";
+    if (x.close == null) return "No close on or before " + esc(BASE.date) + " for this ticker: enter today's price, then your cases.";
+    const late = x.closeDate !== BASE.date ? " (last traded " + esc(x.closeDate) + ")" : "";
+    return "<b>Baseline " + esc(BASE.date) + ":</b> close $" + fmt(x.close) + late +
+      (x.change != null ? ", " + pct(100 * x.change, 2) + " on the day" : "") +
+      (x.volume != null ? ", volume " + Number(x.volume).toLocaleString("en-CA") : "") +
+      ". Price now starts from it: change it to today's, then enter your cases.";
+  }
   function choose(x) {
-    preset({ tick: x.ticker, sector: x.sector, company: true, price: "", stop: "", months: Number($("pj-months").value), conv: "Medium", vol: Number($("pj-vol").value),
+    preset({ tick: x.ticker, sector: x.sector, company: true, price: x.close ?? "", stop: "", months: Number($("pj-months").value), conv: "Medium", vol: Number($("pj-vol").value),
       bull: ["", 25], base: ["", 50], bear: ["", 25] });
     $("picked").hidden = false;
     $("picked").innerHTML = "<b>" + esc(x.name) + "</b> · NYSE: " + esc(x.ticker) + "<br>" + esc(x.sector) + (x.industry ? " · " + esc(x.industry) : "") +
       ' · <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=' + x.cik + '" target="_blank" rel="noopener">SEC filings ↗</a>' +
-      '<br>The SEC lists no prices: enter today\'s price, then your cases.';
+      "<br>" + baseline(x);
     $("pj-price").focus();
   }
   $("nyse-q").addEventListener("input", search);
