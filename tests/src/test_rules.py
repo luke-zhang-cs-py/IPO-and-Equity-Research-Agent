@@ -155,6 +155,26 @@ def test_the_verify_cli_prints_text_or_json_and_exits_1_on_a_failure(tmp_path, c
     assert all(r["pass"] for r in json.loads(capsys.readouterr().out))
 
 
+
+def test_the_verify_cli_writes_a_report_to_keep(tmp_path, capsys):
+    good = tmp_path / "good.md"
+    good.write_text(block(full_block()), encoding="utf-8")
+    assert verify.main([str(good), "--report"]) == 1                   # a report still exits 1 when a check fails
+    out = capsys.readouterr().out
+    today = verify.dt.date.today().isoformat()
+    assert out.startswith("# Memo check: ") and f"Checked {today}" in out and "checks fail.**" in out
+    fails = out.index("- FAIL every multiple is an object")
+    assert fails < out.index("- PASS KEY NUMBERS block present and valid")      # failures first
+    assert "## Scenarios" in out and "## Inputs" in out and "## Sources" in out
+    assert out.endswith("still be wrong._\n") and "  PASS  " not in out   # the report, not the plain listing
+    gone = tmp_path / "gone.md"
+    gone.write_text("no block here", encoding="utf-8")
+    assert verify.main([str(gone), "--report"]) == 1
+    out = capsys.readouterr().out
+    assert out.startswith("# Memo check: untitled memo\n") and "**1 of 1 checks fail.**" in out
+    assert "- FAIL KEY NUMBERS block present and valid: no ```json block" in out and "## Inputs" not in out
+
+
 # ----------------------------------------------------------------------------- portfolio.py
 
 def test_portfolio_load_reports_an_unreadable_file(tmp_path):

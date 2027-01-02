@@ -12,7 +12,8 @@ by hand), each with its close on 2026-12-31 as a baseline to project from, or th
 JPM's, charted from a template's cases); a memo's bull, base
 and bear cases drawn as a price projection (2,000 simulated paths that average out at the probability-weighted value);
 a table of trade ideas you can sort by expected return, reward to risk, chance of hitting the stop or shares allowed;
-and the bot's own sizing rules and memo checks, ported from the Python and tested against it. No API key, nothing uploaded.
+and the bot's own sizing rules and memo checks, ported from the Python and tested against it, with a report of the checks
+to download. No API key, nothing uploaded.
 
 ![A price projection with bull, base and bear paths and 10-90% bands, then sizing a purchase as the stop-working price moves, then the memo checker catching a rating the numbers don't support](docs/demo.gif)
 
@@ -40,7 +41,8 @@ question -> Claude + tools (SEC EDGAR, XBRL, FRED, market data, web, calculator)
 - **11 accuracy checks** run before every answer: identity, freshness, reconciliation, periods and units, outliers, the
   primary filing, scenario consistency, citations, and "unknown" instead of a guess.
 - **KEY NUMBERS:** every memo ends with a JSON block that `verify.py` recomputes: market cap, EV, multiples, the
-  scenario maths and the rating thresholds. A second model call (`audit.py`) audits the memo against its sources.
+  scenario maths and the rating thresholds; `--report` writes the result as a Markdown report to keep, the same one
+  the demo's memo tab downloads. A second model call (`audit.py`) audits the memo against its sources.
 - **Identity from the SEC's own records:** `edgar_listing` gives a company's tickers, exchanges and former names,
   its listing and delisting filings of the last 12 months (Form 25 and 25-NSE, 15, 8-A, 8-K item 3.01), and for a
   foreign filer the filings that state its ADR ratio. With a memo's saved sources, `verify.py` checks that the
@@ -124,11 +126,13 @@ python evaluation/tracker.py                             # the paper bot against
 ## Tests
 
 ```bash
-python -m pytest -q tests evaluation/harness   # 870 offline tests, free: 674 for the research code and scripts (22
+python -m pytest -q tests evaluation/harness   # 873 offline tests, free: 677 for the research code and scripts (23
                                               # need Node: the browser demo against the Python: every check's name and
-                                              # verdict and the few details the demo shows, sizing, earnings dates;
-                                              # 14 need Playwright's Chromium: the pages' light and dark themes, and
-                                              # the NYSE picker's baseline, in a browser) and 196 for the keyless bot;
+                                              # verdict and the few details the demo shows, the report, sizing,
+                                              # earnings dates;
+                                              # 15 need Playwright's Chromium: the pages' light and dark themes, the
+                                              # memo report, and the NYSE picker's baseline, in a browser) and 196 for
+                                              # the keyless bot;
                                               # both at 100% line and branch coverage, over every non-test .py file
 python scripts/js_coverage.py              # the browser demo's JavaScript (docs/app/*.js): runs the Node tests with
                                            # NODE_V8_COVERAGE set and reports line, function and branch coverage

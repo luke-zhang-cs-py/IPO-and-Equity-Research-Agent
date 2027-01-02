@@ -478,6 +478,49 @@ def test_every_memo_check_matches_the_python():
     assert_memos_match(memos, run_js({"sizes": [], "views": [], "memos": memos})["memos"])
 
 
+# ----------------------------------------------------------------------------- the report
+# verify.report and the demo's memoReport, given the same memo and the same check results, write the same text to the
+# character. (The demo's own checks leave most details blank, so the Python's results go to both: this is the report's
+# contract, not the checks'.) Odd shapes reach every branch: values with | and line breaks, floats as written, lone
+# values where lists belong, lists where objects belong, and no block at all.
+REPORT = """
+const core = require(process.argv[1]);
+let input = '';
+process.stdin.on('data', (d) => input += d).on('end', () => {
+  const job = JSON.parse(input);
+  process.stdout.write(JSON.stringify(job.map(([memo, results]) => core.memoReport(memo, results, '2027-01-01'))));
+});
+"""
+ODD_REPORTS = [
+    '```json\n{"key_numbers": {"subject": {"company": "A|B\\nCo", "ticker": "AB", "exchange": ""}, "as_of": "2026-12-31",'
+    ' "inputs": {"price": 12.50, "shares": 3, "whole": 3.0, "odd": [1, 2.0], "flag": true, "nothing": null},'
+    ' "outputs": {"market_cap": 1e3, "multiples": [{"name": "P/E", "value": 20.0}, 7, 7.0, {"value": 3}], "note": "x|y"},'
+    ' "scenarios": {"bull": {"value": 1}, "base": 5, "reference_price": 10.0}, "rating": "", "conviction": "High",'
+    ' "flags": "one flag", "unknown": ["x", 2, 1.5], "sources": [{"id": 1, "title": "t"}, "plain", 3.5, 4.0, {"url": "u"}]}}\n```',
+    '```json\n{"key_numbers": {"sources": "lone source", "inputs": {}, "outputs": {"multiples": 5}, "scenarios": {},'
+    ' "stop_working_price": 4.0}}\n```',
+    '```json\n{"key_numbers": {"sources": 42.0, "flags": {}, "unknown": [], "subject": "x", "scenarios": [1]}}\n```',
+    '```json\n{"key_numbers": {"subject": {"ticker": "ZZ"}, "sources": [], "rating": "Overweight"}}\n```',
+]
+
+
+def test_the_report_is_the_pythons_to_the_character():
+    memos = all_memos() + ODD_REPORTS
+    jobs = [[m, [list(r) for r in verify.check_memo(m)]] for m in memos]
+    jobs.append([ODD_REPORTS[0], [["a failure with nothing to say", False, ""], ["a pass", True, "ignored"]]])
+    r = subprocess.run([NODE, "-e", REPORT, str(CORE)], input=json.dumps(jobs), capture_output=True, text=True,
+                       encoding="utf-8", timeout=60)
+    assert r.returncode == 0, r.stderr
+    got = json.loads(r.stdout)
+    assert len(got) == len(jobs)
+    for (memo, results), js in zip(jobs, got):
+        assert js == verify.report(memo, [tuple(x) for x in results], "2027-01-01"), memo[:120]
+    odd = got[len(all_memos())]
+    assert "# Memo check: A\\|B Co (AB)" in odd and "| odd | [1, 2.0] |  |  |  |" in odd and "| P/E | 20.0 |" in odd and "| whole | 3.0 |  |  |  |" in odd
+    assert "- one flag" in odd and "- [1] t" in odd and "- plain" in odd and "- 3.5" in odd and "- 4.0" in odd and "| multiple | 7.0 |" in odd and "| market_cap | 1000.0 |" in odd
+    assert got[-1].count("- FAIL a failure with nothing to say\n") == 1 and "ignored" not in got[-1]
+
+
 # Browsers before Chrome 114, Firefox 135 and Safari 18.4 give JSON.parse's reviver no source text: the checks must not
 # depend on it, so the same memos run again with JSON.parse stripped of that argument.
 OLD_BROWSER = """

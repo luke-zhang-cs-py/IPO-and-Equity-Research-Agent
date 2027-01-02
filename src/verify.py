@@ -2,6 +2,7 @@
 
     python src/verify.py memos/2026-10-06_101500.md      check one saved memo
     python src/verify.py memo.md --json                   the results as JSON
+    python src/verify.py memo.md --report > report.md     a report to keep: the memo's figures and every check
 
 With the memo's saved sources beside it (memos/X.sources.json, written by ipo_bot.py), the subject is also
 checked against the SEC's own records: the ticker is one the SEC lists, the exchange is the one it lists the
@@ -406,6 +407,100 @@ def check_memo_with_sources(memo, sources):
     return rows
 
 
+# ----------------------------------------------------------------------------- the report
+#
+# What the checks found, as a document to keep or pass on: who the memo is about, its rating and scenarios, the figures
+# it used, every check (failures first, with what they compared), its flags, unknowns and sources. Every value is
+# printed as str() prints it, so the browser demo (ipo-core.js, memoReport) writes the same text, and a test holds the
+# two to it.
+
+def _get(o, key):
+    return o.get(key) if isinstance(o, dict) else None
+
+
+def _cell(v):
+    """A value as Markdown text: str(v), nothing for a missing or empty one, and no | or line break to split a table."""
+    if v is None or (isinstance(v, str) and v == ""):
+        return ""
+    return str(v).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
+
+
+def _row(cells):
+    return "| " + " | ".join(cells) + " |"
+
+
+def report(memo, results, checked_on):
+    """A Markdown report of one memo: results are check_memo's (or check_memo_with_sources') rows, checked_on the date
+    the checks ran. A memo with no readable block still gets one: its title, its verdict and the failed check."""
+    try:
+        k = extract(memo)
+    except BlockError:
+        k = None
+    subj = _get(k, "subject")
+    ids = [x for x in (_cell(_get(subj, "ticker")), _cell(_get(subj, "exchange"))) if x]
+    out = ["# Memo check: " + (_cell(_get(subj, "company")) or "untitled memo") + (" (" + ", ".join(ids) + ")" if ids else ""), ""]
+    as_of = _cell(_get(k, "as_of"))
+    out += ["Checked " + checked_on + (" · KEY NUMBERS as of " + as_of if as_of else "") + ".", ""]
+    bad = [r for r in results if not r[1]]
+    out += [(f"**{len(bad)} of {len(results)} checks fail.**" if bad else f"**All {len(results)} checks pass.**"), ""]
+    if k is not None:
+        rating, conviction, stop = (_cell(k.get(f)) for f in ("rating", "conviction", "stop_working_price"))
+        said = [p for p in (rating, conviction and conviction + " conviction", stop and "stop-working price " + stop) if p]
+        if said:
+            out += ["## Rating", "", ", ".join(said) + ".", ""]
+        sc = k.get("scenarios")
+        if isinstance(sc, dict):
+            out += ["## Scenarios", "", _row(["Case", "Value", "Probability (%)"]), _row(["---"] * 3)]
+            out += [_row([case.capitalize(), _cell(_get(sc.get(case), "value")), _cell(_get(sc.get(case), "prob"))])
+                    for case in ("bull", "base", "bear")]
+            out.append("")
+            sums = [f"- {label}: {_cell(sc.get(key))}" for label, key in (
+                ("Reference price", "reference_price"), ("Probability-weighted value", "pwv"),
+                ("Expected return (%)", "expected_return_pct")) if _cell(sc.get(key))]
+            if sums:
+                out += sums + [""]
+        inputs = k.get("inputs")
+        if isinstance(inputs, dict) and inputs:
+            out += ["## Inputs", "", _row(["Input", "Value", "Unit", "As of", "Source"]), _row(["---"] * 5)]
+            for key, v in inputs.items():
+                fields = [_cell(_get(v, f)) for f in ("value", "unit", "as_of", "source")] if isinstance(v, dict) \
+                    else [_cell(v), "", "", ""]
+                out.append(_row([_cell(key)] + fields))
+            out.append("")
+        outputs = k.get("outputs")
+        if isinstance(outputs, dict) and outputs:
+            out += ["## Outputs", "", _row(["Output", "Value"]), _row(["---"] * 2)]
+            for key, v in outputs.items():
+                if key == "multiples" and isinstance(v, list):
+                    out += [_row([_cell(_get(m, "name")) or "multiple", _cell(m.get("value")) if isinstance(m, dict)
+                                  else _cell(m)]) for m in v]
+                else:
+                    out.append(_row([_cell(key), _cell(v)]))
+            out.append("")
+    out += ["## Checks", ""]
+    for name, ok, detail in bad + [r for r in results if r[1]]:
+        out.append(("- PASS " if ok else "- FAIL ") + name + (": " + detail if detail and not ok else ""))
+    out.append("")
+    if k is not None:
+        for title, key in (("Flags", "flags"), ("Unknowns", "unknown")):
+            items = [str(u) for u in _as_list(k.get(key))]
+            if items:
+                out += ["## " + title, ""] + ["- " + i for i in items] + [""]
+        sources = _as_list(k.get("sources"))
+        if sources:
+            out += ["## Sources", ""]
+            for src in sources:
+                if isinstance(src, dict):
+                    head = _cell(src.get("id"))
+                    text = ", ".join(x for x in (_cell(src.get(f)) for f in ("title", "url", "date")) if x)
+                    out.append("- " + ("[" + head + "] " if head else "") + text)
+                else:
+                    out.append("- " + _cell(src))
+            out.append("")
+    out.append("_The checks are mechanical: a memo can pass them all and its analysis still be wrong._")
+    return "\n".join(out) + "\n"
+
+
 def _sources_beside(path):
     """The tool results ipo_bot.save wrote next to a memo (memos/X.md -> memos/X.sources.json), or None."""
     p = pathlib.Path(path)
@@ -421,9 +516,12 @@ def main(argv):
     bad = 0
     for path in paths:
         with open(path, encoding="utf-8") as f:
-            results = check_memo_with_sources(f.read(), _sources_beside(path))
+            memo = f.read()
+        results = check_memo_with_sources(memo, _sources_beside(path))
         bad += sum(not ok for _, ok, _ in results)
-        if "--json" in argv:
+        if "--report" in argv:
+            print(report(memo, results, dt.date.today().isoformat()), end="")
+        elif "--json" in argv:
             print(json.dumps([{"check": n, "pass": ok, "detail": d} for n, ok, d in results], indent=1))
         else:
             print(f"\n{path}")
