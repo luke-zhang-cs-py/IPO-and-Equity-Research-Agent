@@ -419,3 +419,7 @@ def test_the_reviewed_overrides_are_in_the_published_list():
         assert not re.search(r"price\.py|Yahoo now|zero-volume|\b404\b", note), (t, note)
     for t in overrides["yahoo_symbols"]:
         assert by[t][f["close_date"]] == day, t                     # each renamed ticker has its year-end close
+    # an issuer's exchange-traded notes share its CIK and SIC, but are not the bank: only BMO itself is labelled one
+    bmo = {r[f["ticker"]]: r[f["industry"]] for r in DATA["rows"] if r[f["cik"]] == 927971}
+    assert bmo.pop("BMO") == "Commercial Banks, Nec" and len(bmo) > 20
+    assert all(i.startswith("Exchange-Traded Note - ") for i in bmo.values()), bmo
