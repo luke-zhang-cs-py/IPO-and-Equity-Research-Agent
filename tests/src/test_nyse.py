@@ -131,6 +131,7 @@ def sec(tmp_path, monkeypatch):
     import tools
     monkeypatch.setattr(build_nyse, "OUT", tmp_path / "nyse.json")
     monkeypatch.setattr(build_nyse, "CACHE", tmp_path / "bench_data" / "nyse_sic.json")
+    monkeypatch.setattr(build_nyse, "OVERRIDES", tmp_path / "nyse_overrides.json")     # none, unless a test writes one
     monkeypatch.setattr(build_nyse.time, "sleep", lambda s: None)
     monkeypatch.setattr(ipo_bot, "load_env", lambda: None)
     monkeypatch.setattr(tools, "_sec_headers", lambda: {"User-Agent": "Test test@example.com"})
@@ -312,3 +313,109 @@ def test_the_command_line_runs_the_baseline_and_the_real_client_is_the_bots(sec,
     monkeypatch.setattr(bot.http, "Http", Http)
     build_nyse.main(["--baseline", DAY])
     assert made == ["the bot's settings"] and "0 of 4 tickers priced" in capsys.readouterr().out
+
+
+# ----------------------------------------------------------------- reviewed overrides (scripts/nyse_overrides.json)
+
+def test_overrides_load_and_a_bad_category_is_refused(tmp_path):
+    assert build_nyse.load_overrides(tmp_path / "none.json") == {"categories": {}, "yahoo_symbols": {}, "notes": {}}
+    f = tmp_path / "o.json"
+    f.write_text(json.dumps({"categories": {"ABC": {"sector": "Energy", "industry": "Pipelines"}}, "notes": {"X": "Gone."}}),
+                 encoding="utf-8")
+    assert build_nyse.load_overrides(f) == {"categories": {"ABC": {"sector": "Energy", "industry": "Pipelines"}},
+                                            "yahoo_symbols": {}, "notes": {"X": "Gone."}}
+    for bad in ({"sector": "Crypto", "industry": "Coins"}, {"sector": "Energy", "industry": ""}, {"sector": "Energy"}):
+        f.write_text(json.dumps({"categories": {"ABC": bad, "OK": {"sector": "Energy", "industry": "Oil"}}}), encoding="utf-8")
+        with pytest.raises(ValueError, match=r"\['ABC'\]"):         # the menu would gain a sector, or lose an industry
+            build_nyse.load_overrides(f)
+
+
+def test_a_category_replaces_only_the_sector_and_industry():
+    rows = [["ABC", "Abc Inc", 5, "Other", "", 10.0, DAY, 0.01, 5], ["ZED", "Zed Co", 7, "Utilities", "Electric"]]
+    fund = {"sector": "Financials", "industry": "Closed-End Fund - Municipal Bonds", "reason": "a muni fund"}
+    assert build_nyse.with_categories(rows, {"ABC": fund, "GONE": fund}) == [
+        ["ABC", "Abc Inc", 5, "Financials", "Closed-End Fund - Municipal Bonds", 10.0, DAY, 0.01, 5],
+        ["ZED", "Zed Co", 7, "Utilities", "Electric"]]
+    assert rows[0][3] == "Other"                                   # the rows given are left as they were
+
+
+def test_the_secs_field_machinery_typo_is_put_right():
+    assert build_nyse.industry("OIL &amp;amp; GAS FILED MACHINERY &amp;amp; EQUIPMENT") == "Oil & Gas Field Machinery & Equipment"
+
+
+def test_a_bar_on_which_nothing_traded_is_not_a_close():
+    # Yahoo repeats the last price on days without a trade, and keeps doing so after a note is redeemed
+    quiet = [bar("2026-12-22", 10.0, 300), bar("2026-12-30", 10.0, 0), bar("2026-12-31", 10.0, 0)]
+    assert build_nyse.baseline_of(quiet, DAY) == [10.0, "2026-12-22", None, 300]
+    assert build_nyse.baseline_of([bar("2026-12-31", 10.0, 0)], DAY) == [None, None, None, None]
+
+
+def test_a_renamed_ticker_is_read_under_yahoos_symbol_for_it():
+    http = FakeYahoo({"HZN": chart(("2026-12-30", 75.0), ("2026-12-31", 75.28))})
+    lookup = build_nyse.yahoo_lookup(http, DAY, {"BKH": "HZN"})
+    assert lookup("BKH") == [75.28, DAY, 0.003733, 500] and http.asked == ["HZN"]
+
+
+def test_notes_go_in_only_for_tickers_on_the_list(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_nyse, "OUT", tmp_path / "nyse.json")
+    rows = [["ABC", "A", 5, "T", "S"], ["ZED", "Z", 7, "T", "S"]]
+    assert "notes" not in build_nyse.write(rows, "2026-10-07")
+    assert "notes" not in build_nyse.write(rows, "2026-10-07", notes={"GONE": "Delisted."})
+    doc = build_nyse.write(rows, "2026-10-07", notes={"ZED": "Acquired.", "GONE": "Delisted.", "ABC": "Redeemed."})
+    assert list(doc["notes"].items()) == [("ABC", "Redeemed."), ("ZED", "Acquired.")]      # sorted, listed only
+
+
+def test_every_build_applies_the_overrides(sec, tmp_path, capsys):
+    overrides = tmp_path / "nyse_overrides.json"
+    reviewed = {"categories": {"ZED": {"sector": "Energy", "industry": "Pipelines", "reason": "runs a pipeline"}},
+                "yahoo_symbols": {"FLK": "FLK-NEW"}, "notes": {"ABC-PA": "Redeemed 2026-12-15.", "NOPE": "Not listed."}}
+    overrides.write_text(json.dumps(reviewed), encoding="utf-8")
+
+    def read():
+        doc = json.loads((tmp_path / "nyse.json").read_text(encoding="utf-8"))
+        return doc, {r[0]: r for r in doc["rows"]}
+
+    build_nyse.main()                                               # the list from the SEC
+    doc, by = read()
+    assert by["ZED"][3:5] == ["Energy", "Pipelines"] and by["ABC"][3] == "Technology"
+    assert doc["notes"] == {"ABC-PA": "Redeemed 2026-12-15."} and "reviewed corrections" in doc["source"]
+    sec["down"].clear()
+    reviewed["categories"]["ABC"] = {"sector": "Communication", "industry": "Publishing"}     # reviewed since
+    overrides.write_text(json.dumps(reviewed), encoding="utf-8")
+    http = FakeYahoo({"ABC": chart(("2026-12-31", 2.0)), "ABC-PA": "not_found", "FLK-NEW": chart(("2026-12-31", 3.0)),
+                      "ZED": chart(("2026-12-31", 4.0))})
+    build_nyse.add_baseline(DAY, http=http)                          # the baseline: FLK is read as FLK-NEW
+    doc, by = read()
+    assert "FLK" not in http.asked and by["FLK"][5:] == [3.0, DAY, None, 500]
+    assert by["ZED"][3:5] == ["Energy", "Pipelines"] and doc["notes"] == {"ABC-PA": "Redeemed 2026-12-15."}
+    assert by["ABC"][3:5] == ["Communication", "Publishing"]         # the baseline run applies them too
+    http = FakeYahoo({"FLK-NEW": chart(("2026-12-31", 3.5))})
+    build_nyse.add_baseline(DAY, http=http)                          # a rerun reads the override again, nothing else
+    assert http.asked == ["FLK-NEW"] and read()[1]["FLK"][5] == 3.5
+    overrides.write_text(json.dumps({"categories": {"ABC": {"sector": "Financials", "industry": "Banks"}}}),
+                         encoding="utf-8")
+    capsys.readouterr()
+    build_nyse.main(["--overrides"])                                 # the overrides alone: no request
+    doc, by = read()
+    assert by["ABC"][3:5] == ["Financials", "Banks"] and by["FLK"][5] == 3.5 and "notes" not in doc
+    assert doc["baseline"]["priced"] == 3                           # the baseline is kept, its counts redone
+    assert "1 tickers recategorised, 0 notes" in capsys.readouterr().out
+
+
+def test_the_reviewed_overrides_are_in_the_published_list():
+    overrides, f = build_nyse.load_overrides(), {k: i for i, k in enumerate(DATA["fields"])}
+    by, day = {r[f["ticker"]]: r for r in DATA["rows"]}, DATA["baseline"]["date"]
+    assert len(overrides["categories"]) > 1000                      # reviewed ticker by ticker, 2027-01-01
+    for t, c in overrides["categories"].items():
+        assert t in by and [by[t][f["sector"]], by[t][f["industry"]]] == [c["sector"], c["industry"]], t
+        assert c["reason"], t
+    assert not any(r[f["sector"]] == "Other" for r in DATA["rows"])    # the closed-end funds have a sector now
+    for t, sector in (("V", "Financials"), ("GE", "Industrials"), ("NLY", "Financials"), ("KMI", "Energy"),
+                      ("NUV", "Financials")):
+        assert by[t][f["sector"]] == sector, (t, by[t])
+    assert DATA["notes"] == {t: n for t, n in sorted(overrides["notes"].items()) if t in by}
+    for t, note in overrides["notes"].items():
+        assert by[t][f["close_date"]] != day, t                     # a note explains a missing or an earlier close
+        assert not re.search(r"price\.py|Yahoo now|zero-volume|\b404\b", note), (t, note)
+    for t in overrides["yahoo_symbols"]:
+        assert by[t][f["close_date"]] == day, t                     # each renamed ticker has its year-end close

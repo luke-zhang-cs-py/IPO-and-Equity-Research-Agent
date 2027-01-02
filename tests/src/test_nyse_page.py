@@ -161,6 +161,24 @@ def test_a_profile_shows_its_baseline_and_a_template_from_it(browser):
         ctx.close()
 
 
+def test_a_ticker_without_a_year_end_close_says_why(browser):
+    day, notes = DATA["baseline"]["date"], {t: n.rstrip(".") for t, n in DATA["notes"].items()}
+    gone = row_where(lambda r: r[F["close"]] is None and r[F["ticker"]] in notes)
+    late = row_where(lambda r: r[F["close"]] is not None and r[F["close_date"]] != day and r[F["ticker"]] in notes)
+    quiet = row_where(lambda r: r[F["close"]] is not None and r[F["close_date"]] != day and r[F["ticker"]] not in notes)
+    ctx, page = open_app(browser)
+    try:
+        card, price = pick(page, gone[F["ticker"]])
+        assert f"No close on or before {day} for this ticker ({notes[gone[F['ticker']]]}):" in card and price == ""
+        card, _ = pick(page, late[F["ticker"]])
+        assert f"(last traded {late[F['close_date']]}; {notes[late[F['ticker']]]})" in card
+        card, _ = pick(page, quiet[F["ticker"]])                     # no note: just the date, as before
+        assert f"(last traded {quiet[F['close_date']]})" in card
+        assert not page.errors, page.errors
+    finally:
+        ctx.close()
+
+
 def test_a_list_without_a_baseline_opens_on_the_example_and_asks_for_the_price(browser):
     plain = {k: v for k, v in DATA.items() if k != "baseline"}
     plain["fields"] = DATA["fields"][:5]
