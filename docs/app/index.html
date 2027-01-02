@@ -241,6 +241,10 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
 .checks small { grid-column: 2; color: var(--color-warning); }
 .score { font: var(--weight-heavy) var(--text-base) var(--font-mono); margin-bottom: var(--space-4); letter-spacing: var(--tracking-snug); color: var(--color-gain); }
 .score.bad { color: var(--color-loss); }
+@media (min-width: 980px) { #p-check { grid-template-rows: auto 1fr; } .checks-card { grid-row: span 2; } }    /* the report sits under the block, beside the checks */
+.report-card { align-self: start; }
+.report { margin: var(--space-2) 0 0; max-height: 34rem; overflow: auto; padding: var(--space-2); white-space: pre-wrap; overflow-wrap: anywhere;
+  font: var(--text-md) var(--font-mono); color: var(--color-text-strong); border: 1px dashed var(--color-border); }
 
 .cmp-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: flex-end; margin: 0 0 var(--space-4); }
 .cmp-bar label { flex: 0 1 220px; }
@@ -440,10 +444,18 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
       </div>
       <div class="row"><button class="btn go" id="to-proj">▸ Chart these scenarios</button><span class="err" id="to-proj-err"></span></div>
     </div>
-    <div class="card">
+    <div class="card checks-card">
       <div class="ph"><h2><i>03.2</i>Checks</h2><small>verify.py</small></div>
       <div id="score" class="score"></div>
       <ul id="checks" class="checks"></ul>
+    </div>
+    <div class="card report-card">
+      <div class="ph"><h2><i>03.3</i>Report</h2><small>markdown</small></div>
+      <p class="note lead">The memo's figures and every check, failures first, as a document to keep or send. The same report
+        as <code>python src/verify.py memo.md --report</code>.</p>
+      <div class="row"><button class="btn go" id="report-dl">▾ Download report (.md)</button>
+        <button class="btn" id="report-copy">Copy</button><span class="note" id="report-msg" role="status"></span></div>
+      <pre id="report" class="report" tabindex="0" aria-label="Memo check report"></pre>
     </div>
   </section>
 
@@ -899,8 +911,11 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
     $("memo").value = "```json\n" + JSON.stringify({ key_numbers: k }, null, 1) + "\n```";
     checkNow();
   }
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   function checkNow() {
     const res = IpoCore.checkMemo(memoText()), bad = res.filter((r) => !r[1]);
+    $("report").textContent = IpoCore.memoReport(memoText(), res, today());
+    $("report-msg").textContent = "";
     $("score").textContent = bad.length ? "✗ " + bad.length + " OF " + res.length + " CHECKS FAIL" : "✓ ALL " + res.length + " CHECKS PASS";
     $("score").classList.toggle("bad", bad.length > 0);
     $("checks").innerHTML = res.sort((a, b) => a[1] - b[1]).map(([name, ok, detail]) => '<li class="' + (ok ? "ok" : "no") + '">' + esc(name) +
@@ -908,6 +923,22 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
     $("to-proj-err").textContent = "";
   }
   for (const b of document.querySelectorAll("[data-load]")) b.addEventListener("click", () => load(b.dataset.load));
+  // The report as a file: memo-check-<ticker>-<date>.md (the ticker made safe for a file name, "memo" without one).
+  $("report-dl").addEventListener("click", () => {
+    let tick = "memo";
+    try { const s = IpoCore.extract(memoText()).subject; if (s && s.ticker) tick = String(s.ticker).replace(/[^\w.-]+/g, "_"); } catch (e) { /* no block: "memo" */ }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([$("report").textContent], { type: "text/markdown;charset=utf-8" }));
+    a.download = "memo-check-" + tick + "-" + today() + ".md";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 0);
+    $("report-msg").textContent = "Saved " + a.download;
+  });
+  $("report-copy").addEventListener("click", () => {
+    const done = () => { $("report-msg").textContent = "Copied"; };
+    const fail = () => { $("report-msg").textContent = "Copy is blocked here: select the report and copy it"; };
+    try { navigator.clipboard.writeText($("report").textContent).then(done, fail); } catch (e) { fail(); }
+  });
   $("memo").addEventListener("input", checkNow);
   $("to-proj").addEventListener("click", () => {
     try {

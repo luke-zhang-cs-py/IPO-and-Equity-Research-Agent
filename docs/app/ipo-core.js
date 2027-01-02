@@ -474,6 +474,78 @@
     catch (e) { return head.concat([["the block's shape can be checked", false, e.message]]); }   // never freeze the page on an odd block
   }
 
+  // verify.report: the checks of one memo as a Markdown report, every value printed as Python's str() prints it, so the
+  // text is the Python's to the character. results: checkMemo's rows; checkedOn: the date the checks ran (ISO).
+  const cell = (v, tag) => v == null || v === "" ? "" : pyStr(v, tag).replace(/\|/g, "\\|").replace(/[\r\n]/g, " ");
+  const cellOf = (o, key) => isDict(o) ? cell(o[key], tagAt(o, key)) : "";                 // _cell(_get(o, key))
+  const row = (cells) => "| " + cells.join(" | ") + " |";
+  function memoReport(memo, results, checkedOn) {
+    let k = null;
+    try { k = extract(memo); } catch (e) { k = null; }
+    const subj = isDict(k) ? k.subject : undefined;
+    const ids = [cellOf(subj, "ticker"), cellOf(subj, "exchange")].filter(Boolean);
+    const out = ["# Memo check: " + (cellOf(subj, "company") || "untitled memo") + (ids.length ? " (" + ids.join(", ") + ")" : ""), ""];
+    const asOf = cellOf(k, "as_of");
+    out.push("Checked " + checkedOn + (asOf ? " · KEY NUMBERS as of " + asOf : "") + ".", "");
+    const bad = results.filter((r) => !r[1]);
+    out.push(bad.length ? "**" + bad.length + " of " + results.length + " checks fail.**" : "**All " + results.length + " checks pass.**", "");
+    if (k !== null) {
+      const [rating, conviction, stop] = ["rating", "conviction", "stop_working_price"].map((f) => cellOf(k, f));
+      const said = [rating, conviction && conviction + " conviction", stop && "stop-working price " + stop].filter(Boolean);
+      if (said.length) out.push("## Rating", "", said.join(", ") + ".", "");
+      const sc = k.scenarios;
+      if (isDict(sc)) {
+        out.push("## Scenarios", "", row(["Case", "Value", "Probability (%)"]), row(["---", "---", "---"]));
+        for (const [label, c] of [["Bull", "bull"], ["Base", "base"], ["Bear", "bear"]]) out.push(row([label, cellOf(sc[c], "value"), cellOf(sc[c], "prob")]));
+        out.push("");
+        const sums = [["Reference price", "reference_price"], ["Probability-weighted value", "pwv"], ["Expected return (%)", "expected_return_pct"]]
+          .filter(([, key]) => cellOf(sc, key)).map(([label, key]) => "- " + label + ": " + cellOf(sc, key));
+        if (sums.length) out.push(...sums, "");
+      }
+      const inputs = k.inputs;
+      if (isDict(inputs) && keysOf(inputs).length) {
+        out.push("## Inputs", "", row(["Input", "Value", "Unit", "As of", "Source"]), row(["---", "---", "---", "---", "---"]));
+        for (const key of keysOf(inputs)) {
+          const v = inputs[key];
+          out.push(row([cell(key)].concat(isDict(v) ? ["value", "unit", "as_of", "source"].map((f) => cellOf(v, f)) : [cellOf(inputs, key), "", "", ""])));
+        }
+        out.push("");
+      }
+      const outputs = k.outputs;
+      if (isDict(outputs) && keysOf(outputs).length) {
+        out.push("## Outputs", "", row(["Output", "Value"]), row(["---", "---"]));
+        for (const key of keysOf(outputs)) {
+          const v = outputs[key];
+          if (key === "multiples" && Array.isArray(v)) v.forEach((m, i) => out.push(row([cellOf(m, "name") || "multiple", isDict(m) ? cellOf(m, "value") : cell(m, tagAt(v, i))])));
+          else out.push(row([cell(key), cellOf(outputs, key)]));
+        }
+        out.push("");
+      }
+    }
+    out.push("## Checks", "");
+    for (const [name, ok, detail] of bad.concat(results.filter((r) => r[1]))) out.push((ok ? "- PASS " : "- FAIL ") + name + (detail && !ok ? ": " + detail : ""));
+    out.push("");
+    if (k !== null) {
+      for (const [title, key] of [["Flags", "flags"], ["Unknowns", "unknown"]]) {
+        const items = pyStrList(k, key);
+        if (items.length) out.push("## " + title, "", ...items.map((i) => "- " + i), "");
+      }
+      const list = Array.isArray(k.sources) ? k.sources : asList(k.sources);
+      if (list.length) {
+        out.push("## Sources", "");
+        list.forEach((src, i) => {
+          if (isDict(src)) {
+            const head = cellOf(src, "id"), text = ["title", "url", "date"].map((f) => cellOf(src, f)).filter(Boolean).join(", ");
+            out.push("- " + (head ? "[" + head + "] " : "") + text);
+          } else out.push("- " + cell(src, Array.isArray(k.sources) ? tagAt(k.sources, i) : tagAt(k, "sources")));
+        });
+        out.push("");
+      }
+    }
+    out.push("_The checks are mechanical: a memo can pass them all and its analysis still be wrong._");
+    return out.join("\n") + "\n";
+  }
+
   function expectedRating(er, conviction) {     // verify.expected_rating
     if (er >= OVERWEIGHT && typeof conviction === "string" && CONVICTION_OK.has(conviction)) return "Overweight";
     if (er <= UNDERWEIGHT) return "Underweight";
@@ -583,6 +655,6 @@
   // The rating rule's numbers, for the page's gauge and notes: one source, the same as verify.py.
   const THRESHOLDS = Object.freeze({ overweight: OVERWEIGHT, underweight: UNDERWEIGHT, conviction_ok: Object.freeze([...CONVICTION_OK]) });
 
-  const api = { PortfolioError, when, validate, valued, sizePosition, extract, check, checkMemo, expectedRating, project, tradeMetrics, sortTrades, TRADE_SORTS, THRESHOLDS, PROJECTION, round2 };
+  const api = { PortfolioError, when, validate, valued, sizePosition, extract, check, checkMemo, memoReport, expectedRating, project, tradeMetrics, sortTrades, TRADE_SORTS, THRESHOLDS, PROJECTION, round2 };
   if (typeof module === "object" && module.exports) module.exports = api; else root.IpoCore = api;
 })(typeof self !== "undefined" ? self : this);
