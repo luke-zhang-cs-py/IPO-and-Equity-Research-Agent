@@ -1,0 +1,5244 @@
+{
+ "about": "Reviewed corrections to docs/app/nyse.json, applied by scripts/build_nyse.py on every build. categories: a sector and industry where the SIC map is wrong or gives none (closed-end funds have no SIC), with the reason. yahoo_symbols: Yahoo's ticker for an issue renamed since the SEC list, read for its baseline close; over-the-counter quotes are never used. notes: why a ticker has no close on the baseline date, or only an earlier one. Reviewed 2027-01-01, ticker by ticker, from company filings and news; a note's dates come from the sources found then.",
+ "categories": {
+  "A": {
+   "sector": "Health Care",
+   "industry": "Laboratory Analytical Instruments",
+   "reason": "Agilent is GICS Health Care life-sciences tools."
+  },
+  "ABR": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Arbor Realty Trust is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "ABR-PD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Arbor Realty Trust is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "ABR-PE": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Arbor Realty Trust is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "ABR-PF": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Arbor Realty Trust is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "ACCO": {
+   "sector": "Industrials",
+   "industry": "Blankbooks, Looseleaf Binders & Bookbinding & Related Work",
+   "reason": "ACCO Brands makes office and school supplies, GICS Commercial Services & Supplies."
+  },
+  "ACH": {
+   "sector": "Health Care",
+   "industry": "Health Care Distributors",
+   "reason": "Accendra Health (formerly Owens & Minor) is a medical products distributor."
+  },
+  "ACN": {
+   "sector": "Technology",
+   "industry": "IT Consulting & Services",
+   "reason": "Accenture is an IT services and consulting firm; GICS Information Technology."
+  },
+  "ACP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Credit",
+   "reason": "abrdn closed-end fund investing in high-yield and other credit."
+  },
+  "ACP-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Credit",
+   "reason": "Preferred share of ACP; takes issuer's sector and industry."
+  },
+  "ACR": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "ACRES Commercial Realty is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "ACR-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "ACRES Commercial Realty is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "ACR-PD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "ACRES Commercial Realty is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "ACRE": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ares Commercial Real Estate is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "ACV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertibles & Income",
+   "reason": "Virtus closed-end fund holding convertibles, equities and income securities."
+  },
+  "ADT": {
+   "sector": "Consumer Discretionary",
+   "industry": "Specialized Consumer Services",
+   "reason": "ADT sells residential security monitoring, a consumer service under GICS."
+  },
+  "ADX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - U.S. Equity",
+   "reason": "Adams closed-end fund holding diversified U.S. large-cap equities."
+  },
+  "AEF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Markets Equity",
+   "reason": "abrdn closed-end fund holding emerging-market equities ex-China."
+  },
+  "AESI": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Field Services",
+   "reason": "Atlas Energy Solutions supplies frac sand and proppant logistics to producers; it does not produce oil or gas."
+  },
+  "AFB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "AllianceBernstein national municipal bond closed-end fund."
+  },
+  "AGD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Income",
+   "reason": "abrdn closed-end fund holding global dividend-paying equities."
+  },
+  "AGQ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged & Inverse Commodity",
+   "reason": "ProShares Trust II leveraged/inverse commodity futures ETF."
+  },
+  "AIN": {
+   "sector": "Industrials",
+   "industry": "Broadwoven Fabric Mils, Man Made Fiber & Silk",
+   "reason": "Paper-machine clothing and aerospace composites are industrial products, not consumer goods."
+  },
+  "AIO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Technology Equity & Convertibles",
+   "reason": "Virtus closed-end fund holding AI/technology equities and convertibles."
+  },
+  "ALLE": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "reason": "Allegion makes locks and door hardware, not guard services."
+  },
+  "ALSN": {
+   "sector": "Industrials",
+   "industry": "Motor Vehicle Parts & Accessories",
+   "reason": "Commercial-vehicle and defense transmissions; GICS Industrials (heavy trucks machinery)."
+  },
+  "AM": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Gathering and processing midstream; GICS Energy."
+  },
+  "AMBP": {
+   "sector": "Materials",
+   "industry": "Metal Cans",
+   "reason": "Beverage can maker; GICS Materials (Containers & Packaging)."
+  },
+  "AMCR": {
+   "sector": "Materials",
+   "industry": "Containers & Packaging",
+   "reason": "Amcor is a packaging maker; GICS Materials."
+  },
+  "AME": {
+   "sector": "Industrials",
+   "industry": "Industrial Instruments For Measurement, Display, And Control",
+   "reason": "AMETEK is GICS Industrials electrical equipment and instruments."
+  },
+  "AMN": {
+   "sector": "Health Care",
+   "industry": "Health Care Staffing Services",
+   "reason": "Healthcare staffing; GICS Health Care Providers & Services."
+  },
+  "AMPX": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "reason": "Amprius makes lithium-ion batteries, GICS Industrials electrical components."
+  },
+  "AMPX-WT": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "reason": "Warrant takes issuer Amprius's sector."
+  },
+  "AMWL": {
+   "sector": "Health Care",
+   "industry": "Health Care Technology",
+   "reason": "Amwell is a telehealth platform; GICS Health Care Technology."
+  },
+  "AOD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Income",
+   "reason": "abrdn closed-end fund holding global dividend-paying equities."
+  },
+  "AOMD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Angel Oak Mortgage REIT (and its notes) is a mortgage REIT, which GICS places in Financials."
+  },
+  "AOMN": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Angel Oak Mortgage REIT (and its notes) is a mortgage REIT, which GICS places in Financials."
+  },
+  "AOMR": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Angel Oak Mortgage REIT (and its notes) is a mortgage REIT, which GICS places in Financials."
+  },
+  "AOS": {
+   "sector": "Industrials",
+   "industry": "Household Appliances",
+   "reason": "Water heaters and boilers; GICS Building Products."
+  },
+  "ARDC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Credit",
+   "reason": "Ares closed-end fund holding loans, high-yield bonds and CLO debt."
+  },
+  "ARI": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Apollo Commercial RE Finance is a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "ARLO": {
+   "sector": "Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "reason": "Arlo makes connected security cameras and subscription software, not guard services."
+  },
+  "AROC": {
+   "sector": "Energy",
+   "industry": "Natural Gas Compression Services",
+   "reason": "Contract compression services provider; GICS Energy."
+  },
+  "ARR": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "ARMOUR Residential is a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "ARR-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of ARMOUR Residential, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "ARW": {
+   "sector": "Technology",
+   "industry": "Wholesale-Electronic Parts & Equipment, Nec",
+   "reason": "IT/electronics distributor; GICS Technology Distributors is Information Technology."
+  },
+  "ASA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Precious Metals Equity",
+   "reason": "Closed-end fund holding gold and precious-metals mining equities."
+  },
+  "ASC": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Ardmore operates product and chemical tankers, which GICS puts in Energy."
+  },
+  "ASG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Growth Equity",
+   "reason": "Liberty All-Star closed-end fund holding U.S. growth equities."
+  },
+  "ASGI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Infrastructure",
+   "reason": "abrdn closed-end fund holding global infrastructure equities."
+  },
+  "ASGI-RI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Infrastructure",
+   "reason": "Subscription rights of ASGI; takes issuer's sector and industry."
+  },
+  "ASH": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "reason": "Ashland manufactures specialty chemicals, not a wholesaler."
+  },
+  "ASPN": {
+   "sector": "Industrials",
+   "industry": "Aerogel Insulation Products",
+   "reason": "Aspen Aerogels manufactures aerogel insulation, not a lumber wholesaler."
+  },
+  "ATHM": {
+   "sector": "Communication",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "reason": "Autohome is an online auto media/listings platform, GICS Interactive Media."
+  },
+  "ATKR": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "reason": "Atkore made electrical conduit and cable, GICS Industrials electrical components."
+  },
+  "ATMU": {
+   "sector": "Industrials",
+   "industry": "Industrial Filtration Products",
+   "reason": "Cummins filtration spin-off, mostly heavy-duty and industrial filtration; GICS Industrials."
+  },
+  "ATR": {
+   "sector": "Materials",
+   "industry": "Plastics Products, Nec",
+   "reason": "Dispensing and packaging systems maker; GICS Materials (containers and packaging)."
+  },
+  "AVK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertibles & Income",
+   "reason": "Advent closed-end fund holding convertibles and high-yield bonds."
+  },
+  "AVTR": {
+   "sector": "Health Care",
+   "industry": "Laboratory Analytical Instruments",
+   "reason": "Avantor supplies life-sciences labs, GICS Health Care."
+  },
+  "AWF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global High Yield",
+   "reason": "AllianceBernstein closed-end fund holding global high-yield debt."
+  },
+  "AWI": {
+   "sector": "Industrials",
+   "industry": "Ceilings & Building Products",
+   "reason": "Ceiling and wall systems for buildings; GICS Industrials building products."
+  },
+  "AWP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Real Estate",
+   "reason": "abrdn closed-end fund holding global real estate securities."
+  },
+  "AYI": {
+   "sector": "Industrials",
+   "industry": "Electric Lighting & Wiring Equipment",
+   "reason": "Acuity is a lighting and building-controls maker, GICS Industrials electrical equipment."
+  },
+  "BABA": {
+   "sector": "Consumer Discretionary",
+   "industry": "Internet & Direct Marketing Retail",
+   "reason": "Alibaba is a Chinese e-commerce marketplace operator."
+  },
+  "BALL": {
+   "sector": "Materials",
+   "industry": "Metal Cans",
+   "reason": "Aluminum beverage can maker; GICS Materials (Containers & Packaging)."
+  },
+  "BAR": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Gold",
+   "reason": "Grantor trust holding physical gold."
+  },
+  "BAVA": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "BBDC": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Barings BDC is a business development company."
+  },
+  "BBN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Taxable Municipal Bonds",
+   "reason": "BlackRock closed-end fund holding taxable municipal bonds."
+  },
+  "BBUC": {
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "reason": "Brookfield Business Corp is a holding company of diverse operating businesses, not a trade contractor."
+  },
+  "BC": {
+   "sector": "Consumer Discretionary",
+   "industry": "Leisure Products",
+   "reason": "Brunswick makes recreational boats and marine engines, a GICS Consumer Discretionary leisure business."
+  },
+  "BC-PC": {
+   "sector": "Consumer Discretionary",
+   "industry": "Leisure Products",
+   "reason": "Listed security of Brunswick; follows its issuer."
+  },
+  "BCAT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "BlackRock term closed-end fund allocating across equities, credit and private assets."
+  },
+  "BCAT-RI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "Subscription rights of BCAT; takes issuer's sector and industry."
+  },
+  "BCAT-RW": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "When-issued rights of BCAT; takes issuer's sector and industry."
+  },
+  "BCO": {
+   "sector": "Industrials",
+   "industry": "Security & Protection Services",
+   "reason": "Brink's runs armored cash logistics and security services, not freight forwarding."
+  },
+  "BCSF": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Bain Capital Specialty Finance is a business development company."
+  },
+  "BCV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertibles",
+   "reason": "Bancroft closed-end fund holding convertible securities."
+  },
+  "BCV-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertibles",
+   "reason": "Preferred share of BCV; takes issuer's sector and industry."
+  },
+  "BCX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Natural Resources Equity",
+   "reason": "BlackRock closed-end fund holding natural resources and commodity equities."
+  },
+  "BDC": {
+   "sector": "Technology",
+   "industry": "Drawing And Insulating Nonferrous Wire",
+   "reason": "Belden makes networking and connectivity cable and equipment; GICS Information Technology."
+  },
+  "BDJ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "BlackRock closed-end fund holding dividend equities with an option overlay."
+  },
+  "BDRY": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Dry Bulk Freight Futures",
+   "reason": "Breakwave ETF tracking dry bulk freight futures."
+  },
+  "BE": {
+   "sector": "Industrials",
+   "industry": "Electrical Industrial Apparatus",
+   "reason": "Bloom Energy makes fuel-cell power generators, GICS Industrials electrical equipment."
+  },
+  "BFAM": {
+   "sector": "Consumer Discretionary",
+   "industry": "Education Services",
+   "reason": "Bright Horizons runs child care and education centers, a consumer service under GICS."
+  },
+  "BGB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans & High Yield",
+   "reason": "Blackstone term closed-end fund holding senior loans and high-yield bonds."
+  },
+  "BGH": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Barings closed-end fund holding short-duration high-yield bonds."
+  },
+  "BGR": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Energy Equity",
+   "reason": "BlackRock closed-end fund holding energy and resources equities."
+  },
+  "BGT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "BlackRock closed-end fund holding floating-rate senior loans."
+  },
+  "BGX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans & High Yield",
+   "reason": "Blackstone closed-end fund holding senior loans and high-yield credit."
+  },
+  "BGY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - International Equity Income",
+   "reason": "BlackRock closed-end fund holding international dividend equities."
+  },
+  "BHK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Core Bonds",
+   "reason": "BlackRock closed-end fund holding investment-grade core bonds."
+  },
+  "BHV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BlackRock Virginia municipal bond closed-end fund."
+  },
+  "BHYP": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "BIO": {
+   "sector": "Health Care",
+   "industry": "Laboratory Analytical Instruments",
+   "reason": "Bio-Rad is GICS Health Care life-sciences tools and diagnostics."
+  },
+  "BIO-B": {
+   "sector": "Health Care",
+   "industry": "Laboratory Analytical Instruments",
+   "reason": "Class B share of Bio-Rad takes its sector."
+  },
+  "BIP": {
+   "sector": "Utilities",
+   "industry": "Diversified Infrastructure",
+   "reason": "Brookfield Infrastructure owns utilities, pipelines, data and transport assets; GICS Utilities."
+  },
+  "BIP-PA": {
+   "sector": "Utilities",
+   "industry": "Diversified Infrastructure",
+   "reason": "Preferred of Brookfield Infrastructure; takes issuer's sector."
+  },
+  "BIP-PB": {
+   "sector": "Utilities",
+   "industry": "Diversified Infrastructure",
+   "reason": "Preferred of Brookfield Infrastructure; takes issuer's sector."
+  },
+  "BIPH": {
+   "sector": "Utilities",
+   "industry": "Diversified Infrastructure",
+   "reason": "Brookfield Infrastructure subordinated note; takes issuer's sector."
+  },
+  "BIPI": {
+   "sector": "Utilities",
+   "industry": "Diversified Infrastructure",
+   "reason": "Brookfield Infrastructure subordinated note; takes issuer's sector."
+  },
+  "BIPJ": {
+   "sector": "Utilities",
+   "industry": "Diversified Infrastructure",
+   "reason": "Brookfield Infrastructure subordinated note; takes issuer's sector."
+  },
+  "BIT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "BlackRock closed-end fund holding multi-sector fixed income."
+  },
+  "BITB": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "BITW": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "BJ": {
+   "sector": "Consumer Staples",
+   "industry": "Retail-Variety Stores",
+   "reason": "Warehouse club selling mostly groceries; GICS Consumer Staples Merchandise Retail."
+  },
+  "BKT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Mortgage-Backed Securities",
+   "reason": "BlackRock closed-end fund holding mainly agency mortgage-backed securities."
+  },
+  "BLDR": {
+   "sector": "Industrials",
+   "industry": "Retail-Lumber & Other Building Materials Dealers",
+   "reason": "Supplies and manufactures building products for homebuilders; GICS Industrials (Building Products)."
+  },
+  "BLK": {
+   "sector": "Financials",
+   "industry": "Asset Management",
+   "reason": "BlackRock is the world's largest asset manager, not a broker-dealer or underwriter."
+  },
+  "BLW": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "BlackRock closed-end fund holding limited-duration multi-sector income."
+  },
+  "BME": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Health Care Equity",
+   "reason": "BlackRock closed-end fund holding health sciences equities."
+  },
+  "BMEZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Health Care Equity",
+   "reason": "BlackRock term closed-end fund holding health sciences equities."
+  },
+  "BMN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BlackRock target-term municipal bond closed-end fund."
+  },
+  "BN": {
+   "sector": "Financials",
+   "industry": "Asset Management",
+   "reason": "Brookfield Corp (and its finance notes) is an alternative asset manager, GICS Financials."
+  },
+  "BNH": {
+   "sector": "Financials",
+   "industry": "Asset Management",
+   "reason": "Brookfield Corp (and its finance notes) is an alternative asset manager, GICS Financials."
+  },
+  "BNJ": {
+   "sector": "Financials",
+   "industry": "Asset Management",
+   "reason": "Brookfield Corp (and its finance notes) is an alternative asset manager, GICS Financials."
+  },
+  "BNO": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crude Oil Futures",
+   "reason": "Commodity pool tracking crude oil futures."
+  },
+  "BOC": {
+   "sector": "Communication",
+   "industry": "Advertising",
+   "reason": "Boston Omaha earns most revenue from billboard advertising (Link Media), plus broadband and surety insurance."
+  },
+  "BOE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Income",
+   "reason": "BlackRock closed-end fund holding global dividend equities."
+  },
+  "BOIL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged & Inverse Commodity",
+   "reason": "ProShares Trust II leveraged/inverse commodity futures ETF."
+  },
+  "BPRE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Estate",
+   "reason": "Bluerock listed closed-end fund holding private real estate funds and REITs."
+  },
+  "BRC": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Manufacturing Industries",
+   "reason": "Identification and safety products; GICS Commercial Services & Supplies."
+  },
+  "BRSP": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "BrightSpire Capital is a commercial mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "BRW": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "Saba-managed closed-end fund holding opportunistic credit and fund positions."
+  },
+  "BSL": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "Blackstone term closed-end fund holding floating-rate senior loans."
+  },
+  "BSOL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "BST": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Technology Equity",
+   "reason": "BlackRock closed-end fund holding technology equities."
+  },
+  "BSTZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Technology Equity",
+   "reason": "BlackRock term closed-end fund holding technology equities."
+  },
+  "BTA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BlackRock long-term municipal bond closed-end fund."
+  },
+  "BTC": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "BTCK": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Commodity Pool",
+   "reason": "Teucrium Commodity Trust commodity pool ETF."
+  },
+  "BTE": {
+   "sector": "Energy",
+   "industry": "Crude Petroleum & Natural Gas",
+   "reason": "Baytex is an oil and gas producer, not a contract driller."
+  },
+  "BTO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Financials Equity",
+   "reason": "John Hancock closed-end fund holding bank and financial equities."
+  },
+  "BTT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BlackRock target-term municipal bond closed-end fund."
+  },
+  "BTX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Technology & Private Equity",
+   "reason": "BlackRock term closed-end fund holding technology and private equity."
+  },
+  "BTZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Credit",
+   "reason": "BlackRock closed-end fund holding corporate bonds, preferreds and high yield."
+  },
+  "BUI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Utilities & Infrastructure",
+   "reason": "BlackRock closed-end fund holding utility and infrastructure equities."
+  },
+  "BV": {
+   "sector": "Industrials",
+   "industry": "Agriculture Services",
+   "reason": "BrightView is a commercial landscaping services firm (GICS Commercial Services & Supplies)."
+  },
+  "BWET": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Tanker Freight Futures",
+   "reason": "Breakwave ETF tracking tanker freight futures."
+  },
+  "BWG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Bonds",
+   "reason": "BrandywineGLOBAL closed-end fund holding global fixed income."
+  },
+  "BWLP": {
+   "sector": "Energy",
+   "industry": "LPG Shipping",
+   "reason": "BW LPG operates LPG carriers; GICS Oil & Gas Storage & Transportation."
+  },
+  "BWOW": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "BXMT": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Blackstone Mortgage Trust is a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "BXSL": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Blackstone Secured Lending is a business development company."
+  },
+  "BZH": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "CAF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - China Equity",
+   "reason": "Morgan Stanley closed-end fund holding China A-share equities."
+  },
+  "CALX": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "reason": "Calix sells broadband access equipment and software, GICS Communications Equipment."
+  },
+  "CALY": {
+   "sector": "Consumer Discretionary",
+   "industry": "Leisure Products",
+   "reason": "Golf equipment maker; industry was blank."
+  },
+  "CANE": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Sugar Futures",
+   "reason": "Teucrium commodity pool tracking sugar futures."
+  },
+  "CAPL": {
+   "sector": "Energy",
+   "industry": "Wholesale-Petroleum & Petroleum Products (No Bulk Stations)",
+   "reason": "Fuel distribution and marketing; GICS Oil & Gas Refining & Marketing is Energy."
+  },
+  "CARS": {
+   "sector": "Communication",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "reason": "Cars.com is an online automotive marketplace, GICS Interactive Media."
+  },
+  "CCID": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Listed senior security of Carlyle Credit Income Fund; takes issuer's sector and industry."
+  },
+  "CCIF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Carlyle closed-end fund investing mainly in CLO equity and debt."
+  },
+  "CCJ": {
+   "sector": "Energy",
+   "industry": "Uranium Mining",
+   "reason": "Uranium miner and nuclear fuel supplier, classed as Energy (consumable fuels) under GICS."
+  },
+  "CCK": {
+   "sector": "Materials",
+   "industry": "Metal Cans",
+   "reason": "Metal can and packaging maker; GICS Materials (Containers & Packaging)."
+  },
+  "CCL": {
+   "sector": "Consumer Discretionary",
+   "industry": "Cruise Lines",
+   "reason": "Carnival is a cruise operator; GICS Hotels, Restaurants & Leisure."
+  },
+  "CCS": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "CDLR": {
+   "sector": "Industrials",
+   "industry": "Offshore Wind Installation Vessels",
+   "reason": "Cadeler installs offshore wind turbines with jack-up vessels; it carries no freight."
+  },
+  "CDRE": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "reason": "Cadre makes body armor, bomb-disposal and duty gear for police and military, not medical devices."
+  },
+  "CEE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Europe Equity",
+   "reason": "Closed-end fund holding Central and Eastern European equities."
+  },
+  "CEF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Physical Gold & Silver",
+   "reason": "Sprott closed-end trust holding physical gold and silver."
+  },
+  "CET": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - U.S. Equity",
+   "reason": "Central Securities is a closed-end fund holding concentrated U.S. equities."
+  },
+  "CEV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Eaton Vance California municipal bond closed-end fund."
+  },
+  "CFND": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Private Companies",
+   "reason": "C1 Fund is a listed closed-end fund investing in private companies."
+  },
+  "CHMI": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Cherry Hill is a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CHMI-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Cherry Hill, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CHMI-PB": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Cherry Hill, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CHPT": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "reason": "ChargePoint makes EV charging equipment, GICS Industrials electrical equipment."
+  },
+  "CI": {
+   "sector": "Health Care",
+   "industry": "Hospital & Medical Service Plans",
+   "reason": "Managed health care is a GICS Health Care industry, not Financials."
+  },
+  "CICB": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Notes issued by CION Investment Corp, a BDC."
+  },
+  "CICC": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Notes issued by CION Investment Corp, a BDC."
+  },
+  "CII": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "BlackRock large-cap equity closed-end fund with an option-writing overlay."
+  },
+  "CIK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Former Credit Suisse, now UBS, high-yield bond closed-end fund."
+  },
+  "CIM": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Chimera is a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CIM-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Chimera, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CIM-PB": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Chimera, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CIM-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Chimera, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CIM-PD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Chimera, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CIMN": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Listed notes of Chimera, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CIMO": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Listed notes of Chimera, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CIMP": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Listed notes of Chimera, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "CION": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "CION Investment Corp is a listed BDC."
+  },
+  "CLM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "Cornerstone diversified equity closed-end fund."
+  },
+  "CLNK": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "CLVT": {
+   "sector": "Industrials",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "reason": "Clarivate information services are GICS Industrials / Research & Consulting Services."
+  },
+  "CMT": {
+   "sector": "Materials",
+   "industry": "Plastics Products, Nec",
+   "reason": "Engineered composite and molded plastics supplier; Materials, not consumer."
+  },
+  "CMTG": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Claros Mortgage Trust is a commercial mortgage REIT, which GICS places in Financials."
+  },
+  "CNC": {
+   "sector": "Health Care",
+   "industry": "Hospital & Medical Service Plans",
+   "reason": "Managed health care is a GICS Health Care industry, not Financials."
+  },
+  "CNNE": {
+   "sector": "Financials",
+   "industry": "Investment Holding Company",
+   "reason": "Cannae is an externally managed investment holding company, restaurants are only one holding."
+  },
+  "CODI": {
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "reason": "Diversified holding company of many subsidiaries, not a furniture maker."
+  },
+  "CODI-PA": {
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "reason": "Preferred of Compass Diversified, a diversified holding company."
+  },
+  "CODI-PB": {
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "reason": "Preferred of Compass Diversified, a diversified holding company."
+  },
+  "CODI-PC": {
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "reason": "Preferred of Compass Diversified, a diversified holding company."
+  },
+  "COP": {
+   "sector": "Energy",
+   "industry": "Crude Petroleum & Natural Gas",
+   "reason": "ConocoPhillips is a pure exploration and production company since spinning off Phillips 66 in 2012."
+  },
+  "CORN": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Corn Futures",
+   "reason": "Teucrium commodity pool tracking corn futures."
+  },
+  "COUR": {
+   "sector": "Consumer Discretionary",
+   "industry": "Education Services",
+   "reason": "Coursera is an online learning provider, GICS Education Services."
+  },
+  "CPAY": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Corpay is a corporate payments and fuel-card processor."
+  },
+  "CPER": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Copper Futures",
+   "reason": "Commodity pool tracking copper futures."
+  },
+  "CQP": {
+   "sector": "Energy",
+   "industry": "Liquefied Natural Gas",
+   "reason": "Operates the Sabine Pass LNG export terminal; GICS Energy, not a gas utility."
+  },
+  "CRF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "Cornerstone diversified equity closed-end fund."
+  },
+  "CRL": {
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "reason": "Charles River is a preclinical contract research organization."
+  },
+  "CRT": {
+   "sector": "Energy",
+   "industry": "Oil Royalty Traders",
+   "reason": "Oil and gas royalty trust; GICS places royalty trusts in Energy."
+  },
+  "CSL": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "reason": "Carlisle makes commercial roofing and building envelope products."
+  },
+  "CSW": {
+   "sector": "Industrials",
+   "industry": "Adhesives & Sealants",
+   "reason": "CSW Industrials sells HVAC/R and building products; GICS Industrials / Building Products."
+  },
+  "CTA-PA": {
+   "sector": "Materials",
+   "industry": "Agricultural Chemicals",
+   "reason": "EIDP preferred; EIDP is Corteva's seeds and crop-protection subsidiary, not plastics."
+  },
+  "CTA-PB": {
+   "sector": "Materials",
+   "industry": "Agricultural Chemicals",
+   "reason": "EIDP preferred; EIDP is Corteva's seeds and crop-protection subsidiary, not plastics."
+  },
+  "CTEV": {
+   "sector": "Health Care",
+   "industry": "Health Care Technology",
+   "reason": "Claritev (formerly MultiPlan) provides health care cost-management technology to payers."
+  },
+  "CTRI": {
+   "sector": "Industrials",
+   "industry": "Utility Infrastructure Services",
+   "reason": "Contractor building utility networks; GICS Industrials."
+  },
+  "CTVA": {
+   "sector": "Materials",
+   "industry": "Agricultural Chemicals & Seeds",
+   "reason": "Corteva sells seeds and crop protection chemicals (GICS Fertilizers & Agricultural Chemicals), it does not grow crops."
+  },
+  "CVS": {
+   "sector": "Health Care",
+   "industry": "Retail-Drug Stores And Proprietary Stores",
+   "reason": "CVS Health (Aetna, Caremark PBM, pharmacies) is classed GICS Health Care Providers & Services."
+  },
+  "CXT": {
+   "sector": "Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "reason": "Crane NXT makes payment and currency authentication technology; GICS Information Technology."
+  },
+  "CXW": {
+   "sector": "Industrials",
+   "industry": "Corrections & Detention Services",
+   "reason": "CoreCivic gave up REIT status in 2021 and operates prisons and detention centres."
+  },
+  "DBA": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Agricultural Futures",
+   "reason": "Commodity pool tracking agricultural futures."
+  },
+  "DBB": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Base Metals Futures",
+   "reason": "Commodity pool tracking base metals futures."
+  },
+  "DBC": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Broad Commodity Futures",
+   "reason": "Commodity pool tracking a broad commodity futures index."
+  },
+  "DBE": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Energy Futures",
+   "reason": "Commodity pool tracking energy futures."
+  },
+  "DBL": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "DoubleLine opportunistic credit closed-end fund."
+  },
+  "DBO": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crude Oil Futures",
+   "reason": "Commodity pool tracking crude oil futures."
+  },
+  "DBP": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Precious Metals Futures",
+   "reason": "Commodity pool tracking gold and silver futures."
+  },
+  "DDD": {
+   "sector": "Technology",
+   "industry": "3D Printers & Technology Hardware",
+   "reason": "3D Systems mainly makes 3D printers and materials, not packaged software."
+  },
+  "DDL": {
+   "sector": "Consumer Staples",
+   "industry": "Online Grocery Retail",
+   "reason": "Chinese online fresh-grocery retailer; GICS Consumer Staples food retail."
+  },
+  "DFH": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "DFP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Flaherty & Crumrine preferred securities closed-end fund."
+  },
+  "DG": {
+   "sector": "Consumer Staples",
+   "industry": "Retail-Variety Stores",
+   "reason": "Dollar store dominated by consumables; GICS moved it to Consumer Staples Merchandise Retail in 2023."
+  },
+  "DGP": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Gold",
+   "reason": "DB Gold Double Long ETN, a Deutsche Bank exchange-traded note, not a bank."
+  },
+  "DGZ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Gold",
+   "reason": "DB Gold Short ETN, a Deutsche Bank exchange-traded note, not a bank."
+  },
+  "DHF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "BNY Mellon high-yield bond closed-end fund."
+  },
+  "DHI": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "DHR": {
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Diagnostics",
+   "reason": "Danaher is a life-sciences and diagnostics company, GICS Health Care."
+  },
+  "DHT": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "DHT operates crude oil tankers (VLCCs), which GICS puts in Energy."
+  },
+  "DHY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "UBS (ex-Credit Suisse) high-yield credit closed-end fund."
+  },
+  "DIA": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - US Large Cap Equity",
+   "reason": "SPDR Dow Jones Industrial Average ETF, an investment trust; treated like the listed funds."
+  },
+  "DINO": {
+   "sector": "Energy",
+   "industry": "Petroleum Refining",
+   "reason": "HF Sinclair is primarily a petroleum refiner."
+  },
+  "DIS": {
+   "sector": "Communication",
+   "industry": "Services-Miscellaneous Amusement & Recreation",
+   "reason": "Disney is a media conglomerate, GICS Communication Services (Entertainment)."
+  },
+  "DKL": {
+   "sector": "Energy",
+   "industry": "Pipe Lines (No Natural Gas)",
+   "reason": "Midstream pipeline MLP; GICS Energy."
+  },
+  "DLB": {
+   "sector": "Technology",
+   "industry": "Patent Owners & Lessors",
+   "reason": "Dolby licenses audio and imaging technology; GICS Information Technology."
+  },
+  "DLNG": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "DLNG-PA": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "DLX": {
+   "sector": "Industrials",
+   "industry": "Blankbooks, Looseleaf Binders & Bookbinding & Related Work",
+   "reason": "Deluxe is check printing and business services, GICS Commercial Services & Supplies."
+  },
+  "DLY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "DoubleLine multi-sector yield closed-end fund."
+  },
+  "DMA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Alternative",
+   "reason": "Destra multi-alternative closed-end fund."
+  },
+  "DMB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BNY Mellon municipal bond infrastructure closed-end fund."
+  },
+  "DMO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Mortgage-Backed Securities",
+   "reason": "Western Asset mortgage opportunity closed-end fund."
+  },
+  "DNN": {
+   "sector": "Energy",
+   "industry": "Uranium Mining",
+   "reason": "Uranium exploration and development company, Energy under GICS."
+  },
+  "DNOW": {
+   "sector": "Industrials",
+   "industry": "Trading Companies & Distributors",
+   "reason": "DNOW distributes energy and industrial supplies rather than making machinery."
+  },
+  "DNP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Utilities",
+   "reason": "DNP Select Income Fund, a utility-focused closed-end fund."
+  },
+  "DOCS": {
+   "sector": "Health Care",
+   "industry": "Services-Computer Programming Services",
+   "reason": "Doximity is a network for physicians, GICS Health Care Technology."
+  },
+  "DPG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Utilities & Infrastructure",
+   "reason": "Duff & Phelps utility and infrastructure closed-end fund."
+  },
+  "DSL": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "DoubleLine income solutions (global credit) closed-end fund."
+  },
+  "DSM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BNY Mellon strategic municipal bond closed-end fund."
+  },
+  "DSU": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "BlackRock debt strategies (loans and high yield) closed-end fund."
+  },
+  "DTF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "DTF tax-free income term fund, municipal bonds."
+  },
+  "DTM": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Natural gas pipeline and gathering midstream; GICS Energy."
+  },
+  "DX": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Dynex Capital is a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "DX-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Dynex Capital, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "DX-PD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Dynex Capital, a mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "DXYZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Private Technology Companies",
+   "reason": "Destiny Tech100 is a closed-end fund holding private tech companies."
+  },
+  "DZZ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Gold",
+   "reason": "DB Gold Double Short ETN, a Deutsche Bank exchange-traded note, not a bank."
+  },
+  "EAD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Allspring income opportunities (high yield) closed-end fund."
+  },
+  "EAF": {
+   "sector": "Industrials",
+   "industry": "Electrical Industrial Apparatus",
+   "reason": "GrafTech makes graphite electrodes for steel furnaces, GICS Industrials electrical equipment."
+  },
+  "EARN": {
+   "sector": "Financials",
+   "industry": "Specialty Finance - CLO Investments",
+   "reason": "Ellington Credit dropped REIT status and invests in CLOs; Financials, not Real Estate."
+  },
+  "EBF": {
+   "sector": "Industrials",
+   "industry": "Manifold Business Forms",
+   "reason": "Ennis prints business forms, GICS Commercial Services & Supplies."
+  },
+  "ECAT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity",
+   "reason": "BlackRock ESG capital allocation term trust, global equity."
+  },
+  "ECC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity & Debt",
+   "reason": "Eagle Point Credit Co invests in CLO equity and debt."
+  },
+  "ECC-PD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity & Debt",
+   "reason": "Preferred of Eagle Point Credit Co, takes issuer category."
+  },
+  "ECCC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity & Debt",
+   "reason": "Term preferred of Eagle Point Credit Co, takes issuer category."
+  },
+  "ECCU": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity & Debt",
+   "reason": "Notes of Eagle Point Credit Co, take issuer category."
+  },
+  "ECCV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity & Debt",
+   "reason": "Notes of Eagle Point Credit Co, take issuer category."
+  },
+  "ECF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertible Securities",
+   "reason": "Ellsworth Growth & Income, a convertible securities closed-end fund."
+  },
+  "ECF-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertible Securities",
+   "reason": "Preferred of Ellsworth Growth & Income, takes issuer category."
+  },
+  "ECG": {
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "reason": "Everus is an electrical and mechanical specialty contractor, not a homebuilder."
+  },
+  "ECL": {
+   "sector": "Materials",
+   "industry": "Soap, Detergent, Cleaning Preparations, Perfumes, Cosmetics",
+   "reason": "Ecolab sells institutional cleaning and water treatment chemicals (GICS Specialty Chemicals)."
+  },
+  "ECO": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Okeanis Eco Tankers operates crude tankers, which GICS puts in Energy."
+  },
+  "EDD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Markets Debt",
+   "reason": "Morgan Stanley EM domestic debt closed-end fund."
+  },
+  "EDF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Markets Debt",
+   "reason": "Virtus Stone Harbor EM income closed-end fund."
+  },
+  "EE": {
+   "sector": "Energy",
+   "industry": "Liquefied Natural Gas",
+   "reason": "Floating LNG regasification and LNG supply; GICS Energy."
+  },
+  "EEA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - European Equity",
+   "reason": "European Equity Fund, a closed-end equity fund."
+  },
+  "EFC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ellington Financial is a mortgage REIT/specialty lender, which GICS places in Financials."
+  },
+  "EFC-PB": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ellington Financial is a mortgage REIT/specialty lender, which GICS places in Financials."
+  },
+  "EFC-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ellington Financial is a mortgage REIT/specialty lender, which GICS places in Financials."
+  },
+  "EFC-PD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ellington Financial is a mortgage REIT/specialty lender, which GICS places in Financials."
+  },
+  "EFR": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "Eaton Vance senior floating-rate closed-end fund."
+  },
+  "EFT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "Eaton Vance floating-rate income closed-end fund."
+  },
+  "EFXT": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "reason": "Enerflex provides natural gas compression and processing; GICS Energy."
+  },
+  "EHI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Western Asset global high income closed-end fund."
+  },
+  "EIC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Debt",
+   "reason": "Eagle Point Income Co invests mainly in CLO debt."
+  },
+  "EICA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Debt",
+   "reason": "Term preferred of Eagle Point Income Co, takes issuer category."
+  },
+  "EIIA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity & Debt",
+   "reason": "Listed preferred of Eagle Point Institutional Income Fund, a CLO fund."
+  },
+  "EIM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Eaton Vance municipal bond closed-end fund."
+  },
+  "ELLA": {
+   "sector": "Financials",
+   "industry": "Specialty Finance - CLO Investments",
+   "reason": "Listed notes of Ellington Credit, which dropped REIT status and invests in CLOs."
+  },
+  "ELV": {
+   "sector": "Health Care",
+   "industry": "Hospital & Medical Service Plans",
+   "reason": "Managed health care is a GICS Health Care industry, not Financials."
+  },
+  "EMD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Markets Debt",
+   "reason": "Western Asset EM debt closed-end fund."
+  },
+  "EMF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Markets Equity",
+   "reason": "Templeton emerging markets equity closed-end fund."
+  },
+  "EMO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Energy Midstream",
+   "reason": "ClearBridge energy midstream (MLP) closed-end fund."
+  },
+  "EMR": {
+   "sector": "Industrials",
+   "industry": "Electronic & Other Electrical Equipment (No Computer Equip)",
+   "reason": "Emerson is an industrial automation company, GICS Industrials."
+  },
+  "ENB": {
+   "sector": "Energy",
+   "industry": "Pipe Lines (No Natural Gas)",
+   "reason": "Oil and gas pipeline operator; GICS Energy."
+  },
+  "ENR": {
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "reason": "Energizer sells consumer batteries and auto-care products, GICS Consumer Staples household products."
+  },
+  "ENS": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "reason": "EnerSys makes industrial batteries, GICS Industrials electrical components."
+  },
+  "EOD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Income",
+   "reason": "Allspring global dividend opportunity closed-end fund."
+  },
+  "EOI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Eaton Vance enhanced equity income (option overlay) closed-end fund."
+  },
+  "EOS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Eaton Vance enhanced equity income II (option overlay) closed-end fund."
+  },
+  "EOT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Eaton Vance national municipal opportunities closed-end fund."
+  },
+  "EP-PC": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Kinder Morgan (El Paso trust) preferred; takes issuer's Energy sector."
+  },
+  "EPD": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Midstream pipelines and processing partnership; GICS Energy."
+  },
+  "EQS": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Equus Total Return is a closed-end fund electing BDC status."
+  },
+  "ERC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Allspring multi-sector income closed-end fund."
+  },
+  "ERH": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Utilities & High Yield",
+   "reason": "Allspring utilities and high income closed-end fund."
+  },
+  "ESE": {
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Equipment",
+   "reason": "ESCO makes aerospace, utility and test equipment, classed as Industrials machinery."
+  },
+  "ET": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Midstream pipeline partnership; GICS Energy."
+  },
+  "ET-PI": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Energy Transfer preferred; takes issuer's Energy sector."
+  },
+  "ETB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Buy-Write",
+   "reason": "Eaton Vance tax-managed buy-write closed-end fund."
+  },
+  "ETG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Income",
+   "reason": "Eaton Vance tax-advantaged global dividend income closed-end fund."
+  },
+  "ETH": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "ETHE": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "ETJ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Eaton Vance risk-managed diversified equity income closed-end fund."
+  },
+  "ETO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Income",
+   "reason": "Eaton Vance tax-advantaged global dividend opportunities closed-end fund."
+  },
+  "ETSY": {
+   "sector": "Consumer Discretionary",
+   "industry": "Internet & Direct Marketing Retail",
+   "reason": "Etsy runs an online retail marketplace."
+  },
+  "ETV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Buy-Write",
+   "reason": "Eaton Vance tax-managed buy-write opportunities closed-end fund."
+  },
+  "ETW": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Buy-Write",
+   "reason": "Eaton Vance global buy-write opportunities closed-end fund."
+  },
+  "ETX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Eaton Vance municipal income 2028 term trust."
+  },
+  "ETY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Eaton Vance tax-managed diversified equity income closed-end fund."
+  },
+  "EUO": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged & Inverse Currency",
+   "reason": "ProShares Trust II leveraged/inverse currency ETF."
+  },
+  "EVF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "Eaton Vance senior floating-rate loan closed-end fund."
+  },
+  "EVG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Eaton Vance short-duration diversified income closed-end fund."
+  },
+  "EVH": {
+   "sector": "Health Care",
+   "industry": "Health Care Services",
+   "reason": "Evolent runs specialty care management for health plans."
+  },
+  "EVI": {
+   "sector": "Industrials",
+   "industry": "Commercial Laundry Equipment Distribution",
+   "reason": "Distributes commercial laundry equipment, GICS Industrials (Trading Companies & Distributors)."
+  },
+  "EVN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Eaton Vance municipal bond closed-end fund."
+  },
+  "EVT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Eaton Vance tax-advantaged dividend income closed-end fund."
+  },
+  "EVTC": {
+   "sector": "Financials",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "reason": "EVERTEC is a payment processor, GICS Financials / Transaction & Payment Processing."
+  },
+  "EVV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Eaton Vance limited-duration multi-sector income closed-end fund."
+  },
+  "EXG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Income",
+   "reason": "Eaton Vance global equity income (option-writing) closed-end fund."
+  },
+  "FAX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Asia-Pacific Bonds",
+   "reason": "abrdn closed-end fund holding Asia-Pacific debt."
+  },
+  "FBIN": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "reason": "Moen faucets, Therma-Tru doors and Master Lock: home and security building products."
+  },
+  "FBRT": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Commercial mortgage REIT; GICS places mortgage REITs in Financials since 2023."
+  },
+  "FBRT-PE": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Franklin BSP Realty Trust, a commercial mortgage REIT; takes issuer's sector."
+  },
+  "FDS": {
+   "sector": "Financials",
+   "industry": "Services-Computer Programming, Data Processing, Etc.",
+   "reason": "FactSet is a financial data provider, GICS Financials / Financial Exchanges & Data."
+  },
+  "FET": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Field Machinery & Equipment",
+   "reason": "Oilfield equipment maker; GICS Energy (Equipment & Services)."
+  },
+  "FFA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "First Trust covered-call equity income closed-end fund."
+  },
+  "FFC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Flaherty & Crumrine preferred securities closed-end fund."
+  },
+  "FGDL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Gold",
+   "reason": "Grantor trust holding physical gold."
+  },
+  "FICO": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "reason": "Fair Isaac sells credit scores and analytics software; GICS puts it in IT software."
+  },
+  "FINS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Financial Sector Debt",
+   "reason": "Angel Oak term trust holding financial-institution debt."
+  },
+  "FIS": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "FIS is a bank and payments processing company."
+  },
+  "FLC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Flaherty & Crumrine preferred securities closed-end fund."
+  },
+  "FLNG": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "FLOC": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Field Machinery & Equipment",
+   "reason": "Artificial lift and production equipment for oil and gas; GICS Energy."
+  },
+  "FLUT": {
+   "sector": "Consumer Discretionary",
+   "industry": "Casinos & Gaming",
+   "reason": "Flutter runs sports betting and gaming (FanDuel), GICS Casinos & Gaming."
+  },
+  "FMN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Federated Hermes municipal bond closed-end fund."
+  },
+  "FMY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Mortgage Securities",
+   "reason": "First Trust mortgage-backed securities closed-end fund."
+  },
+  "FOF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Fund of Funds",
+   "reason": "Cohen & Steers closed-end fund that holds other closed-end funds."
+  },
+  "FOUR": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Shift4 is a merchant payment processor."
+  },
+  "FOUR-PA": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Preferred of Shift4 Payments, takes issuer's sector."
+  },
+  "FPF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "First Trust preferred securities closed-end fund."
+  },
+  "FPS": {
+   "sector": "Industrials",
+   "industry": "Electrical Industrial Apparatus",
+   "reason": "Forgent makes electrical power distribution equipment, an Industrials business."
+  },
+  "FRA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "BlackRock floating-rate loan closed-end fund."
+  },
+  "FRO": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Frontline operates crude and product tankers, which GICS puts in Energy."
+  },
+  "FSCO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Credit",
+   "reason": "FS listed closed-end fund investing in private and public credit."
+  },
+  "FSK": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "FS KKR is a BDC."
+  },
+  "FSOL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "FSS": {
+   "sector": "Industrials",
+   "industry": "Specialty Vehicles & Machinery",
+   "reason": "Makes street sweepers, vacuum trucks and safety signals, not passenger cars; Industrials machinery."
+  },
+  "FSSL": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "FS Specialty Lending Fund is a BDC (formerly FS Energy & Power)."
+  },
+  "FT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Franklin closed-end fund holding high-yield bonds and utility stocks."
+  },
+  "FTF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Franklin limited-duration multi-sector income closed-end fund."
+  },
+  "FTHY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "First Trust high-yield bond term closed-end fund."
+  },
+  "FTI": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "reason": "TechnipFMC supplies subsea and surface oilfield systems; GICS Energy."
+  },
+  "FTV": {
+   "sector": "Industrials",
+   "industry": "Industrial Instruments For Measurement, Display, And Control",
+   "reason": "Fortive is GICS Industrials machinery."
+  },
+  "FXA": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Currency",
+   "reason": "CurrencyShares grantor trust holding a single foreign currency."
+  },
+  "FXB": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Currency",
+   "reason": "CurrencyShares grantor trust holding a single foreign currency."
+  },
+  "FXC": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Currency",
+   "reason": "CurrencyShares grantor trust holding a single foreign currency."
+  },
+  "FXE": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Currency",
+   "reason": "CurrencyShares grantor trust holding a single foreign currency."
+  },
+  "FXF": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Currency",
+   "reason": "CurrencyShares grantor trust holding a single foreign currency."
+  },
+  "FXY": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Currency",
+   "reason": "CurrencyShares grantor trust holding a single foreign currency."
+  },
+  "GAB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "Gabelli equity closed-end fund."
+  },
+  "GAB-PG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "Preferred of Gabelli Equity Trust; takes issuer classification."
+  },
+  "GAB-PH": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "Preferred of Gabelli Equity Trust; takes issuer classification."
+  },
+  "GAB-PK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "Preferred of Gabelli Equity Trust; takes issuer classification."
+  },
+  "GAM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "General American Investors equity closed-end fund."
+  },
+  "GAM-PB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "Preferred of General American Investors; takes issuer classification."
+  },
+  "GAU": {
+   "sector": "Materials",
+   "industry": "Metal Mining",
+   "reason": "Gold miner (Asanko mine in Ghana), not nonmetallic minerals."
+  },
+  "GBAB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Taxable Municipal Bonds",
+   "reason": "Guggenheim taxable municipal and IG debt closed-end fund."
+  },
+  "GBTC": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "GCV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertibles",
+   "reason": "Gabelli convertible securities closed-end fund."
+  },
+  "GDL": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Merger Arbitrage",
+   "reason": "Gabelli GDL merger-arbitrage closed-end fund."
+  },
+  "GDLC": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "GDO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Corporate Bonds",
+   "reason": "Western Asset global corporate bond closed-end fund."
+  },
+  "GDOG": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "GDV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Gabelli dividend and income closed-end fund."
+  },
+  "GDV-PH": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Preferred of Gabelli Dividend & Income Trust; takes issuer classification."
+  },
+  "GDV-PK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Preferred of Gabelli Dividend & Income Trust; takes issuer classification."
+  },
+  "GE": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "reason": "GE is now GE Aerospace, a jet-engine maker."
+  },
+  "GEF": {
+   "sector": "Materials",
+   "industry": "Metal Shipping Barrels, Drums, Kegs & Pails",
+   "reason": "Industrial packaging maker; GICS Materials (Containers & Packaging)."
+  },
+  "GEF-B": {
+   "sector": "Materials",
+   "industry": "Metal Shipping Barrels, Drums, Kegs & Pails",
+   "reason": "Class B share of industrial packaging maker Greif; GICS Materials."
+  },
+  "GEL": {
+   "sector": "Energy",
+   "industry": "Pipe Lines (No Natural Gas)",
+   "reason": "Midstream pipeline MLP; GICS Energy."
+  },
+  "GEO": {
+   "sector": "Industrials",
+   "industry": "Correctional & Detention Services",
+   "reason": "GEO Group operates prisons and detention centres; it does not build houses."
+  },
+  "GEV": {
+   "sector": "Industrials",
+   "industry": "Electronic & Other Electrical Equipment (No Computer Equip)",
+   "reason": "GE Vernova makes power-generation and grid equipment, GICS Industrials."
+  },
+  "GF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - German Equity",
+   "reason": "New Germany Fund holds German equities."
+  },
+  "GGN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Natural Resources & Gold",
+   "reason": "GAMCO gold and natural resources option-income closed-end fund."
+  },
+  "GGN-PB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Natural Resources & Gold",
+   "reason": "Preferred of GAMCO GGN; takes issuer classification."
+  },
+  "GGT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Media Equity",
+   "reason": "Gabelli closed-end fund holding media and telecom equities."
+  },
+  "GGT-PE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Media Equity",
+   "reason": "Preferred of Gabelli Multimedia Trust; takes issuer classification."
+  },
+  "GGT-PG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Media Equity",
+   "reason": "Preferred of Gabelli Multimedia Trust; takes issuer classification."
+  },
+  "GGZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Small & Mid Cap Equity",
+   "reason": "Gabelli global small and mid cap value closed-end fund."
+  },
+  "GHY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global High Yield Bonds",
+   "reason": "PGIM global high-yield bond closed-end fund."
+  },
+  "GIB": {
+   "sector": "Technology",
+   "industry": "IT Services & Consulting",
+   "reason": "CGI is an IT services and systems integration firm."
+  },
+  "GLD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Gold",
+   "reason": "Grantor trust holding physical gold."
+  },
+  "GLDM": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Gold",
+   "reason": "Grantor trust holding physical gold."
+  },
+  "GLL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged & Inverse Commodity",
+   "reason": "ProShares Trust II leveraged/inverse commodity futures ETF."
+  },
+  "GLNK": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "GLO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "Clough global multi-asset closed-end fund."
+  },
+  "GLOP-PA": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "GLOP-PB": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "GLOP-PC": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "GLP": {
+   "sector": "Energy",
+   "industry": "Wholesale-Petroleum Bulk Stations & Terminals",
+   "reason": "Fuel distribution and marketing; GICS Oil & Gas Refining & Marketing is Energy."
+  },
+  "GLQ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity",
+   "reason": "Clough global equity closed-end fund."
+  },
+  "GLTR": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Precious Metals Basket",
+   "reason": "Grantor trust holding a basket of physical precious metals."
+  },
+  "GLU": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Utilities",
+   "reason": "Gabelli global utility and income closed-end fund."
+  },
+  "GLU-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Utilities",
+   "reason": "Preferred of Gabelli Global Utility & Income; takes issuer classification."
+  },
+  "GLU-PB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Utilities",
+   "reason": "Preferred of Gabelli Global Utility & Income; takes issuer classification."
+  },
+  "GLV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "Clough dividend and income multi-asset closed-end fund."
+  },
+  "GLW": {
+   "sector": "Technology",
+   "industry": "Drawing And Insulating Nonferrous Wire",
+   "reason": "Corning makes optical fiber, display glass and specialty materials; GICS Information Technology."
+  },
+  "GNRC": {
+   "sector": "Industrials",
+   "industry": "Motors & Generators",
+   "reason": "Generac makes power generators, GICS Industrials / Electrical Equipment."
+  },
+  "GNT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Natural Resources & Gold",
+   "reason": "GAMCO natural resources and gold closed-end fund."
+  },
+  "GNT-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Natural Resources & Gold",
+   "reason": "Preferred of GAMCO GNT; takes issuer classification."
+  },
+  "GOF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Credit",
+   "reason": "Guggenheim multi-sector credit closed-end fund."
+  },
+  "GOLF": {
+   "sector": "Consumer Discretionary",
+   "industry": "Leisure Products",
+   "reason": "Titleist/FootJoy golf equipment maker; industry was blank."
+  },
+  "GPC": {
+   "sector": "Consumer Discretionary",
+   "industry": "Wholesale-Motor Vehicle Supplies & New Parts",
+   "reason": "Genuine Parts (NAPA auto parts) is GICS Distributors in Consumer Discretionary."
+  },
+  "GPMT": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Commercial mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "GPMT-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Granite Point, a commercial mortgage REIT; takes issuer's sector."
+  },
+  "GPN": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Global Payments is a merchant payment processor."
+  },
+  "GPUS": {
+   "sector": "Industrials",
+   "industry": "Diversified Holding Company - Data Centers",
+   "reason": "Hyperscale Data (ex-Ault Alliance) runs AI data centers and other holdings, not oilfield machinery."
+  },
+  "GPUS-PD": {
+   "sector": "Industrials",
+   "industry": "Diversified Holding Company - Data Centers",
+   "reason": "Preferred of Hyperscale Data; takes issuer industry."
+  },
+  "GRBK": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "GRBK-PA": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Preferred of homebuilder Green Brick; takes issuer's sector."
+  },
+  "GRDN": {
+   "sector": "Health Care",
+   "industry": "Pharmacy Services",
+   "reason": "Guardian Pharmacy serves long-term care facilities, not retail; GICS Health Care Services."
+  },
+  "GRF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "Eagle Capital Growth equity closed-end fund."
+  },
+  "GRMN": {
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Electronics",
+   "reason": "Garmin's business is mainly consumer wearables and GPS devices; GICS Consumer Discretionary."
+  },
+  "GRND": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "Grindr is an ad- and subscription-funded social/dating app, GICS Interactive Media."
+  },
+  "GROV": {
+   "sector": "Consumer Staples",
+   "industry": "Household & Personal Products",
+   "reason": "Sells household cleaning and personal care products; GICS Consumer Staples."
+  },
+  "GRX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Health Care Equity",
+   "reason": "Gabelli health care equity closed-end fund."
+  },
+  "GSBD": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Goldman Sachs BDC is a BDC."
+  },
+  "GSG": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Broad Commodity Futures",
+   "reason": "Commodity pool tracking a broad commodity futures index."
+  },
+  "GSOL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "GSUI": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "GUG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "Guggenheim active allocation multi-asset closed-end fund."
+  },
+  "GUT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Utilities",
+   "reason": "Gabelli utility equity closed-end fund."
+  },
+  "GUT-PC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Utilities",
+   "reason": "Preferred of Gabelli Utility Trust; takes issuer classification."
+  },
+  "GWH": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "reason": "ESS Tech makes iron-flow grid batteries, an Industrials electrical-equipment business."
+  },
+  "GXRP": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "HAFN": {
+   "sector": "Energy",
+   "industry": "Product Tanker Shipping",
+   "reason": "Hafnia operates product and chemical tankers; GICS Energy."
+  },
+  "HCXY": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Listed notes of Hercules Capital, a BDC; takes issuer classification."
+  },
+  "HEQ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "John Hancock diversified income multi-asset closed-end fund."
+  },
+  "HESM": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Midstream",
+   "reason": "Hess Midstream owns gathering, processing and terminal assets, not producing wells."
+  },
+  "HFRO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "Highland multi-asset opportunities and income closed-end fund."
+  },
+  "HFRO-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset Income",
+   "reason": "Preferred of Highland Opportunities & Income Fund, a multi-asset closed-end fund."
+  },
+  "HFRO-PB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset Income",
+   "reason": "Preferred of Highland Opportunities & Income Fund, a multi-asset closed-end fund."
+  },
+  "HGLB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Allocation",
+   "reason": "Highland global allocation closed-end fund."
+  },
+  "HHH": {
+   "sector": "Real Estate",
+   "industry": "Real Estate Development",
+   "reason": "Howard Hughes is a master-planned community developer, not a REIT."
+  },
+  "HIO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Western Asset high-income bond closed-end fund."
+  },
+  "HIX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Western Asset high-income bond closed-end fund."
+  },
+  "HL": {
+   "sector": "Materials",
+   "industry": "Metal Mining",
+   "reason": "Silver and gold miner, not nonmetallic minerals."
+  },
+  "HL-PB": {
+   "sector": "Materials",
+   "industry": "Metal Mining",
+   "reason": "Preferred of Hecla, a silver and gold miner; takes issuer's industry."
+  },
+  "HLF": {
+   "sector": "Consumer Staples",
+   "industry": "Personal Care Products",
+   "reason": "Herbalife sells nutrition shakes and supplements direct to consumers, a GICS Consumer Staples business."
+  },
+  "HNGE": {
+   "sector": "Health Care",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "reason": "Hinge Health provides digital musculoskeletal care, GICS Health Care Technology."
+  },
+  "HNI": {
+   "sector": "Industrials",
+   "industry": "Office Furniture (No Wood)",
+   "reason": "Office furniture maker; GICS Industrials (commercial services and supplies)."
+  },
+  "HOV": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "HPF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "John Hancock preferred income closed-end fund."
+  },
+  "HPI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "John Hancock preferred income closed-end fund."
+  },
+  "HPS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "John Hancock preferred income closed-end fund."
+  },
+  "HQH": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Health Care & Life Sciences",
+   "reason": "abrdn healthcare equity closed-end fund."
+  },
+  "HQL": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Health Care & Life Sciences",
+   "reason": "abrdn life sciences equity closed-end fund."
+  },
+  "HSBC": {
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "reason": "HSBC is a global universal bank, not a US federally chartered savings institution."
+  },
+  "HTD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "John Hancock tax-advantaged dividend income closed-end fund."
+  },
+  "HTFC": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Listed security of Horizon Technology Finance, a venture-lending BDC."
+  },
+  "HTGC": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Hercules Capital is a venture-lending BDC."
+  },
+  "HUBB": {
+   "sector": "Industrials",
+   "industry": "Electronic Components & Accessories",
+   "reason": "Hubbell makes electrical and utility products, GICS Industrials electrical components."
+  },
+  "HUM": {
+   "sector": "Health Care",
+   "industry": "Hospital & Medical Service Plans",
+   "reason": "Managed health care is a GICS Health Care industry, not Financials."
+  },
+  "HUYA": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "HUYA is a game live-streaming platform, GICS Interactive Media."
+  },
+  "HWM": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "reason": "Jet-engine components and fasteners maker, GICS Aerospace & Defense."
+  },
+  "HXL": {
+   "sector": "Industrials",
+   "industry": "Plastics, Materials, Synth Resins & Nonvulcan Elastomers",
+   "reason": "Aerospace composites supplier, classified GICS Aerospace & Defense."
+  },
+  "HYI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Western Asset high-yield bond closed-end fund."
+  },
+  "HYLN": {
+   "sector": "Industrials",
+   "industry": "Power Generation Equipment",
+   "reason": "Now makes KARNO stationary generators, no longer truck powertrains; GICS Industrials."
+  },
+  "HYT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "BlackRock corporate high-yield closed-end fund."
+  },
+  "IAE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Asia Pacific Equity Income",
+   "reason": "Voya Asia Pacific dividend equity closed-end fund."
+  },
+  "IAF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Australia Equity",
+   "reason": "abrdn Australia equity closed-end fund."
+  },
+  "IAU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Gold",
+   "reason": "Grantor trust holding physical gold."
+  },
+  "IAUM": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Gold",
+   "reason": "Grantor trust holding physical gold."
+  },
+  "ICR-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of InPoint, a commercial real estate credit (mortgage) REIT."
+  },
+  "IDE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Infrastructure & Industrials Equity",
+   "reason": "Voya infrastructure, industrials and materials equity closed-end fund."
+  },
+  "IFN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - India Equity",
+   "reason": "abrdn India equity closed-end fund."
+  },
+  "IGA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Option Income",
+   "reason": "Voya global equity covered-call closed-end fund."
+  },
+  "IGD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity Option Income",
+   "reason": "Voya global equity dividend and premium closed-end fund."
+  },
+  "IGI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Investment Grade Bonds",
+   "reason": "Western Asset investment-grade bond closed-end fund."
+  },
+  "IGR": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Real Estate",
+   "reason": "CBRE global real estate securities closed-end fund."
+  },
+  "IHD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Markets Equity Income",
+   "reason": "Voya emerging markets dividend equity closed-end fund."
+  },
+  "IIF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - India Equity",
+   "reason": "Morgan Stanley India equity closed-end fund."
+  },
+  "IIM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco municipal bond closed-end fund."
+  },
+  "IMAX": {
+   "sector": "Communication",
+   "industry": "Movies & Entertainment",
+   "reason": "IMAX is an entertainment technology and film-exhibition company; GICS Communication Services."
+  },
+  "INGM": {
+   "sector": "Technology",
+   "industry": "Wholesale-Computer & Peripheral Equipment & Software",
+   "reason": "IT/electronics distributor; GICS Technology Distributors is Information Technology."
+  },
+  "INSW": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "Crude and product tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "INVX": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Field Machinery & Equipment",
+   "reason": "Innovex makes well-construction and production equipment; GICS Energy."
+  },
+  "IQI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco municipal bond closed-end fund."
+  },
+  "IQV": {
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "reason": "IQVIA is a clinical contract research and health data company."
+  },
+  "ISD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "PGIM high-yield bond closed-end fund."
+  },
+  "ISOU": {
+   "sector": "Energy",
+   "industry": "Uranium Mining",
+   "reason": "Uranium exploration and development company, Energy under GICS."
+  },
+  "IT": {
+   "sector": "Technology",
+   "industry": "IT Research & Advisory",
+   "reason": "Gartner is GICS Information Technology (IT Services)."
+  },
+  "IVAI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Private AI Companies",
+   "reason": "Closed-end fund investing in late-stage private AI companies (IPO 2026)."
+  },
+  "IVR": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Agency residential mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "IVR-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Invesco Mortgage Capital, a mortgage REIT; takes issuer's sector."
+  },
+  "JAGU": {
+   "sector": "Energy",
+   "industry": "Uranium Mining",
+   "reason": "Uranium exploration company, Energy under GICS."
+  },
+  "JCE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Option Income",
+   "reason": "Nuveen US core equity closed-end fund with an index call-writing overlay."
+  },
+  "JELD": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "reason": "Manufactures windows and doors, a building products business."
+  },
+  "JFR": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "Nuveen floating-rate loan closed-end fund."
+  },
+  "JGH": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global High Yield Bonds",
+   "reason": "Nuveen global high-income bond closed-end fund."
+  },
+  "JHI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Corporate Bonds",
+   "reason": "John Hancock corporate bond closed-end fund."
+  },
+  "JHS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Investment Grade Bonds",
+   "reason": "John Hancock investment-grade income closed-end fund."
+  },
+  "JLS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Mortgage-Backed Securities",
+   "reason": "Nuveen mortgage and income closed-end fund."
+  },
+  "JMM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Nuveen multi-market income bond closed-end fund."
+  },
+  "JOF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Japan Equity",
+   "reason": "Japan small-cap equity closed-end fund."
+  },
+  "JPC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Nuveen preferred and income closed-end fund."
+  },
+  "JQC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans & Credit",
+   "reason": "Nuveen credit strategies (loans and high yield) closed-end fund."
+  },
+  "JRI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Assets Income",
+   "reason": "Nuveen real asset income closed-end fund."
+  },
+  "JRS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Estate Securities",
+   "reason": "Nuveen real estate securities closed-end fund."
+  },
+  "KBDC": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Kayne Anderson BDC is a middle-market lending BDC."
+  },
+  "KBH": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "KF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Korea Equity",
+   "reason": "Korea equity closed-end fund."
+  },
+  "KGS": {
+   "sector": "Energy",
+   "industry": "Natural Gas Compression Services",
+   "reason": "Contract compression services provider; GICS Energy."
+  },
+  "KIO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans & Credit",
+   "reason": "KKR loans and high-yield credit closed-end fund."
+  },
+  "KLC": {
+   "sector": "Consumer Discretionary",
+   "industry": "Education Services",
+   "reason": "KinderCare runs early-education and child care centers, a consumer service under GICS."
+  },
+  "KMI": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Pipeline midstream company; GICS Energy."
+  },
+  "KN": {
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "reason": "Knowles makes MEMS microphones, speakers and capacitors, not household AV equipment."
+  },
+  "KNOP": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "KNTK": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Permian gathering and processing midstream; GICS Energy."
+  },
+  "KOLD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged & Inverse Commodity",
+   "reason": "ProShares Trust II leveraged/inverse commodity futures ETF."
+  },
+  "KREF": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Commercial mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "KREF-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of KKR Real Estate Finance Trust, a mortgage REIT; takes issuer's sector."
+  },
+  "KTF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "DWS municipal bond closed-end fund."
+  },
+  "KWR": {
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "reason": "Quaker Houghton makes industrial process fluids and specialty chemicals, a GICS Materials business."
+  },
+  "KYN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Energy Infrastructure",
+   "reason": "Kayne Anderson energy infrastructure (midstream) closed-end fund."
+  },
+  "LADR": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Commercial real estate lender classified by GICS as a mortgage REIT in Financials."
+  },
+  "LDP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Cohen & Steers preferred and income closed-end fund."
+  },
+  "LEN": {
+   "sector": "Consumer Discretionary",
+   "industry": "Gen Building Contractors - Residential Buildings",
+   "reason": "Lennar is a homebuilder; GICS Consumer Discretionary (Homebuilding)."
+  },
+  "LEN-B": {
+   "sector": "Consumer Discretionary",
+   "industry": "Gen Building Contractors - Residential Buildings",
+   "reason": "Class B share of homebuilder Lennar; GICS Consumer Discretionary."
+  },
+  "LEO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BNY Mellon municipal bond closed-end fund."
+  },
+  "LEU": {
+   "sector": "Energy",
+   "industry": "Nuclear Fuel",
+   "reason": "Supplies enriched uranium and nuclear fuel services; it mines nothing."
+  },
+  "LFT": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Commercial mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "LFT-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of Lument Finance Trust, a mortgage REIT; takes issuer's sector."
+  },
+  "LGI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity & Currency",
+   "reason": "Lazard global equity and currency closed-end fund."
+  },
+  "LGPS": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Japanese residential developer filed as an operative builder; grouped with the homebuilders."
+  },
+  "LMT": {
+   "sector": "Industrials",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "reason": "Defense prime contractor; GICS Aerospace & Defense."
+  },
+  "LNG": {
+   "sector": "Energy",
+   "industry": "Liquefied Natural Gas",
+   "reason": "LNG producer and exporter; GICS Energy, not a gas utility."
+  },
+  "LPG": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Dorian LPG operates LPG carriers, which GICS puts in Energy."
+  },
+  "LYV": {
+   "sector": "Communication",
+   "industry": "Services-Amusement & Recreation Services",
+   "reason": "Live Nation is a live-entertainment company, GICS Communication Services (Entertainment)."
+  },
+  "MA": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Mastercard is a payments network."
+  },
+  "MAIN": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Main Street Capital is a BDC."
+  },
+  "MANU": {
+   "sector": "Communication",
+   "industry": "Services-Amusement & Recreation Services",
+   "reason": "Football club earning media and matchday revenue, GICS Communication Services (Entertainment)."
+  },
+  "MAX": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "MediaAlpha runs an online insurance customer-acquisition ad platform."
+  },
+  "MBC": {
+   "sector": "Industrials",
+   "industry": "Building Products - Cabinets",
+   "reason": "Kitchen and bath cabinet maker, GICS Industrials (Building Products)."
+  },
+  "MCI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Private Corporate Debt",
+   "reason": "Barings closed-end fund of private-placement corporate debt."
+  },
+  "MCN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Option Income",
+   "reason": "Madison covered-call equity closed-end fund."
+  },
+  "MCO": {
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "reason": "Moody's is a credit ratings and financial data firm."
+  },
+  "MDA": {
+   "sector": "Industrials",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "reason": "Satellite and space systems maker; Aerospace & Defense."
+  },
+  "MDY": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - US Mid-Cap Equity",
+   "reason": "SPDR S&P MidCap 400 ETF, an index fund."
+  },
+  "MEGI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Infrastructure",
+   "reason": "NYLI CBRE global infrastructure closed-end fund."
+  },
+  "MFA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Residential mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "MFA-PB": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of MFA Financial, a mortgage REIT; takes issuer's sector."
+  },
+  "MFA-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of MFA Financial, a mortgage REIT; takes issuer's sector."
+  },
+  "MFAN": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Listed senior notes of MFA Financial, a mortgage REIT; takes issuer's sector."
+  },
+  "MFAO": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Listed senior notes of MFA Financial, a mortgage REIT; takes issuer's sector."
+  },
+  "MFM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Aberdeen municipal bond closed-end fund."
+  },
+  "MGF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Government Bonds",
+   "reason": "Aberdeen government bond closed-end fund."
+  },
+  "MHD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BlackRock municipal bond closed-end fund."
+  },
+  "MHF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Western Asset municipal bond closed-end fund."
+  },
+  "MHH": {
+   "sector": "Technology",
+   "industry": "IT Services & Consulting",
+   "reason": "Mastech Digital provides IT staffing and data/analytics services."
+  },
+  "MHO": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "MIN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Aberdeen intermediate income bond closed-end fund."
+  },
+  "MITN": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Listed notes of TPG Mortgage Investment Trust, a mortgage REIT; takes issuer's sector."
+  },
+  "MITP": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Listed notes of TPG Mortgage Investment Trust, a mortgage REIT; takes issuer's sector."
+  },
+  "MITT": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Residential mortgage REIT; GICS places mortgage REITs in Financials."
+  },
+  "MITT-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Preferred of TPG Mortgage Investment Trust, a mortgage REIT; takes issuer's sector."
+  },
+  "MITT-PB": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "TPG Mortgage Investment Trust preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "MITT-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "TPG Mortgage Investment Trust preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "MIY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "BlackRock Michigan municipal bond closed-end fund."
+  },
+  "MLI": {
+   "sector": "Industrials",
+   "industry": "Rolling Drawing & Extruding Of Nonferrous Metals",
+   "reason": "Copper tube and fittings for construction, classified GICS Industrials (Building Products)."
+  },
+  "MLPB": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note",
+   "reason": "UBS ETRACS Alerian MLP exchange-traded note, not a bank."
+  },
+  "MLPR": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note",
+   "reason": "UBS ETRACS leveraged Alerian MLP exchange-traded note, not a bank."
+  },
+  "MLR": {
+   "sector": "Industrials",
+   "industry": "Truck & Bus Bodies",
+   "reason": "Towing and recovery equipment maker, GICS Industrials (Machinery)."
+  },
+  "MMA": {
+   "sector": "Communication",
+   "industry": "Entertainment",
+   "reason": "Mixed martial arts events and media business, not industrial services."
+  },
+  "MMD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "NYLI MacKay municipal bond closed-end fund."
+  },
+  "MMM": {
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "reason": "3M is a diversified industrial conglomerate; its health care unit was spun off as Solventum."
+  },
+  "MMT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "abrdn multi-market income closed-end fund."
+  },
+  "MMU": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "MOGU": {
+   "sector": "Consumer Discretionary",
+   "industry": "Internet & Direct Marketing Retail",
+   "reason": "MOGU is a Chinese online fashion retail platform."
+  },
+  "MOH": {
+   "sector": "Health Care",
+   "industry": "Hospital & Medical Service Plans",
+   "reason": "Managed health care is a GICS Health Care industry, not Financials."
+  },
+  "MOV": {
+   "sector": "Consumer Discretionary",
+   "industry": "Watches, Clocks, Clockwork Operated Devices/Parts",
+   "reason": "Movado designs and sells watches and accessories; consumer luxury goods."
+  },
+  "MPA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "MPLX": {
+   "sector": "Energy",
+   "industry": "Pipe Lines (No Natural Gas)",
+   "reason": "Midstream pipeline MLP; GICS Energy."
+  },
+  "MPV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Private Credit",
+   "reason": "Barings closed-end fund holding private mezzanine and senior debt."
+  },
+  "MQY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "MSA": {
+   "sector": "Industrials",
+   "industry": "Safety Equipment",
+   "reason": "MSA Safety makes gas detectors, fire helmets and breathing apparatus for industry and fire services, a GICS Industrials business."
+  },
+  "MSB": {
+   "sector": "Materials",
+   "industry": "Mineral Royalty Traders",
+   "reason": "Iron ore royalty trust on Northshore Mining output; GICS places it in Materials (Metals & Mining)."
+  },
+  "MSBT": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "MSCI": {
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "reason": "MSCI provides index and investment analytics data."
+  },
+  "MSD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Markets Debt",
+   "reason": "Morgan Stanley emerging markets debt closed-end fund."
+  },
+  "MSDL": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Morgan Stanley direct lending BDC."
+  },
+  "MSGE": {
+   "sector": "Communication",
+   "industry": "Services-Miscellaneous Amusement & Recreation",
+   "reason": "Live-event venue operator, GICS Communication Services (Entertainment)."
+  },
+  "MSGS": {
+   "sector": "Communication",
+   "industry": "Services-Miscellaneous Amusement & Recreation",
+   "reason": "Owns the Knicks and Rangers, GICS Communication Services (Entertainment)."
+  },
+  "MSIF": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "MSC Income Fund is a Main Street-advised BDC."
+  },
+  "MSN": {
+   "sector": "Consumer Discretionary",
+   "industry": "Household Audio & Video Equipment",
+   "reason": "Emerson Radio sells consumer electronics and appliances, GICS Consumer Discretionary."
+  },
+  "MSOL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "MSSE": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "MTD": {
+   "sector": "Health Care",
+   "industry": "Laboratory Analytical Instruments",
+   "reason": "Mettler-Toledo is GICS Health Care life-sciences tools."
+  },
+  "MTH": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "MTR": {
+   "sector": "Energy",
+   "industry": "Oil Royalty Traders",
+   "reason": "Oil and gas royalty trust; GICS places royalty trusts in Energy."
+  },
+  "MTRN": {
+   "sector": "Materials",
+   "industry": "Specialty Metals & Advanced Materials",
+   "reason": "Materion makes specialty alloys and advanced materials; GICS Materials."
+  },
+  "MUA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "MUC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "MUJ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "MVRL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note",
+   "reason": "UBS ETRACS leveraged mortgage REIT exchange-traded note, not a bank."
+  },
+  "MWG": {
+   "sector": "Industrials",
+   "industry": "Construction Machinery Sales & Rental",
+   "reason": "Singapore heavy construction equipment seller and renter."
+  },
+  "MXE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Mexico Equity",
+   "reason": "Closed-end fund investing in Mexican equities."
+  },
+  "MXF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Mexico Equity",
+   "reason": "Closed-end fund investing in Mexican equities."
+  },
+  "MYE": {
+   "sector": "Materials",
+   "industry": "Plastics Products, Nec",
+   "reason": "Polymer containers and material-handling products; GICS Materials (containers and packaging)."
+  },
+  "MYI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "MYN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NAC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NAD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NAN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NAT": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "Crude and product tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "NAZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NBB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Taxable Municipal Bonds",
+   "reason": "Nuveen taxable municipal bond closed-end fund."
+  },
+  "NBH": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NBXG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Technology Equity",
+   "reason": "Neuberger closed-end fund holding next-generation connectivity tech equities."
+  },
+  "NCA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NCDL": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Nuveen Churchill direct lending BDC."
+  },
+  "NCLH": {
+   "sector": "Consumer Discretionary",
+   "industry": "Cruise Lines",
+   "reason": "Cruise operator; GICS Hotels, Restaurants & Leisure."
+  },
+  "NCV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertible & Income",
+   "reason": "Virtus convertible and income closed-end fund."
+  },
+  "NCV-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertible & Income",
+   "reason": "Preferred of Virtus convertible and income closed-end fund."
+  },
+  "NCZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertible & Income",
+   "reason": "Virtus convertible and income closed-end fund."
+  },
+  "NCZ-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Convertible & Income",
+   "reason": "Preferred of Virtus convertible and income closed-end fund."
+  },
+  "NDMO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NEA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NFJ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "Virtus closed-end fund holding dividend equities and convertibles with an option overlay, not a loan broker."
+  },
+  "NGG": {
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "reason": "Regulated electric and gas networks in UK and US, not only gas transmission."
+  },
+  "NGL": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Midstream",
+   "reason": "Water solutions and crude/liquids logistics; GICS Energy, not gas transmission."
+  },
+  "NGL-PB": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Midstream",
+   "reason": "NGL Energy Partners preferred; takes issuer's sector and industry."
+  },
+  "NGL-PC": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Midstream",
+   "reason": "NGL Energy Partners preferred; takes issuer's sector and industry."
+  },
+  "NHS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Neuberger high yield bond closed-end fund."
+  },
+  "NIE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity & Convertible",
+   "reason": "Virtus equity and convertible income closed-end fund."
+  },
+  "NIM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NKX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NLY": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Annaly Capital Management: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "NLY-PF": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Annaly Capital Management preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "NLY-PG": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Annaly Capital Management preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "NLY-PI": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Annaly Capital Management preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "NLY-PJ": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Annaly Capital Management preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "NMAI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset Income",
+   "reason": "Nuveen multi-asset income closed-end fund."
+  },
+  "NMCO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NMCO-RI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Rights of a municipal bond closed-end fund (NMCO)."
+  },
+  "NMI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NML": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Energy Infrastructure",
+   "reason": "Neuberger energy infrastructure closed-end fund."
+  },
+  "NMS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NMT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NMZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NNY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NOV": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Field Machinery & Equipment",
+   "reason": "NOV makes drilling and oilfield equipment; GICS Energy."
+  },
+  "NPCT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Core Plus Bonds",
+   "reason": "Nuveen core plus bond closed-end fund."
+  },
+  "NPFD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Nuveen variable rate preferred closed-end fund."
+  },
+  "NPO": {
+   "sector": "Industrials",
+   "industry": "Gaskets, Packaging And Sealing Devices & Rubber & Plastic Hose",
+   "reason": "Enpro makes engineered seals and industrial components."
+  },
+  "NPV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NPWR": {
+   "sector": "Industrials",
+   "industry": "Electrical Industrial Apparatus",
+   "reason": "Net Power develops natural-gas power plant technology, an Industrials electrical-equipment business."
+  },
+  "NPWR-WT": {
+   "sector": "Industrials",
+   "industry": "Electrical Industrial Apparatus",
+   "reason": "Warrant takes issuer Net Power's sector."
+  },
+  "NREF": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "NexPoint Real Estate Finance: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "NREF-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "NexPoint Real Estate Finance preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "NRGV": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "reason": "Energy Vault builds grid energy storage, an Industrials electrical-equipment business."
+  },
+  "NRK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NRO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Estate Securities",
+   "reason": "Neuberger real estate securities closed-end fund."
+  },
+  "NRR": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Digital Assets",
+   "reason": "Spot crypto-asset exchange-traded trust."
+  },
+  "NRT": {
+   "sector": "Energy",
+   "industry": "Oil Royalty Traders",
+   "reason": "Gas and oil royalty trust on German concessions; Energy under GICS."
+  },
+  "NUS": {
+   "sector": "Consumer Staples",
+   "industry": "Personal Care Products",
+   "reason": "Nu Skin sells skin care and wellness products through direct selling, a GICS Consumer Staples business."
+  },
+  "NUV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NUW": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NVG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NVGS": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Navigator operates liquefied gas carriers and an ethylene terminal, which GICS puts in Energy."
+  },
+  "NVR": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "NX": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "reason": "Window and door components maker, GICS Building Products."
+  },
+  "NXDR": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "Nextdoor is an ad-funded neighbourhood social network."
+  },
+  "NXE": {
+   "sector": "Energy",
+   "industry": "Uranium Mining",
+   "reason": "Uranium developer; GICS puts uranium under Energy (Coal & Consumable Fuels)."
+  },
+  "NXG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Infrastructure Equity",
+   "reason": "NXG infrastructure income closed-end fund."
+  },
+  "NXP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "NZF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "OBDC": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Blue Owl Capital Corp is a BDC."
+  },
+  "OC": {
+   "sector": "Industrials",
+   "industry": "Abrasive Asbestos & Misc Nonmetallic Mineral Products",
+   "reason": "Owens Corning makes roofing, insulation and building materials; GICS Industrials / Building Products."
+  },
+  "ODC": {
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "reason": "Cat litter and sorbent minerals; GICS Household Products."
+  },
+  "OIA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Municipal bond closed-end fund."
+  },
+  "OIS": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "reason": "Oil States supplies oilfield products and services; GICS Energy."
+  },
+  "OKE": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission & Distribution",
+   "reason": "NGL and gas midstream, not a distribution utility; GICS Energy."
+  },
+  "OPP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "RiverNorth/DoubleLine multi-sector income closed-end fund."
+  },
+  "OPP-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Preferred of RiverNorth/DoubleLine multi-sector income closed-end fund."
+  },
+  "OPP-PB": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Preferred of RiverNorth/DoubleLine multi-sector income closed-end fund."
+  },
+  "OPP-PC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Preferred of RiverNorth/DoubleLine multi-sector income closed-end fund."
+  },
+  "OPTT": {
+   "sector": "Industrials",
+   "industry": "Electrical Equipment",
+   "reason": "Makes PowerBuoys and marine robotics; not a power utility."
+  },
+  "ORC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Orchid Island Capital: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "OSCR": {
+   "sector": "Health Care",
+   "industry": "Hospital & Medical Service Plans",
+   "reason": "Managed health care is a GICS Health Care industry, not Financials."
+  },
+  "OSK": {
+   "sector": "Industrials",
+   "industry": "Specialty Vehicles & Machinery",
+   "reason": "Access equipment, defense and vocational vehicles (JLG, Pierce); GICS Industrials machinery."
+  },
+  "OTF": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Blue Owl Technology Finance Corp is a BDC."
+  },
+  "OTIS": {
+   "sector": "Industrials",
+   "industry": "Elevators & Moving Stairways",
+   "reason": "Otis makes and services elevators and escalators, GICS Industrials machinery."
+  },
+  "OUNZ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Gold",
+   "reason": "Grantor trust holding physical gold."
+  },
+  "OWLT": {
+   "sector": "Health Care",
+   "industry": "Medical Devices",
+   "reason": "Owlet sells FDA-cleared infant health monitors, a medical-device business."
+  },
+  "PAGS": {
+   "sector": "Financials",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "reason": "PagSeguro is a Brazilian payments and digital banking firm, GICS Financials."
+  },
+  "PAI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Investment Grade Bonds",
+   "reason": "Western Asset closed-end fund holding investment grade corporate bonds."
+  },
+  "PALL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Palladium",
+   "reason": "Grantor trust holding physical palladium."
+  },
+  "PARR": {
+   "sector": "Energy",
+   "industry": "Petroleum Refining",
+   "reason": "Par Pacific is a refiner and fuel retailer, not an exploration and production company."
+  },
+  "PAXS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO multi-sector credit closed-end fund."
+  },
+  "PAY": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Paymentus is an electronic bill-payment processor."
+  },
+  "PBA": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Pembina is a pipeline and midstream operator, not an exploration services firm."
+  },
+  "PBI": {
+   "sector": "Industrials",
+   "industry": "Office Machines, Nec",
+   "reason": "Pitney Bowes mailing equipment and services is GICS Industrials / Commercial Services & Supplies."
+  },
+  "PBI-PB": {
+   "sector": "Industrials",
+   "industry": "Office Machines, Nec",
+   "reason": "Pitney Bowes listed notes take the issuer's sector."
+  },
+  "PBT": {
+   "sector": "Energy",
+   "industry": "Oil Royalty Traders",
+   "reason": "Permian oil and gas royalty trust; GICS places royalty trusts in Energy."
+  },
+  "PCF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset Income",
+   "reason": "Closed-end fund that mainly holds other closed-end funds and income securities."
+  },
+  "PCM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Mortgage-Backed Securities",
+   "reason": "PIMCO closed-end fund focused on commercial mortgage-backed securities."
+  },
+  "PCN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO corporate and multi-sector income closed-end fund."
+  },
+  "PCQ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "PIMCO California municipal bond closed-end fund."
+  },
+  "PDCC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Closed-end fund investing mainly in CLO equity."
+  },
+  "PDI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO multi-sector credit closed-end fund."
+  },
+  "PDO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO multi-sector credit closed-end fund."
+  },
+  "PDPA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Preferred issued by Pearl Diver Credit Co, a CLO equity closed-end fund."
+  },
+  "PDT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "John Hancock closed-end fund holding preferreds and utility dividend stocks."
+  },
+  "PDX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO multi-sector credit closed-end fund."
+  },
+  "PEO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Natural Resources Equity",
+   "reason": "Adams closed-end fund holding energy and materials stocks."
+  },
+  "PFD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Flaherty & Crumrine preferred securities closed-end fund."
+  },
+  "PFFL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note",
+   "reason": "UBS ETRACS leveraged preferred-stock exchange-traded note, not a bank."
+  },
+  "PFL": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO multi-sector income closed-end fund."
+  },
+  "PFLA": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Security issued by PennantPark Floating Rate Capital, a BDC."
+  },
+  "PFLT": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "PennantPark Floating Rate Capital is a BDC."
+  },
+  "PFN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO multi-sector income closed-end fund."
+  },
+  "PFO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Flaherty & Crumrine preferred securities closed-end fund."
+  },
+  "PGP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Equity & Income",
+   "reason": "PIMCO closed-end fund combining equity index exposure with income securities."
+  },
+  "PGZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Estate",
+   "reason": "Principal closed-end fund holding real estate securities."
+  },
+  "PHK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO high income multi-sector closed-end fund."
+  },
+  "PHM": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "PHR": {
+   "sector": "Health Care",
+   "industry": "Health Care Technology",
+   "reason": "Phreesia sells patient intake software to health care providers."
+  },
+  "PHYS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Physical Gold",
+   "reason": "Sprott closed-end trust holding physical gold."
+  },
+  "PIM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "Franklin (ex-Putnam) multi-sector bond closed-end fund."
+  },
+  "PINS": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "Pinterest is an ad-funded social platform, GICS Interactive Media."
+  },
+  "PK": {
+   "sector": "Real Estate",
+   "industry": "Hotels & Motels",
+   "reason": "Park Hotels is a lodging REIT."
+  },
+  "PLTM": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Platinum",
+   "reason": "Grantor trust holding physical platinum."
+  },
+  "PML": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "PIMCO municipal bond closed-end fund."
+  },
+  "PMM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Franklin (ex-Putnam) municipal bond closed-end fund."
+  },
+  "PMO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Franklin (ex-Putnam) municipal bond closed-end fund."
+  },
+  "PMT": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "PennyMac Mortgage Investment Trust: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "PMT-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "PennyMac Mortgage Investment Trust preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "PMT-PB": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "PennyMac Mortgage Investment Trust preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "PMT-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "PennyMac Mortgage Investment Trust preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "PMTU": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "PennyMac Mortgage Investment Trust notes: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "PMTV": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "PennyMac Mortgage Investment Trust notes: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "PMTW": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "PennyMac Mortgage Investment Trust notes: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "PNI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "PIMCO New York municipal bond closed-end fund."
+  },
+  "PNNT": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "PennantPark Investment Corp is a BDC."
+  },
+  "PPLT": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Platinum",
+   "reason": "Grantor trust holding physical platinum."
+  },
+  "PPT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "Franklin (ex-Putnam) multi-sector bond closed-end fund."
+  },
+  "PRIF-PD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Preferred issued by Priority Income Fund, a CLO-focused closed-end fund."
+  },
+  "PRIF-PK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Preferred issued by Priority Income Fund, a CLO-focused closed-end fund."
+  },
+  "PRIF-PL": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Preferred issued by Priority Income Fund, a CLO-focused closed-end fund."
+  },
+  "PSBD": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Palmer Square Capital BDC is a BDC."
+  },
+  "PSEC-PA": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Preferred issued by Prospect Capital, a BDC."
+  },
+  "PSF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Cohen & Steers preferred securities closed-end fund."
+  },
+  "PSFE": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Paysafe is a payments processor and digital wallet provider."
+  },
+  "PSLV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Physical Silver",
+   "reason": "Sprott closed-end trust holding physical silver."
+  },
+  "PSUS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Concentrated Equity",
+   "reason": "Pershing Square closed-end fund holding a concentrated large-cap equity portfolio."
+  },
+  "PTA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Preferred & Income",
+   "reason": "Cohen & Steers tax-advantaged preferred securities closed-end fund."
+  },
+  "PTY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO corporate and multi-sector income closed-end fund."
+  },
+  "QUAD": {
+   "sector": "Industrials",
+   "industry": "Commercial Printing",
+   "reason": "Quad is a commercial printer, GICS Industrials (Commercial Printing)."
+  },
+  "R": {
+   "sector": "Industrials",
+   "industry": "Services-Auto Rental & Leasing (No Drivers)",
+   "reason": "Commercial truck leasing and logistics, GICS Industrials."
+  },
+  "RA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Assets Income",
+   "reason": "Brookfield closed-end fund holding real asset debt and equity."
+  },
+  "RBLX": {
+   "sector": "Communication",
+   "industry": "Interactive Home Entertainment",
+   "reason": "Roblox is an online gaming platform, GICS Interactive Home Entertainment."
+  },
+  "RC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ready Capital: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "RC-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ready Capital preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "RC-PE": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ready Capital preferred: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "RCD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Ready Capital notes: mortgage REIT, which GICS places in Financials since 2023."
+  },
+  "RCG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "RENN Fund is a closed-end equity fund."
+  },
+  "RCL": {
+   "sector": "Consumer Discretionary",
+   "industry": "Cruise Lines",
+   "reason": "Cruise operator; GICS Hotels, Restaurants & Leisure."
+  },
+  "RCS": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Income",
+   "reason": "PIMCO strategic income closed-end fund."
+  },
+  "RDDT": {
+   "sector": "Communication",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "reason": "Reddit is a social media platform, GICS Interactive Media & Services."
+  },
+  "RDW": {
+   "sector": "Industrials",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "reason": "Space infrastructure and defense components; Aerospace & Defense."
+  },
+  "RFI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Estate",
+   "reason": "Cohen & Steers REIT closed-end fund."
+  },
+  "RFM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "RiverNorth municipal bond closed-end fund."
+  },
+  "RFMZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "RiverNorth municipal bond closed-end fund."
+  },
+  "RGR": {
+   "sector": "Consumer Discretionary",
+   "industry": "Ordnance & Accessories, (No Vehicles/Guided Missiles)",
+   "reason": "Sturm Ruger sells consumer firearms; GICS Leisure Products."
+  },
+  "RGT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Global Small-Cap Equity",
+   "reason": "Royce closed-end fund holding global small-cap stocks."
+  },
+  "RITM": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Capital is a mortgage REIT and asset manager; GICS puts mortgage REITs in Financials."
+  },
+  "RITM-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Capital is a mortgage REIT and asset manager; GICS puts mortgage REITs in Financials."
+  },
+  "RITM-PB": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Capital is a mortgage REIT and asset manager; GICS puts mortgage REITs in Financials."
+  },
+  "RITM-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Capital is a mortgage REIT and asset manager; GICS puts mortgage REITs in Financials."
+  },
+  "RITM-PD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Capital is a mortgage REIT and asset manager; GICS puts mortgage REITs in Financials."
+  },
+  "RITM-PE": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Capital is a mortgage REIT and asset manager; GICS puts mortgage REITs in Financials."
+  },
+  "RITM-PF": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Capital is a mortgage REIT and asset manager; GICS puts mortgage REITs in Financials."
+  },
+  "RIV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Tactical Allocation",
+   "reason": "RiverNorth closed-end fund allocating across other closed-end funds and income assets."
+  },
+  "RIV-PA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Tactical Allocation",
+   "reason": "Preferred issued by RiverNorth Opportunities Fund, a closed-end fund."
+  },
+  "RLTY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Estate",
+   "reason": "Cohen & Steers real estate closed-end fund."
+  },
+  "RMI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "RiverNorth municipal bond closed-end fund."
+  },
+  "RMM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "RiverNorth municipal bond closed-end fund."
+  },
+  "RMMZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "RiverNorth municipal bond closed-end fund."
+  },
+  "RMT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Micro-Cap Equity",
+   "reason": "Royce closed-end fund holding micro-cap stocks."
+  },
+  "RNP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Estate & Preferred",
+   "reason": "Cohen & Steers closed-end fund holding REITs and preferreds."
+  },
+  "ROG": {
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "reason": "Engineered materials for electronics, classified GICS Electronic Components."
+  },
+  "ROK": {
+   "sector": "Industrials",
+   "industry": "Measuring & Controlling Devices, Nec",
+   "reason": "Rockwell Automation is GICS Industrials electrical equipment."
+  },
+  "RPT": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Property Trust is a commercial mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "RPT-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Rithm Property Trust is a commercial mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "RQI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Real Estate",
+   "reason": "Cohen & Steers REIT closed-end fund."
+  },
+  "RS": {
+   "sector": "Materials",
+   "industry": "Metals Service Centers",
+   "reason": "Reliance is GICS Materials (Steel); industry kept in plain form."
+  },
+  "RSF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Alternative Credit",
+   "reason": "RiverNorth closed-end fund investing in specialty finance and alternative credit."
+  },
+  "RSKD": {
+   "sector": "Technology",
+   "industry": "Application Software",
+   "reason": "Riskified sells e-commerce fraud-prevention software."
+  },
+  "RVI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Private Growth Equity",
+   "reason": "Robinhood closed-end fund holding stakes in private growth companies."
+  },
+  "RVII": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Private Growth Equity",
+   "reason": "Robinhood closed-end fund holding stakes in private growth companies."
+  },
+  "RVT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Small-Cap Equity",
+   "reason": "Royce closed-end fund holding small-cap stocks."
+  },
+  "RVTY": {
+   "sector": "Health Care",
+   "industry": "Laboratory Analytical Instruments",
+   "reason": "Revvity is GICS Health Care life-sciences tools and diagnostics."
+  },
+  "RWT": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Redwood Trust is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "RWT-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Redwood Trust is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "RWTN": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Redwood Trust is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "RWTO": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Redwood Trust is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "RWTP": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Redwood Trust is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "RWTQ": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Redwood Trust is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "RWTS": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Redwood Trust is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "SABA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset Income",
+   "reason": "Saba closed-end fund holding credit, closed-end funds and other income assets."
+  },
+  "SACH": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Sachem Capital is a real estate lending mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "SACH-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Sachem Capital is a real estate lending mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "SAJ": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Listed note issued by Saratoga Investment Corp, a BDC."
+  },
+  "SAR": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Saratoga Investment Corp is a BDC."
+  },
+  "SAV": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Exchange-listed note of Saratoga Investment, a BDC."
+  },
+  "SAX": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Exchange-listed note of Saratoga Investment, a BDC."
+  },
+  "SAY": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Exchange-listed note of Saratoga Investment, a BDC."
+  },
+  "SAZ": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Exchange-listed note of Saratoga Investment, a BDC."
+  },
+  "SBI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Western Asset intermediate municipal bond closed-end fund."
+  },
+  "SBR": {
+   "sector": "Energy",
+   "industry": "Oil Royalty Traders",
+   "reason": "Oil and gas royalty trust; GICS places royalty trusts in Energy."
+  },
+  "SCCD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Sachem Capital (mortgage REIT) notes; GICS puts mortgage REITs in Financials."
+  },
+  "SCCE": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Sachem Capital (mortgage REIT) notes; GICS puts mortgage REITs in Financials."
+  },
+  "SCCF": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Sachem Capital (mortgage REIT) notes; GICS puts mortgage REITs in Financials."
+  },
+  "SCCG": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Sachem Capital (mortgage REIT) notes; GICS puts mortgage REITs in Financials."
+  },
+  "SCD": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Income",
+   "reason": "LMP/ClearBridge capital and income closed-end fund, mainly dividend equities."
+  },
+  "SCL": {
+   "sector": "Materials",
+   "industry": "Soap, Detergent, Cleaning Preparations, Perfumes, Cosmetics",
+   "reason": "Stepan makes surfactants and polymers sold to other manufacturers (GICS Chemicals)."
+  },
+  "SCM": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Stellus Capital is a BDC lending to middle-market companies."
+  },
+  "SCO": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged & Inverse Commodity",
+   "reason": "ProShares Trust II leveraged/inverse commodity futures ETF."
+  },
+  "SCOP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Physical Copper",
+   "reason": "Sprott closed-end trust holding physical copper."
+  },
+  "SDHC": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "SDHY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "PGIM short-duration high yield closed-end fund."
+  },
+  "SE": {
+   "sector": "Consumer Discretionary",
+   "industry": "Internet Retail & Digital Entertainment",
+   "reason": "Sea runs Shopee e-commerce, Garena games and SeaMoney; GICS Consumer Discretionary."
+  },
+  "SEAL-PA": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "SEAL-PB": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "LNG carrier / shuttle tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "SEB": {
+   "sector": "Consumer Staples",
+   "industry": "Wholesale-Farm Product Raw Materials",
+   "reason": "Seaboard is mainly pork production and commodity trading; GICS Food Products."
+  },
+  "SEI": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "reason": "Solaris provides oilfield logistics and mobile power; GICS Energy (Equipment & Services)."
+  },
+  "SGOL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Gold",
+   "reason": "Grantor trust holding physical gold."
+  },
+  "SGU": {
+   "sector": "Utilities",
+   "industry": "Gas Utilities - Heating Oil & Propane Distribution",
+   "reason": "Home heating oil and propane distributor MLP, classed like its propane peers as Gas Utilities."
+  },
+  "SHO": {
+   "sector": "Real Estate",
+   "industry": "Hotels & Motels",
+   "reason": "Sunstone is a lodging REIT."
+  },
+  "SHO-PH": {
+   "sector": "Real Estate",
+   "industry": "Hotels & Motels",
+   "reason": "Preferred of Sunstone, a lodging REIT."
+  },
+  "SHO-PI": {
+   "sector": "Real Estate",
+   "industry": "Hotels & Motels",
+   "reason": "Preferred of Sunstone, a lodging REIT."
+  },
+  "SHW": {
+   "sector": "Materials",
+   "industry": "Paints & Coatings",
+   "reason": "Paint and coatings manufacturer; GICS Materials (specialty chemicals)."
+  },
+  "SIVR": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Silver",
+   "reason": "Grantor trust holding physical silver."
+  },
+  "SJT": {
+   "sector": "Energy",
+   "industry": "Oil Royalty Traders",
+   "reason": "Natural gas royalty trust; GICS places royalty trusts in Energy."
+  },
+  "SKY": {
+   "sector": "Consumer Discretionary",
+   "industry": "Mobile Homes",
+   "reason": "Manufactured-home builder is GICS Consumer Discretionary (Homebuilding)."
+  },
+  "SLGN": {
+   "sector": "Materials",
+   "industry": "Metal Cans",
+   "reason": "Metal, plastic and closure packaging maker; GICS Materials (Containers & Packaging)."
+  },
+  "SLSR": {
+   "sector": "Materials",
+   "industry": "Copper Ores",
+   "reason": "Solaris Resources' main asset is the Warintza copper porphyry project in Ecuador."
+  },
+  "SLV": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Physical Silver",
+   "reason": "Industry was blank; iShares physically backed silver trust."
+  },
+  "SMC": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Gathering and processing midstream; GICS Energy."
+  },
+  "SMHB": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note",
+   "reason": "UBS ETRACS leveraged small-cap high-dividend exchange-traded note, not a bank."
+  },
+  "SMHI": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "reason": "SEACOR Marine runs offshore support vessels for the oil and gas and wind industries."
+  },
+  "SNAP": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "Snap is an ad-funded social media company, GICS Interactive Media."
+  },
+  "SNX": {
+   "sector": "Technology",
+   "industry": "Wholesale-Computer & Peripheral Equipment & Software",
+   "reason": "IT/electronics distributor; GICS Technology Distributors is Information Technology."
+  },
+  "SOBO": {
+   "sector": "Energy",
+   "industry": "Pipe Lines (No Natural Gas)",
+   "reason": "Crude oil pipeline operator (Keystone); GICS Energy."
+  },
+  "SOEZ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crypto (Solana)",
+   "reason": "Industry was blank; Franklin spot Solana exchange-traded trust."
+  },
+  "SONY": {
+   "sector": "Consumer Discretionary",
+   "industry": "Household Audio & Video Equipment",
+   "reason": "Sony is GICS Consumer Discretionary (consumer electronics, games, entertainment)."
+  },
+  "SOR": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Balanced",
+   "reason": "Source Capital is an FPA-managed balanced closed-end fund."
+  },
+  "SOYB": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Soybean Futures",
+   "reason": "Industry was blank; Teucrium soybean futures fund."
+  },
+  "SPB": {
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "reason": "Spectrum Brands sells pet, home and garden products, GICS Consumer Staples household products."
+  },
+  "SPCE": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "reason": "Virgin Galactic builds spaceflight vehicles; aerospace, not transportation services."
+  },
+  "SPE": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Fund of Funds",
+   "reason": "Special Opportunities Fund is a closed-end fund investing mainly in other closed-end funds."
+  },
+  "SPE-PC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Fund of Funds",
+   "reason": "Preferred share of Special Opportunities Fund takes its issuer's category."
+  },
+  "SPGI": {
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "reason": "S&P Global is a credit ratings, index and financial data firm."
+  },
+  "SPH": {
+   "sector": "Utilities",
+   "industry": "Gas Utilities - Propane Distribution",
+   "reason": "Propane and fuel oil distributor MLP; GICS Gas Utilities."
+  },
+  "SPHR": {
+   "sector": "Communication",
+   "industry": "Services-Amusement & Recreation Services",
+   "reason": "Sphere venue and MSG Networks, GICS Communication Services (Entertainment)."
+  },
+  "SPMA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Preferred/note of Sound Point Meridian, a CLO equity closed-end fund."
+  },
+  "SPMC": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Sound Point Meridian Capital is a closed-end fund investing in CLO equity."
+  },
+  "SPME": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - CLO Equity",
+   "reason": "Preferred/note of Sound Point Meridian, a CLO equity closed-end fund."
+  },
+  "SPOT": {
+   "sector": "Communication",
+   "industry": "Music Streaming",
+   "reason": "Spotify is an audio streaming service, not a radio broadcaster."
+  },
+  "SPPP": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Physical Platinum & Palladium",
+   "reason": "Industry was blank; Sprott closed-end trust holding physical platinum and palladium."
+  },
+  "SPXX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity Option Income",
+   "reason": "Nuveen S&P 500 covered-call (dynamic overwrite) closed-end fund."
+  },
+  "SPY": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - S&P 500",
+   "reason": "SPDR S&P 500 ETF Trust is a listed fund; filed with the other funds under Financials."
+  },
+  "SRV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Energy Midstream",
+   "reason": "NXG Cushing closed-end fund holding midstream energy equities."
+  },
+  "ST": {
+   "sector": "Industrials",
+   "industry": "Industrial Instruments For Measurement, Display, And Control",
+   "reason": "Sensata makes sensors for vehicles and industry, GICS Industrials electrical components."
+  },
+  "STEW": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Equity",
+   "reason": "SRH Total Return Fund is a closed-end fund holding concentrated equities."
+  },
+  "STK": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Technology Equity",
+   "reason": "Columbia Seligman technology equity closed-end fund."
+  },
+  "STNG": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Scorpio Tankers operates product tankers, which GICS puts in Energy."
+  },
+  "STWD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Starwood Property Trust is a commercial mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "SWZ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Asset",
+   "reason": "Total Return Securities Fund (ex-Swiss Helvetia) is a multi-asset closed-end fund."
+  },
+  "SYNX": {
+   "sector": "Technology",
+   "industry": "Communications Equipment",
+   "reason": "Silynxcom makes tactical communication headsets for military and police, not household AV."
+  },
+  "TAGS": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Agricultural Futures",
+   "reason": "Industry was blank; Teucrium agricultural futures fund."
+  },
+  "TCPA": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "TransCanada PipeLines security; takes TC Energy's Energy sector."
+  },
+  "TDF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - China Equity",
+   "reason": "Templeton Dragon Fund is a China equity closed-end fund."
+  },
+  "TDW": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "reason": "Offshore support vessels for the oil and gas industry; GICS Energy Equipment & Services."
+  },
+  "TECK": {
+   "sector": "Materials",
+   "industry": "Metal Mining",
+   "reason": "Copper and zinc miner, not nonmetallic minerals."
+  },
+  "TEI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Emerging Markets Debt",
+   "reason": "Templeton emerging markets income closed-end fund."
+  },
+  "TEL": {
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "reason": "TE Connectivity makes connectors and sensors; GICS Electronic Components."
+  },
+  "TEN": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Tsakos Energy Navigation operates crude, product and LNG tankers, which GICS puts in Energy."
+  },
+  "TEN-PE": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Preferred of Tsakos Energy Navigation; follows its issuer."
+  },
+  "TEN-PF": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Preferred of Tsakos Energy Navigation; follows its issuer."
+  },
+  "TFPM": {
+   "sector": "Materials",
+   "industry": "Mineral Royalty Traders",
+   "reason": "Precious metals streaming and royalty company; GICS places these (like Franco-Nevada, Wheaton) in Materials (Gold)."
+  },
+  "TGLS": {
+   "sector": "Industrials",
+   "industry": "Flat Glass",
+   "reason": "Tecnoglass makes architectural glass and windows; GICS Industrials / Building Products."
+  },
+  "TGS": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Argentine gas pipeline and NGL processor; GICS Energy."
+  },
+  "TGT": {
+   "sector": "Consumer Staples",
+   "industry": "Retail-Variety Stores",
+   "reason": "General merchandise retailer GICS moved to Consumer Staples Merchandise Retail in 2023."
+  },
+  "THQ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Health Care Equity",
+   "reason": "abrdn healthcare closed-end fund."
+  },
+  "THW": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Health Care Equity",
+   "reason": "abrdn world healthcare closed-end fund."
+  },
+  "TII": {
+   "sector": "Materials",
+   "industry": "Lead & Zinc Ores",
+   "reason": "Titan Mining operates the Empire State zinc mines in New York."
+  },
+  "TISI": {
+   "sector": "Industrials",
+   "industry": "Services-Miscellaneous Repair Services",
+   "reason": "Team Inc provides industrial inspection and repair services, an Industrials business."
+  },
+  "TK": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Teekay Corp controls Teekay Tankers, a crude and product tanker operator."
+  },
+  "TKNZ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crypto Assets",
+   "reason": "Industry was blank; T. Rowe Price actively managed crypto ETF."
+  },
+  "TKO": {
+   "sector": "Communication",
+   "industry": "Services-Amusement & Recreation Services",
+   "reason": "UFC and WWE sports-entertainment media, GICS Communication Services (Entertainment)."
+  },
+  "TMDE": {
+   "sector": "Energy",
+   "industry": "Wholesale-Petroleum & Petroleum Products (No Bulk Stations)",
+   "reason": "Fuel distribution and marketing; GICS Oil & Gas Refining & Marketing is Energy."
+  },
+  "TME": {
+   "sector": "Communication",
+   "industry": "Music Streaming",
+   "reason": "Tencent Music runs online music streaming platforms, not radio stations."
+  },
+  "TMO": {
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "reason": "Thermo Fisher is GICS Health Care life-sciences tools and services."
+  },
+  "TMQ": {
+   "sector": "Materials",
+   "industry": "Copper Ores",
+   "reason": "Trilogy Metals explores the Upper Kobuk copper-zinc district in Alaska, not gold or silver."
+  },
+  "TNK": {
+   "sector": "Energy",
+   "industry": "Water Transportation",
+   "reason": "Crude and product tanker owner; GICS Oil & Gas Storage & Transportation is Energy."
+  },
+  "TOL": {
+   "sector": "Consumer Discretionary",
+   "industry": "Operative Builders",
+   "reason": "Homebuilder; GICS puts homebuilding in Consumer Discretionary."
+  },
+  "TOPS": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "reason": "Top Ships operates product and crude tankers, which GICS puts in Energy."
+  },
+  "TPL": {
+   "sector": "Energy",
+   "industry": "Oil Royalty Traders",
+   "reason": "Permian land, oil royalty and water business, classified Energy under GICS."
+  },
+  "TPTS": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Terra Property Trust is a commercial real estate lending REIT; GICS puts mortgage REITs in Financials."
+  },
+  "TPVG": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "TriplePoint Venture Growth is a venture-lending BDC."
+  },
+  "TREX": {
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "reason": "Makes composite decking and railing, a building product, not wood."
+  },
+  "TRGP": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Gathering, processing and NGL midstream; GICS Energy."
+  },
+  "TRIN": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Trinity Capital is a venture-debt BDC."
+  },
+  "TRNI": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Exchange-listed note of Trinity Capital, a BDC."
+  },
+  "TRNZ": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Exchange-listed note of Trinity Capital, a BDC."
+  },
+  "TRP": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Natural gas pipeline company; GICS Energy."
+  },
+  "TRTX": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "TPG RE Finance Trust is a commercial mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "TRTX-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "TPG RE Finance Trust is a commercial mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "TS": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "reason": "Tenaris sells OCTG pipe to oil and gas drillers, GICS Energy Equipment & Services."
+  },
+  "TSI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "TCW strategic income closed-end fund, mostly securitized and credit bonds."
+  },
+  "TSLX": {
+   "sector": "Financials",
+   "industry": "Business Development Company",
+   "reason": "Sixth Street Specialty Lending is a BDC."
+  },
+  "TT": {
+   "sector": "Industrials",
+   "industry": "Auto Controls For Regulating Residential & Comml Environment",
+   "reason": "Trane makes HVAC systems, a GICS Industrials building-products business."
+  },
+  "TTI": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "reason": "TETRA Technologies supplies completion fluids and water services, not oil and gas production."
+  },
+  "TWI": {
+   "sector": "Industrials",
+   "industry": "Off-Highway Wheels & Tires",
+   "reason": "Wheels and tires for farm and construction machinery, GICS Industrials Machinery."
+  },
+  "TWN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Taiwan Equity",
+   "reason": "Taiwan Fund is a Taiwan equity closed-end fund."
+  },
+  "TWO-PA": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Two Harbors is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "TWO-PB": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Two Harbors is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "TWO-PC": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Two Harbors is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "TWOD": {
+   "sector": "Financials",
+   "industry": "Mortgage REITs",
+   "reason": "Two Harbors is a residential mortgage REIT; GICS puts mortgage REITs in Financials."
+  },
+  "TY": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - US Equity",
+   "reason": "Tri-Continental is a US large-cap equity closed-end fund."
+  },
+  "TY-P": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - US Equity",
+   "reason": "Preferred share of Tri-Continental takes its issuer's category."
+  },
+  "TYG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Energy Infrastructure",
+   "reason": "Tortoise energy infrastructure closed-end fund."
+  },
+  "UCIB": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note",
+   "reason": "UBS ETRACS commodity index exchange-traded note, not a bank."
+  },
+  "UCO": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged Crude Oil",
+   "reason": "Industry was blank; ProShares Ultra Bloomberg Crude Oil, 2x crude futures."
+  },
+  "UDN": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - US Dollar Index (Short)",
+   "reason": "Industry was blank; Invesco DB fund short US dollar index futures."
+  },
+  "UEC": {
+   "sector": "Energy",
+   "industry": "Uranium Mining",
+   "reason": "Uranium miner; GICS puts uranium under Energy (Coal & Consumable Fuels)."
+  },
+  "UGA": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Gasoline Futures",
+   "reason": "Industry was blank; United States Gasoline Fund, gasoline futures."
+  },
+  "UGL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged Gold",
+   "reason": "Industry was blank; ProShares Ultra Gold, 2x gold."
+  },
+  "UGP": {
+   "sector": "Energy",
+   "industry": "Fuel Distribution",
+   "reason": "Ultrapar's main business is Ipiranga fuel distribution; GICS Energy."
+  },
+  "UHAL": {
+   "sector": "Industrials",
+   "industry": "Services-Auto Rental & Leasing (No Drivers)",
+   "reason": "U-Haul truck rental and storage, GICS Industrials (Ground Transportation)."
+  },
+  "UHAL-B": {
+   "sector": "Industrials",
+   "industry": "Services-Auto Rental & Leasing (No Drivers)",
+   "reason": "Non-voting share class of U-Haul, same as UHAL."
+  },
+  "ULE": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged Euro",
+   "reason": "Industry was blank; ProShares Ultra Euro, 2x euro currency."
+  },
+  "UNF": {
+   "sector": "Industrials",
+   "industry": "Uniform Rental & Workplace Services",
+   "reason": "Business uniform rental, GICS Industrials (Diversified Support Services)."
+  },
+  "UNG": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Natural Gas Futures",
+   "reason": "Industry was blank; United States Natural Gas Fund, front-month gas futures."
+  },
+  "UNH": {
+   "sector": "Health Care",
+   "industry": "Hospital & Medical Service Plans",
+   "reason": "Managed health care is a GICS Health Care industry, not Financials."
+  },
+  "UNL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Natural Gas Futures",
+   "reason": "Industry was blank; United States 12 Month Natural Gas Fund, gas futures strip."
+  },
+  "URG": {
+   "sector": "Energy",
+   "industry": "Uranium-Radium-Vanadium Ores",
+   "reason": "Ur-Energy is a Wyoming uranium producer; GICS puts uranium miners in Energy."
+  },
+  "USA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - US Equity",
+   "reason": "Liberty All-Star Equity Fund is a US equity closed-end fund."
+  },
+  "USAC": {
+   "sector": "Energy",
+   "industry": "Natural Gas Compression Services",
+   "reason": "Contract compression services provider; GICS Energy."
+  },
+  "USCI": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Commodity Index",
+   "reason": "Industry was blank; United States Commodity Index Fund, diversified commodity futures."
+  },
+  "USL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crude Oil Futures",
+   "reason": "Industry was blank; United States 12 Month Oil Fund, crude futures strip."
+  },
+  "USNA": {
+   "sector": "Consumer Staples",
+   "industry": "Personal Care Products - Nutritional Supplements",
+   "reason": "USANA sells nutritional supplements and skin care through direct selling, a GICS Consumer Staples business."
+  },
+  "USO": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crude Oil Futures",
+   "reason": "Industry was blank; United States Oil Fund, front-month crude futures."
+  },
+  "UTF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Infrastructure",
+   "reason": "Cohen & Steers infrastructure closed-end fund."
+  },
+  "UTG": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Utilities",
+   "reason": "Reaves utility income closed-end fund."
+  },
+  "UUP": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - US Dollar Index",
+   "reason": "Industry was blank; Invesco DB fund long US dollar index futures."
+  },
+  "UUU": {
+   "sector": "Financials",
+   "industry": "Digital Asset Financial Services",
+   "reason": "Renamed DeFi Capital Markets in Oct 2026 and exiting the safety-products business."
+  },
+  "UUUU": {
+   "sector": "Energy",
+   "industry": "Uranium Mining",
+   "reason": "Largest US uranium producer, Energy under GICS; uranium is a fuel, so the no-fuels industry is wrong."
+  },
+  "UVV": {
+   "sector": "Consumer Staples",
+   "industry": "Wholesale-Farm Product Raw Materials",
+   "reason": "Universal Corp is a leaf tobacco supplier; GICS Tobacco is Consumer Staples."
+  },
+  "V": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Visa is a payments network."
+  },
+  "VAC": {
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "reason": "Marriott Vacations Worldwide sells and operates timeshare resorts, GICS Consumer Discretionary."
+  },
+  "VBF": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Investment Grade Bonds",
+   "reason": "Invesco Bond Fund holds mainly investment-grade corporate bonds."
+  },
+  "VCV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco California municipal closed-end fund."
+  },
+  "VCX": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Venture Capital",
+   "reason": "Fundrise Innovation Fund is a closed-end fund holding private tech companies."
+  },
+  "VG": {
+   "sector": "Energy",
+   "industry": "Liquefied Natural Gas",
+   "reason": "LNG export developer and producer; GICS Energy."
+  },
+  "VGI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Virtus global multi-sector income closed-end fund."
+  },
+  "VGM": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco investment-grade municipal closed-end fund."
+  },
+  "VIK": {
+   "sector": "Consumer Discretionary",
+   "industry": "Cruise Lines",
+   "reason": "Cruise operator; GICS Hotels, Restaurants & Leisure."
+  },
+  "VKI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco municipal closed-end fund."
+  },
+  "VKQ": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco municipal closed-end fund."
+  },
+  "VLT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - High Yield Bonds",
+   "reason": "Invesco high income closed-end fund."
+  },
+  "VLTO": {
+   "sector": "Industrials",
+   "industry": "Water Quality & Product Identification",
+   "reason": "Veralto runs water-quality and product-identification businesses, GICS Industrials."
+  },
+  "VMO": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco municipal closed-end fund."
+  },
+  "VOYG": {
+   "sector": "Industrials",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "reason": "Space and defense technology company; Aerospace & Defense."
+  },
+  "VPV": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco Pennsylvania municipal closed-end fund."
+  },
+  "VRT": {
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "reason": "Vertiv makes data-center power and cooling equipment, GICS Industrials electrical equipment."
+  },
+  "VSTS": {
+   "sector": "Industrials",
+   "industry": "Uniform & Workplace Supplies Rental",
+   "reason": "Vestis rents uniforms and workplace supplies, a commercial service."
+  },
+  "VTAK": {
+   "sector": "Industrials",
+   "industry": "Private Jet Charter Aviation",
+   "reason": "Catheter Precision became Flyte Aviation (VJET) on 2026-10-05, a private regional jet aviation business."
+  },
+  "VTN": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Municipal Bonds",
+   "reason": "Invesco New York municipal closed-end fund."
+  },
+  "VVR": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Senior Loans",
+   "reason": "Invesco senior loan closed-end fund."
+  },
+  "VVV": {
+   "sector": "Consumer Discretionary",
+   "industry": "Automotive Retail",
+   "reason": "Valvoline sold its lubricants arm in 2023 and now runs quick-lube service centres."
+  },
+  "WAT": {
+   "sector": "Health Care",
+   "industry": "Laboratory Analytical Instruments",
+   "reason": "Waters is GICS Health Care life-sciences tools."
+  },
+  "WBX": {
+   "sector": "Industrials",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "reason": "Wallbox makes EV chargers, an electrical equipment business (GICS Industrials)."
+  },
+  "WDI": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Multi-Sector Bonds",
+   "reason": "Western Asset diversified income closed-end fund."
+  },
+  "WEA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Corporate Bonds",
+   "reason": "Western Asset premier corporate bond closed-end fund."
+  },
+  "WEAT": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Wheat Futures",
+   "reason": "Industry was blank; Teucrium wheat futures fund."
+  },
+  "WES": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Gathering and processing midstream; GICS Energy."
+  },
+  "WEX": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "WEX is a fleet-card and corporate payments processor."
+  },
+  "WHD": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Field Machinery & Equipment",
+   "reason": "Cactus makes wellheads and pressure-control gear for oil and gas drillers (energy equipment)."
+  },
+  "WIA": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Inflation-Linked Bonds",
+   "reason": "Western Asset inflation-linked closed-end fund."
+  },
+  "WIW": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Inflation-Linked Bonds",
+   "reason": "Western Asset inflation-linked closed-end fund."
+  },
+  "WKC": {
+   "sector": "Energy",
+   "industry": "Wholesale-Petroleum & Petroleum Products (No Bulk Stations)",
+   "reason": "Fuel distribution and marketing; GICS Oil & Gas Refining & Marketing is Energy."
+  },
+  "WMB": {
+   "sector": "Energy",
+   "industry": "Natural Gas Transmission",
+   "reason": "Natural gas pipeline company; GICS Energy."
+  },
+  "WMS": {
+   "sector": "Industrials",
+   "industry": "Plastic Pipe & Drainage Products",
+   "reason": "Makes plastic drainage pipe and stormwater products; GICS Industrials building products."
+  },
+  "WNC": {
+   "sector": "Industrials",
+   "industry": "Truck Trailers",
+   "reason": "Commercial trailer and truck body maker, GICS Industrials (Machinery)."
+  },
+  "WRBY": {
+   "sector": "Consumer Discretionary",
+   "industry": "Specialty Retail - Eyewear",
+   "reason": "Warby Parker is an eyewear retailer with its own stores, classed by GICS as Specialty Retail."
+  },
+  "WT": {
+   "sector": "Financials",
+   "industry": "Asset Management",
+   "reason": "WisdomTree is an ETF sponsor and asset manager, not a broker-dealer."
+  },
+  "WU": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "reason": "Western Union is a money-transfer payments company."
+  },
+  "XFLT": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Floating Rate Credit",
+   "reason": "XAI floating-rate and alternative credit closed-end fund."
+  },
+  "XHR": {
+   "sector": "Real Estate",
+   "industry": "Hotels & Motels",
+   "reason": "Xenia is a lodging REIT."
+  },
+  "XRP": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crypto (XRP)",
+   "reason": "Industry was blank; Bitwise spot XRP ETF."
+  },
+  "XRPZ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crypto (XRP)",
+   "reason": "Industry was blank; Franklin spot XRP trust."
+  },
+  "XTND": {
+   "sector": "Industrials",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "reason": "Defense drone/robotics maker under SIC 3760; Aerospace & Defense."
+  },
+  "XYZ": {
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing",
+   "reason": "Block (Square, Cash App) is a payments company, GICS Financials."
+  },
+  "YALA": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "Yalla runs voice-chat social and casual gaming apps in MENA."
+  },
+  "YCL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Leveraged Yen",
+   "reason": "Industry was blank; ProShares Ultra Yen, 2x yen currency."
+  },
+  "YCS": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Inverse Yen",
+   "reason": "Industry was blank; ProShares UltraShort Yen, -2x yen currency."
+  },
+  "YELP": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "Online reviews and local advertising platform, GICS Interactive Media & Services."
+  },
+  "YETI": {
+   "sector": "Consumer Discretionary",
+   "industry": "Leisure Products",
+   "reason": "Coolers and outdoor drinkware brand; industry was blank."
+  },
+  "YSS": {
+   "sector": "Industrials",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "reason": "Satellite manufacturer; Aerospace & Defense."
+  },
+  "ZCSH": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Crypto (Zcash)",
+   "reason": "Industry was blank; spot Zcash ETF."
+  },
+  "ZH": {
+   "sector": "Communication",
+   "industry": "Interactive Media & Services",
+   "reason": "Zhihu is a Chinese online Q&A community platform."
+  },
+  "ZIP": {
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services",
+   "reason": "ZipRecruiter is an online hiring marketplace, GICS Industrials HR & Employment Services."
+  },
+  "ZKH": {
+   "sector": "Industrials",
+   "industry": "Industrial MRO Supplies Distribution",
+   "reason": "Chinese B2B platform for industrial MRO supplies; Industrials trading and distribution."
+  },
+  "ZSL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Fund - Inverse Silver",
+   "reason": "Industry was blank; ProShares UltraShort Silver, -2x silver."
+  },
+  "ZTR": {
+   "sector": "Financials",
+   "industry": "Closed-End Fund - Balanced",
+   "reason": "Virtus Total Return Fund holds infrastructure equities and bonds."
+  }
+ },
+ "yahoo_symbols": {
+  "BKH": "HZN",
+  "KCAC-WT": "NTH-WT",
+  "VTAK": "VJET"
+ },
+ "notes": {
+  "ACA": "Acquired by CRH for $150/share cash; deal closed and ACA delisted 2026-10-23, last trade 10-22.",
+  "ACH": "Last NYSE trade 2026-12-24; moved to over-the-counter trading (ACCHD) after a reverse split in December 2026.",
+  "ACVA": "Acquired by Copart for $10.50 cash per share via tender offer and merger closed Oct 2026; delisted from NYSE.",
+  "AES": "Taken private by a GIP/EQT-led consortium at $15 cash per share, closing reported 2026-12-02; the close shown is its final trade.",
+  "AHT": "NYSE began delisting proceedings and suspended trading 2026-12-04 (market cap below $15M).",
+  "ARI": "Liquidated: voluntarily delisted from NYSE ~2026-11-06, assets moved to a non-traded liquidating trust 2026-11-09.",
+  "ASGI-RI": "Transferable rights from ASGI's Sept 2026 rights offering; offer expired mid-Oct 2026 and rights stopped trading.",
+  "ATKR": "Acquired by Prysmian for $95.00/share cash, closed 2026-10-19 and delisted from NYSE.",
+  "BBAI-WT": "$11.50 warrants expired 2026-12-07; last NYSE trading day 2026-12-03, then delisted.",
+  "BCAT-RI": "Transferable rights (BCAT RT) from BCAT's rights offering that expired 2026-10-21; no longer trading.",
+  "BCAT-RW": "When-issued line of BCAT's rights offering, which expired 2026-10-21; no longer trading.",
+  "BDCX": "UBS ETRACS ETN called by UBS (Nov 2026 notice), settled 2026-12-18 at 16.6803.",
+  "BDCZ": "UBS ETRACS ETN called by UBS, call settlement 2026-12-17.",
+  "BEPC": "Exchanged 1:1 into Brookfield Renewable Corporation Class A shares trading as BEP when the simplification completed (reported 2026-12-22).",
+  "BIPC": "Exchanged 1:1 into Brookfield Infrastructure Class A shares (NYSE: BIP) when the corporate simplification closed in November 2026 (BIP trading from 2026-11-23).",
+  "BKKT-WT": "Bakkt public warrants; a Form 25 covering them exists. Probably expired about five years after the October 2021 merger (unconfirmed).",
+  "BOW": "Acquired by American Family Mutual Insurance for $34/share cash; merger effective 2026-11-30, NYSE trading suspended and delisting requested.",
+  "BWOW": "Bitwise liquidated the fund: last NYSE trade 2026-10-14 (announced 2026-09-10).",
+  "BZH": "Acquired by Dream Finders Homes (DFH) for $33.50 cash per share; deal closed Oct 2026 and BZH delisted from NYSE.",
+  "CBZ": "Taken private by Grant Thornton Advisors at $55.00/share cash (announced 2026-07-29, closed around November 2026).",
+  "CCO": "Taken private by Mubadala Capital and TWG Global, closed 2026-10-14 at $2.43/share; NYSE suspended and delisted Oct 2026.",
+  "CEFD": "UBS ETRACS ETN called by UBS; last trading day 2026-12-17.",
+  "CHMI": "Cherry Hill merged into TPG Mortgage Investment Trust (MITT), closed Q4 2026; last trade 2026-12-18, so that close is correct.",
+  "CHMI-PA": "Cherry Hill merged into MITT, closed Q4 2026; last trade 2026-12-18, so that close is correct.",
+  "CHMI-PB": "Cherry Hill merged into MITT, closed Q4 2026; last trade 2026-12-18, so that close is correct.",
+  "DBRG": "Acquired by SoftBank for $16.00/share cash, closed 2026-09-30 and delisted from NYSE.",
+  "DBRG-PH": "Series H preferred voluntarily withdrawn from NYSE with the SoftBank deal (notice 2026-09-01), no other listing arranged.",
+  "DBRG-PI": "SoftBank closed its DigitalBridge acquisition 2026-09-30; Series I preferred voluntarily delisted from NYSE (reported ~2026-10-05).",
+  "DBRG-PJ": "SoftBank closed its DigitalBridge acquisition 2026-09-30; Series J preferred voluntarily delisted from NYSE (reported ~2026-10-05).",
+  "DSX-WT": "Warrants expired 2026-12-14 (issuer's warrant terms); last trade 2026-12-10 at 0.0164 is the final close.",
+  "EICA": "5.00% Series A Term Preferred redeemed in full at $25 on its term date 2026-10-30 (announced 2026-09-21).",
+  "ELME": "NYSE suspended/delisted Oct 2026 under liquidation plan; OTC as ELMES until 2026-11-05, dissolved into liquidating trust 2026-11-06.",
+  "EVEX-WT": "NYSE suspended trading in Eve's public warrants (EVEXW) for abnormally low price and began delisting; warrants expire 2027-05-09.",
+  "GME-WT": "GameStop $32 warrants (GME WS) expired 2026-10-30 and stopped trading before that day's open; no close possible for 2026-12-31.",
+  "GPMT-PA": "NYSE delisted Granite Point's common and preferred (Form 25, 2026-12-21); the preferred now trades over the counter (GPMTP).",
+  "GWH": "NYSE suspended the common stock on 2026-10-02 (market cap below $15M) and it moved to over-the-counter trading; later quotes are OTC, not NYSE trades.",
+  "HDLB": "UBS ETRACS ETN called by UBS; last trading day 2026-12-16.",
+  "HZO": "Taken private by Safe Harbor Marinas (Blackstone) at $53.00 cash; last traded 2026-11-30 at 52.98.",
+  "IAE": "Reorganized into open-end Voya Multi-Manager Emerging Markets Equity Fund; NYSE trading ceased at close 2026-10-13, merger effective 2026-10-16.",
+  "IBO": "Merged into Zoar Ltd on 2026-11-17, each IBO share becoming one Zoar share (NYSE American: ZOAR); IBO no longer trades.",
+  "IFED": "UBS ETRACS ETN called by UBS, settled 2026-12-18 at 41.9437.",
+  "IHD": "Reorganized into open-end Voya Multi-Manager Emerging Markets Equity Fund; NYSE trading ceased at close 2026-10-13, merger effective 2026-10-16.",
+  "ITGR": "Taken private by KKR at $127 cash per share; deal closed 2026-11-17 and the stock was delisted from NYSE.",
+  "JACS": "Inferred liquidation at its 2026-12-11 deadline, with no deal announced; its rights last traded 12-11 and its shares and units 12-14.",
+  "JACS-RI": "Inferred liquidation at the 2026-12-11 deadline; last trade 12-11 at 0.0004 (101,533).",
+  "JACS-UN": "Inferred liquidation at the 2026-12-11 deadline.",
+  "KCA-UN": "Units of Kensington Capital Acquisition Corp. VI (same units as KCAC-UN), last traded 2026-12-03 at 11.05; the SPAC closed its merger with Nth Cycle (now NTH) about 2026-12-03 and the units were separated.",
+  "KCAC-UN": "SPAC units last traded 2026-12-03 at 11.00; merger with Nth Cycle Holdings (NYSE: NTH) closed about 2026-12-03 and units were split into NTH shares and warrants.",
+  "KEY-PI": "KeyCorp Series E preferred, redeemed 2026-12-15 (notice of Nov 13) and delisted; its last trade was 12-14.",
+  "KNRX": "NYSE American suspended trading 2026-11-11 and began delisting (low price); company appealing, shares stay suspended during appeal.",
+  "KTF": "Fund liquidated under a plan to finish by 2026-11-30; shares stopped trading around 2026-11-13.",
+  "KVUE": "Acquired by Kimberly-Clark ($3.50 cash + 0.14625 KMB per share); trading suspended 2026-11-02, delisted ~2026-11-12.",
+  "LVWR-WT": "NYSE suspended the warrants for abnormally low price and began delisting; LiveWire filed Chapter 11 on 2026-12-09.",
+  "LXFR": "Luxfer was taken private by Wynnchurch Capital at $17.37 cash per share (shareholders approved; deal expected to close by end of Nov 2026).",
+  "LXP": "Taken private by Brookfield and CPP Investments at $61.20/share cash; closed and delisted 2026-11-02.",
+  "LXP-PC": "Series C preferred of LXP, which was taken private by Brookfield/CPP 2026-11-02.",
+  "MAA-PI": "8.50% Series I preferred redeemed in full at $50.00/share on 2026-10-01.",
+  "NLY-PI": "Annaly 6.75% Series I preferred fully redeemed at $25.00 on 2026-10-01 (called 2026-08-19).",
+  "NMCO-RI": "Transferable rights from NMCO's 2026 rights offering; traded ~Sep 10 to Oct 6, 2026, offer expired Oct 7, 2026.",
+  "OGN": "Acquired by Sun Pharma for $14.00 cash per share, closed 2026-12-11; NYSE listing withdrawn (Form 25), last trade 2026-12-10 at 13.94.",
+  "PERF": "Taken private by founder-led ProjectNY at $2.00/share; merger completed late Oct 2026 and shares delisted from NYSE.",
+  "PSQH-WT": "NYSE suspended the warrants 2026-11-09 and began delisting (abnormally low price).",
+  "SBXD": "Its merger with Parataxis Holdings (to list as PRTX) was pending after a May 2026 amendment; no closing or termination found, and no trades in December.",
+  "SCCD": "Sachem 6.00% notes matured 2026-12-30; last traded 2026-12-29 at 24.99.",
+  "SHNY": "MicroSectors Gold 3X Leveraged ETN (BMO-issued, matures 2043); Web sources show it trading as late as March 2026; no redemption or delisting notice found.",
+  "SNUS-PH": "Santander Holdings USA Series H preferred, redeemed at $25 on 2026-12-15 (Form 15 filed 12-28); its last trade was 12-14.",
+  "SNUS-PI": "Santander Holdings USA Series I preferred redeemed 2026-10-15.",
+  "SST": "Left the NYSE in early December 2026 and moved to over-the-counter trading (OTCQB: SSTO); the close shown is its last NYSE trade.",
+  "TWO-PA": "CrossCountry Mortgage completed its acquisition of Two Harbors in Aug 2026; merger terms called for redeeming the preferreds at $25 plus dividends.",
+  "TWO-PB": "CrossCountry Mortgage completed its acquisition of Two Harbors in Aug 2026; merger terms called for redeeming the preferreds at $25 plus dividends.",
+  "TWO-PC": "CrossCountry Mortgage completed its acquisition of Two Harbors in Aug 2026; merger terms called for redeeming the preferreds at $25 plus dividends.",
+  "UTZ": "Taken private by Intersnack Group at $14.25/share cash after Nov 13, 2026 shareholder approval; ceased NYSE trading.",
+  "UUU": "Renamed DeFi Capital Markets, Inc. on 2026-10-19 (NYSE American: DCM); UUU no longer trades.",
+  "UWMC-RW": "Subscription rights from UWM's 2026 rights offering (when-issued from 2026-10-01, regular way as UWMC RT to about 2026-11-11); offering expired in November, so the rights no longer trade.",
+  "VACI": "Viking Acquisition Corp I SPAC combined with NorthStar Earth & Space, trading as NSTR / NSTR.WS on NYSE American from 2026-10-01; VACI no longer trades.",
+  "VAL": "Acquired by Transocean (15.235 RIG shares per VAL share), closed 2026-12-01; stopped trading before the open that day and delisted.",
+  "WEAV": "Acquired by Francisco Partners at $7.40/share; closed 2026-10-26 and delisted from NYSE."
+ }
+}

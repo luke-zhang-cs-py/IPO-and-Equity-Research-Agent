@@ -661,13 +661,14 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
   $("p-proj").addEventListener("input", draw);
   $("p-proj").addEventListener("change", draw);
   // ---------- 01.0 the NYSE list: every ticker the SEC lists on the NYSE (scripts/build_nyse.py), searched in the page
-  let NYSE = [], shown = [], active = -1, BASE = null, touched = false;
+  let NYSE = [], shown = [], active = -1, BASE = null, NOTES = {}, touched = false;
   const LIMIT = 200;
   $("p-proj").addEventListener("input", () => { touched = true; }, { once: true });   // someone has started typing
   fetch("nyse.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     const f = Object.fromEntries(d.fields.map((k, i) => [k, i]));
     const at = (r, k) => (k in f ? r[f[k]] : null);    // the baseline snapshot's fields, when the list has one
     BASE = d.baseline || null;
+    NOTES = d.notes || {};          // why a ticker has no close on the baseline date, or only an earlier one
     NYSE = d.rows.map((r) => ({ ticker: r[f.ticker], name: r[f.name], cik: r[f.cik], sector: r[f.sector], industry: r[f.industry],
       close: at(r, "close"), closeDate: at(r, "close_date"), change: at(r, "change"), volume: at(r, "volume"),
       hay: (r[f.ticker] + " " + r[f.name] + " " + r[f.industry] + " " + r[f.sector]).toLowerCase() }));
@@ -708,8 +709,9 @@ td input { width: 100%; min-width: 60px; padding: var(--space-2) var(--space-2);
   // didn't trade that day), the day's change and volume. Price now starts from it.
   function baseline(x) {
     if (!BASE) return "The SEC lists no prices: enter today's price, then your cases.";
-    if (x.close == null) return "No close on or before " + esc(BASE.date) + " for this ticker: enter today's price, then your cases.";
-    const late = x.closeDate !== BASE.date ? " (last traded " + esc(x.closeDate) + ")" : "";
+    const note = NOTES[x.ticker] ? esc(NOTES[x.ticker].replace(/\.$/, "")) : "";     // its own full stop dropped inside the brackets
+    if (x.close == null) return "No close on or before " + esc(BASE.date) + " for this ticker" + (note ? " (" + note + ")" : "") + ": enter today's price, then your cases.";
+    const late = x.closeDate !== BASE.date ? " (last traded " + esc(x.closeDate) + (note ? "; " + note : "") + ")" : "";
     return "<b>Baseline " + esc(BASE.date) + ":</b> close $" + fmt(x.close) + late +
       (x.change != null ? ", " + pct(100 * x.change, 2) + " on the day" : "") +
       (x.volume != null ? ", volume " + Number(x.volume).toLocaleString("en-CA") : "") +

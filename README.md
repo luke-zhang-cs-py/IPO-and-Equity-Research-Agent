@@ -7,8 +7,9 @@
 IPO and stock research on Claude that answers in one page, then lets code **check every number in it**.
 
 ### ▶ [Project a stock, size a trade, check a memo →](https://luke-zhang-cs-py.github.io/IPO-and-Equity-Research-Agent/app/)
-Runs in your browser: every NYSE ticker the SEC lists, searchable by ticker, company or sector, each with its close on
-2026-12-31 as a baseline to project from (it opens on JPM's, charted from a template's cases); a memo's bull, base
+Runs in your browser: every NYSE ticker the SEC lists, searchable by ticker, company or sector (each one's sector checked
+by hand), each with its close on 2026-12-31 as a baseline to project from, or the day it last traded and why (it opens on
+JPM's, charted from a template's cases); a memo's bull, base
 and bear cases drawn as a price projection (2,000 simulated paths that average out at the probability-weighted value);
 a table of trade ideas you can sort by expected return, reward to risk, chance of hitting the stop or shares allowed;
 and the bot's own sizing rules and memo checks, ported from the Python and tested against it. No API key, nothing uploaded.
@@ -123,10 +124,10 @@ python evaluation/tracker.py                             # the paper bot against
 ## Tests
 
 ```bash
-python -m pytest -q tests evaluation/harness   # 861 offline tests, free: 665 for the research code and scripts (22
+python -m pytest -q tests evaluation/harness   # 870 offline tests, free: 674 for the research code and scripts (22
                                               # need Node: the browser demo against the Python: every check's name and
                                               # verdict and the few details the demo shows, sizing, earnings dates;
-                                              # 13 need Playwright's Chromium: the pages' light and dark themes, and
+                                              # 14 need Playwright's Chromium: the pages' light and dark themes, and
                                               # the NYSE picker's baseline, in a browser) and 196 for the keyless bot;
                                               # both at 100% line and branch coverage, over every non-test .py file
 python scripts/js_coverage.py              # the browser demo's JavaScript (docs/app/*.js): runs the Node tests with
@@ -155,8 +156,9 @@ tests/        the pytest suite: src/, evaluation/, testkit/ and bot/
 docs/         the write-up, the browser demo (GitHub Pages) and the trading spec
 reports/      the keyless bot's latest health report
 tracking/     the paper bot against the market (track.json), and the keyless bot's ledgers (tracking/bot/)
-scripts/      rebuilds the NYSE list from SEC data and adds its baseline closes (--baseline DATE), re-records the
-              demo GIF, and the bot's local schedules
+scripts/      rebuilds the NYSE list from SEC data and adds its baseline closes (--baseline DATE), with the reviewed
+              sectors, renamed tickers and notes in nyse_overrides.json; re-records the demo GIF, and the bot's local
+              schedules
 ```
 
 ## Limits

@@ -2,6 +2,7 @@
 
     python scripts/build_nyse.py                          # the list, from the SEC
     python scripts/build_nyse.py --baseline 2026-12-31    # add each ticker's close on that date: the baseline snapshot
+    python scripts/build_nyse.py --overrides              # apply scripts/nyse_overrides.json alone, offline
 
 Sources are the SEC's own (public domain): company_tickers_exchange.json for the tickers and exchange, and each
 company's EDGAR header for its SIC code. Needs SEC_USER_AGENT in .env. About 2,600 small requests, six at a time but
@@ -13,6 +14,11 @@ polite client (bot/adapters/yahoo.py, bot/http.py: no key, 2 requests a second, 
 each ticker the last close on or before the date, the date of that close (an illiquid issue may last have traded days
 earlier), its change from the close before, and that day's volume. A ticker Yahoo doesn't know gets no price. Finished
 tickers are cached in bench_data/ too, and a rebuild of the list keeps the baseline of every ticker still on it.
+
+scripts/nyse_overrides.json holds what was reviewed by hand, and every build applies it: "categories", a sector and
+industry for a ticker the SIC map gets wrong (a closed-end fund has no SIC at all, so it would be Other); "yahoo_symbols",
+the spelling Yahoo uses for a ticker it doesn't know by the SEC's (a warrant, unit or right), which --baseline looks up
+again each run; and "notes", why a ticker has no close on the baseline date, or only an earlier one, shown in the app.
 """
 import argparse
 import concurrent.futures
@@ -30,8 +36,10 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))          # the keyless bot (bot/), whose Yahoo adapter reads the baseline
 
 OUT = ROOT / "docs" / "app" / "nyse.json"
+OVERRIDES = ROOT / "scripts" / "nyse_overrides.json"
 CACHE = ROOT / "bench_data" / "nyse_sic.json"
-SOURCE = "SEC company_tickers_exchange.json and EDGAR company headers (SIC); sector mapped from SIC"
+SOURCE = ("SEC company_tickers_exchange.json and EDGAR company headers (SIC); sector mapped from SIC, with reviewed "
+          "corrections from scripts/nyse_overrides.json")
 FIELDS = ["ticker", "name", "cik", "sector", "industry"]
 BASELINE_FIELDS = ["close", "close_date", "change", "volume"]
 BASELINE_SOURCE = "Yahoo Finance daily bars (bot/adapters/yahoo.py): the last close on or before the date"
@@ -75,7 +83,7 @@ def sic_sector(sic):
 
 def industry(desc):
     """The SIC description as a readable name: the SEC escapes its ampersands twice ("&amp;amp;") and writes in capitals."""
-    text = html.unescape(html.unescape(desc or "")).strip()
+    text = html.unescape(html.unescape(desc or "")).strip().replace("FILED MACHINERY", "FIELD MACHINERY")   # the SEC's typo
     return re.sub(r"\b([A-Za-z])([A-Za-z']*)", lambda m: m.group(1).upper() + m.group(2).lower(), text)
 
 
@@ -133,11 +141,37 @@ def rows_for(nyse, fields, cache):
     return sorted(rows, key=lambda x: x[0])
 
 
+def load_overrides(path=None):
+    """scripts/nyse_overrides.json as {"categories", "yahoo_symbols", "notes"}, each {} when absent. A category naming a
+    sector outside SECTORS, or without an industry, is refused: the app's sector menu is built from what the file says."""
+    path = path or OVERRIDES
+    doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    out = {k: doc.get(k) or {} for k in ("categories", "yahoo_symbols", "notes")}
+    bad = sorted(t for t, c in out["categories"].items() if c.get("sector") not in SECTORS or not c.get("industry"))
+    if bad:
+        raise ValueError(f"{path.name}: a category needs one of the {len(SECTORS)} sectors and an industry: {bad}")
+    return out
+
+
+def with_categories(rows, categories):
+    """The rows with each reviewed ticker's sector and industry in place of the SIC map's; the other fields as they were."""
+    out = []
+    for r in rows:
+        c = categories.get(r[0])
+        out.append(list(r[:3]) + [c["sector"], c["industry"]] + list(r[5:]) if c else list(r))
+    return out
+
+
 def baseline_of(bars, day):
     """[close, close_date, change, volume] from a ticker's daily bars: the last close on or before `day` (an ISO date),
     the date of that close, its change from the close before it (a fraction; None without an earlier bar) and that
-    day's volume. All four are None when no bar falls on or before the day."""
-    upto = sorted((b for b in bars if b["date"] <= day and b.get("close") is not None), key=lambda b: b["date"])
+    day's volume. All four are None when no bar falls on or before the day.
+
+    A bar with a volume of 0 is not a trade: Yahoo repeats the last price on days nothing traded, and after a note is
+    redeemed or a listing suspended it can keep doing so for weeks. Those bars are skipped, so the date is the day the
+    issue last traded. A bar with no volume given at all is kept."""
+    upto = sorted((b for b in bars if b["date"] <= day and b.get("close") is not None and b.get("volume") != 0),
+                  key=lambda b: b["date"])
     if not upto:
         return [None] * len(BASELINE_FIELDS)
     last = upto[-1]
@@ -147,8 +181,9 @@ def baseline_of(bars, day):
     return [round(last["close"], 4), last["date"], change, volume]
 
 
-def yahoo_lookup(http, day):
-    """lookup(ticker) for look_up_all: the ticker's baseline from Yahoo's daily bars, read through the bot's adapter.
+def yahoo_lookup(http, day, symbols=None):
+    """lookup(ticker) for look_up_all: the ticker's baseline from Yahoo's daily bars, read through the bot's adapter,
+    under Yahoo's own spelling of it when `symbols` (the overrides' yahoo_symbols) has one.
 
     A ticker Yahoo doesn't know gets the all-None baseline, which is cached (asking again won't help); any other
     failure raises, so the ticker is retried and, if it keeps failing, left uncached for the next run."""
@@ -158,8 +193,9 @@ def yahoo_lookup(http, day):
     start = end - dt.timedelta(days=BASELINE_WINDOW)
 
     def lookup(ticker):
+        symbol = (symbols or {}).get(ticker, ticker)
         try:
-            bars, _ = yahoo.parse(http.get(yahoo.url(ticker, start, end)), ticker)
+            bars, _ = yahoo.parse(http.get(yahoo.url(symbol, start, end)), symbol)
         except SourceError as e:
             if e.kind == "not_found":
                 return [None] * len(BASELINE_FIELDS)
@@ -173,10 +209,15 @@ def with_baseline(rows, baseline):
     return [list(r[:len(FIELDS)]) + list(baseline.get(r[0]) or [None] * len(BASELINE_FIELDS)) for r in rows]
 
 
-def write(rows, as_of, baseline=None):
+def write(rows, as_of, baseline=None, notes=None):
     """nyse.json: the list, and when a baseline is given (its date and source) the four baseline fields per row, with
-    how many tickers have a price and how many closed on the date itself, counted from the rows being written."""
+    how many tickers have a price and how many closed on the date itself, counted from the rows being written; and
+    the overrides' notes, for the tickers on the list, sorted."""
     doc = {"source": SOURCE, "as_of": as_of, "fields": FIELDS + (BASELINE_FIELDS if baseline else []), "rows": rows}
+    listed = {r[0] for r in rows}
+    kept = {t: n for t, n in sorted((notes or {}).items()) if t in listed}
+    if kept:
+        doc["notes"] = kept
     if baseline:
         day, close, close_date = baseline["date"], len(FIELDS), len(FIELDS) + 1
         doc["baseline"] = {"date": day, "source": baseline["source"],
@@ -193,29 +234,44 @@ def add_baseline(day, http=None):
     rows = [r[:len(FIELDS)] for r in doc["rows"]]
     cache_file = CACHE.parent / f"nyse_baseline_{day}.json"      # beside the SIC cache, in bench_data/
     cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
-    todo = [r[0] for r in rows if r[0] not in cache]
+    overrides = load_overrides()
+    symbols = overrides["yahoo_symbols"]
+    todo = [r[0] for r in rows if r[0] not in cache or r[0] in symbols]   # an override is always read again
     print(f"{len(rows)} NYSE tickers; {len(todo)} to look up for the {day} baseline")
     if http is None:                               # the real network, through the bot's polite client
         from bot.config import settings
         from bot.http import Http
         http = Http(settings())
     cache_file.parent.mkdir(exist_ok=True)
-    failed = look_up_all(todo, yahoo_lookup(http, day), cache, interval=YAHOO_INTERVAL, workers=4, label="ticker",
+    failed = look_up_all(todo, yahoo_lookup(http, day, symbols), cache, interval=YAHOO_INTERVAL, workers=4, label="ticker",
                          save=lambda: cache_file.write_text(json.dumps(cache), encoding="utf-8"))
     if failed:
         print(f"  {len(failed)} tickers could not be read and have no price this time; run again to retry them")
-    rows = with_baseline(rows, cache)
-    meta = write(rows, doc["as_of"], {"date": day, "source": BASELINE_SOURCE})["baseline"]
+    rows = with_categories(with_baseline(rows, cache), overrides["categories"])
+    meta = write(rows, doc["as_of"], {"date": day, "source": BASELINE_SOURCE}, overrides["notes"])["baseline"]
     print(f"{OUT} ({OUT.stat().st_size // 1024} KB): {meta['priced']} of {len(rows)} tickers priced, "
           f"{meta['closed_on_date']} of them closing on {day} itself")
+
+
+def apply_overrides():
+    """Apply scripts/nyse_overrides.json's categories and notes to nyse.json as it stands, with no request."""
+    doc = json.loads(OUT.read_text(encoding="utf-8"))
+    overrides = load_overrides()
+    rows = with_categories(doc["rows"], overrides["categories"])
+    out = write(rows, doc["as_of"], doc.get("baseline"), overrides["notes"])
+    changed = sum(a != b for a, b in zip(rows, doc["rows"]))
+    print(f"{OUT}: {changed} tickers recategorised, {len(out.get('notes', {}))} notes")
 
 
 def main(argv=()):
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--baseline", metavar="YYYY-MM-DD", help="add each ticker's close on or before this date")
+    parser.add_argument("--overrides", action="store_true", help="only apply scripts/nyse_overrides.json, offline")
     args = parser.parse_args(list(argv))
     if args.baseline:
         return add_baseline(args.baseline)
+    if args.overrides:
+        return apply_overrides()
     import ipo_bot
     import tools
     ipo_bot.load_env()
@@ -231,12 +287,13 @@ def main(argv=()):
                          save=lambda: CACHE.write_text(json.dumps(cache), encoding="utf-8"))
     if failed:
         print(f"  {len(failed)} companies could not be looked up and have no sector this time; run again to retry them")
-    rows = rows_for(nyse, fields, cache)
+    overrides = load_overrides()
+    rows = with_categories(rows_for(nyse, fields, cache), overrides["categories"])
     # A rebuild keeps the baseline snapshot of every ticker still listed; a new ticker has none until --baseline.
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     if old.get("baseline"):
         rows = with_baseline(rows, {r[0]: r[len(FIELDS):] for r in old["rows"]})
-    write(rows, dt.date.today().isoformat(), old.get("baseline"))
+    write(rows, dt.date.today().isoformat(), old.get("baseline"), overrides["notes"])
     print(f"{OUT} ({OUT.stat().st_size // 1024} KB, {len(rows)} tickers)")
 
 
