@@ -121,6 +121,16 @@
    "industry": "Closed-End Fund - Technology Equity & Convertibles",
    "reason": "Virtus closed-end fund holding AI/technology equities and convertibles."
   },
+  "AIQD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Artificial Intelligence -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors -3x Short Artificial Intelligence (the product name Yahoo gives)."
+  },
+  "AIQU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Artificial Intelligence 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors 3x Long Artificial Intelligence (AI) ETNs (the product name Yahoo gives)."
+  },
   "ALLE": {
    "sector": "Industrials",
    "industry": "Building Products",
@@ -421,6 +431,11 @@
    "industry": "Electrical Industrial Apparatus",
    "reason": "Bloom Energy makes fuel-cell power generators, GICS Industrials electrical equipment."
   },
+  "BERZ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - FANG & Innovation -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Solactive FANG & Innovation -3X Inverse Leveraged ETNs (the product name Yahoo gives)."
+  },
   "BFAM": {
    "sector": "Consumer Discretionary",
    "industry": "Education Services",
@@ -581,6 +596,16 @@
    "industry": "Asset Management",
    "reason": "Brookfield Corp (and its finance notes) is an alternative asset manager, GICS Financials."
   },
+  "BNKD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - U.S. Big Banks -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors U.S. Big Banks -3x Inverse Leveraged ETNs (the product name Yahoo gives)."
+  },
+  "BNKU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - U.S. Big Banks 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors U.S. Big Banks 3x Leveraged ETNs (the product name Yahoo gives)."
+  },
   "BNO": {
    "sector": "Financials",
    "industry": "Exchange-Traded Fund - Crude Oil Futures",
@@ -686,6 +711,11 @@
    "industry": "Closed-End Fund - Utilities & Infrastructure",
    "reason": "BlackRock closed-end fund holding utility and infrastructure equities."
   },
+  "BULZ": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - FANG & Innovation 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Solactive FANG Innovation 3X Leveraged ETNs (the product name Yahoo gives)."
+  },
   "BV": {
    "sector": "Industrials",
    "industry": "Agriculture Services",
@@ -751,10 +781,20 @@
    "industry": "Wholesale-Petroleum & Petroleum Products (No Bulk Stations)",
    "reason": "Fuel distribution and marketing; GICS Oil & Gas Refining & Marketing is Energy."
   },
+  "CARD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Auto Industry -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MAX Auto Industry -3X Inverse Leveraged ETN (the product name Yahoo gives)."
+  },
   "CARS": {
    "sector": "Communication",
    "industry": "Services-Computer Processing & Data Preparation",
    "reason": "Cars.com is an online automotive marketplace, GICS Interactive Media."
+  },
+  "CARU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Auto Industry 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MAX Auto Industry 3X Leveraged ETN (the product name Yahoo gives)."
   },
   "CCID": {
    "sector": "Financials",
@@ -1266,6 +1306,11 @@
    "industry": "Natural Gas Transmission",
    "reason": "Natural gas pipeline and gathering midstream; GICS Energy."
   },
+  "DULL": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Gold -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Gold -3X Inverse Leveraged ETN (the product name Yahoo gives)."
+  },
   "DX": {
    "sector": "Financials",
    "industry": "Mortgage REITs",
@@ -1736,6 +1781,16 @@
    "industry": "Casinos & Gaming",
    "reason": "Flutter runs sports betting and gaming (FanDuel), GICS Casinos & Gaming."
   },
+  "FLYD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Travel -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Travel -3X Inverse Leveraged ETNs (the product name Yahoo gives)."
+  },
+  "FLYU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Travel 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Travel 3X Leveraged ETNs (the product name Yahoo gives)."
+  },
   "FMN": {
    "sector": "Financials",
    "industry": "Closed-End Fund - Municipal Bonds",
@@ -1745,6 +1800,26 @@
    "sector": "Financials",
    "industry": "Closed-End Fund - Mortgage Securities",
    "reason": "First Trust mortgage-backed securities closed-end fund."
+  },
+  "FNGD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - FANG+ -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors FANG+ Index -3X Inverse Leveraged ETN (the product name Yahoo gives)."
+  },
+  "FNGO": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - FANG+ 2x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors FANG+ Index 2X Leveraged ETN (the product name Yahoo gives)."
+  },
+  "FNGS": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - FANG+",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors FANG+ ETN (the product name Yahoo gives)."
+  },
+  "FNGU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - FANG+ 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors FANG+ 3X Leveraged ETNs (the product name Yahoo gives)."
   },
   "FOF": {
    "sector": "Financials",
@@ -1945,6 +2020,16 @@
    "sector": "Financials",
    "industry": "Closed-End Fund - Equity Income",
    "reason": "Preferred of Gabelli Dividend & Income Trust; takes issuer classification."
+  },
+  "GDXD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Gold Miners -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Gold Miners -3X Inverse Leveraged ETNs (the product name Yahoo gives)."
+  },
+  "GDXU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Gold Miners 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Gold Miners 3X Leveraged ETNs (the product name Yahoo gives)."
   },
   "GE": {
    "sector": "Industrials",
@@ -2556,6 +2641,16 @@
    "industry": "Building Products",
    "reason": "Manufactures windows and doors, a building products business."
   },
+  "JETD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Airlines -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MAX Airlines -3X Inverse Leveraged ETN (the product name Yahoo gives)."
+  },
+  "JETU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Airlines 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MAX Airlines 3X Leveraged ETN (the product name Yahoo gives)."
+  },
   "JFR": {
    "sector": "Financials",
    "industry": "Closed-End Fund - Senior Loans",
@@ -2955,6 +3050,11 @@
    "sector": "Financials",
    "industry": "Closed-End Fund - Municipal Bonds",
    "reason": "Municipal bond closed-end fund."
+  },
+  "MNGU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - MANGOS+ 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors 3x Long MANGOS+ ex Private Companies ETN (the product name Yahoo gives)."
   },
   "MOGU": {
    "sector": "Consumer Discretionary",
@@ -3366,6 +3466,16 @@
    "industry": "Mortgage REITs",
    "reason": "NexPoint Real Estate Finance preferred: mortgage REIT, which GICS places in Financials since 2023."
   },
+  "NRGD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - U.S. Big Oil -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors U.S. Big Oil -3x Inverse Leveraged ETNs (the product name Yahoo gives)."
+  },
+  "NRGU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - U.S. Big Oil 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors U.S. Big Oil 3x Leveraged ETNs (the product name Yahoo gives)."
+  },
   "NRGV": {
    "sector": "Industrials",
    "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
@@ -3470,6 +3580,16 @@
    "sector": "Financials",
    "industry": "Closed-End Fund - Municipal Bonds",
    "reason": "Municipal bond closed-end fund."
+  },
+  "OILD": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Oil & Gas E&P -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Oil & Gas Exploration & Production -3X Inverse Leveraged ETNs (the product name Yahoo gives)."
+  },
+  "OILU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Oil & Gas E&P 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Oil & Gas Exploration & Production 3X Leveraged ETNs (the product name Yahoo gives)."
   },
   "OIS": {
    "sector": "Energy",
@@ -4261,6 +4381,11 @@
    "industry": "Gas Utilities - Heating Oil & Propane Distribution",
    "reason": "Home heating oil and propane distributor MLP, classed like its propane peers as Gas Utilities."
   },
+  "SHNY": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Gold 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Gold 3X Leveraged ETN (the product name Yahoo gives)."
+  },
   "SHO": {
    "sector": "Real Estate",
    "industry": "Hotels & Motels",
@@ -4430,6 +4555,11 @@
    "sector": "Financials",
    "industry": "Exchange-Traded Fund - S&P 500",
    "reason": "SPDR S&P 500 ETF Trust is a listed fund; filed with the other funds under Financials."
+  },
+  "SPYU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - S&P 500 4x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MAX S&P 500 4X Leveraged ETN (the product name Yahoo gives)."
   },
   "SRV": {
    "sector": "Financials",
@@ -5060,6 +5190,16 @@
    "sector": "Financials",
    "industry": "Asset Management",
    "reason": "WisdomTree is an ETF sponsor and asset manager, not a broker-dealer."
+  },
+  "WTID": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Energy -3x Inverse",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Energy -3X Inverse Leveraged ETN (the product name Yahoo gives)."
+  },
+  "WTIU": {
+   "sector": "Financials",
+   "industry": "Exchange-Traded Note - Energy 3x Leveraged",
+   "reason": "A Bank of Montreal exchange-traded note, not the bank: MicroSectors Energy 3X Leveraged ETN (the product name Yahoo gives)."
   },
   "WU": {
    "sector": "Financials",
